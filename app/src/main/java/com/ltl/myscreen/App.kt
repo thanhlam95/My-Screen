@@ -1,4 +1,45 @@
 package com.ltl.myscreen
 
-class App {
+import com.ads.control.admob.Admob
+import com.ads.control.ads.AperoAd
+import com.ads.control.ads.AperoAdConfig
+import com.ads.control.application.AdsMultiDexApplication
+
+class App : AdsMultiDexApplication() {
+    companion object {
+        private var instance: App? = null
+
+        fun getInstance(): App {
+            return instance!!
+        }
+    }
+    private var storageCommon: StorageCommon? = null
+
+    fun getStorageCommon(): StorageCommon {
+        return storageCommon!!
+    }
+    override fun onCreate() {
+        super.onCreate()
+        instance =this
+        storageCommon = StorageCommon()
+        aperoAdConfig.listDeviceTest = getListTestDeviceId()
+//        aperoAdConfig.idAdResume = getOpenAppAdId()
+        aperoAdConfig.setVariant(BuildConfig.build_debug)
+        aperoAdConfig.application = this
+
+        AperoAd.getInstance().init(this, aperoAdConfig)
+        Admob.getInstance().setOpenActivityAfterShowInterAds(true)
+    }
+
+
+    private fun getListTestDeviceId(): MutableList<String> {
+        val listDeviceTest = mutableListOf<String>()
+        listDeviceTest.add("41D972D680DC05B456522CEA0CAE96DA")
+        return listDeviceTest
+    }
+
+    private fun getOpenAppAdId(): String {
+        return BuildConfig.ads_app_resume
+    }
+
 }

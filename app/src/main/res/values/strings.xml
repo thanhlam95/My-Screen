@@ -65,7 +65,6 @@
     <string name="chip_text">Chip text</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
     <string name="common_google_play_services_unknown_issue">%1$s is having trouble with Google Play services. Please try again.</string>
-    <string name="default_web_client_id">1057748417813-pah0rk61e9lmblmj9ohdjugnndibv4v9.apps.googleusercontent.com</string>
     <string name="did_not_purchase_the_premium_version">Did not purchase the premium version</string>
     <string name="error_icon_content_description">Error</string>
     <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
@@ -73,13 +72,9 @@
     <string name="fab_transformation_sheet_behavior">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
     <string name="free">Free</string>
     <string name="games">Games</string>
-    <string name="gcm_defaultSenderId">1057748417813</string>
     <string name="get_3_days_free_trials">Get 3 Days Free Trials</string>
     <string name="google">Google</string>
-    <string name="google_api_key">AIzaSyCxQ6b3zNxP3L6W7rEg0zWX-sPq-Jl2DYA</string>
-    <string name="google_app_id">1:1057748417813:android:c7cbb3c0056066182fbd1c</string>
-    <string name="google_crash_reporting_api_key">AIzaSyCxQ6b3zNxP3L6W7rEg0zWX-sPq-Jl2DYA</string>
-    <string name="google_storage_bucket">screenmirrorcast.appspot.com</string>
+
     <string name="guide_message_one_one">Make sure your Phone and TV are connected to the same WIFI network.</string>
     <string name="guide_message_one_two">Remember to turn off VPN.</string>
     <string name="guide_message_three_one">Click the Select TV button in Screen Cast function</string>
@@ -153,7 +148,6 @@
     <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
     <string name="playing_games">Playing games</string>
     <string name="premium_purchase_successfully_restored">purchase successfully restored, welcome back to premium</string>
-    <string name="project_id">screenmirrorcast</string>
     <string name="quarterly">Quarterly</string>
     <string name="rating_cancel_text">Cancel</string>
     <string name="rating_stars_message">Please give us a five-star rating on GooglePlay, thank you!</string>
@@ -204,4 +198,8 @@
     <string name="whatsapp">WhatsApp</string>
     <string name="workout">Workout</string>
     <string name="youtube">Youtube</string>
+    <string name="tx_next">Next</string>
+    <string name="tx_previous">Previous</string>
+    <string name="select_tv">Start</string>
+
 </resources>

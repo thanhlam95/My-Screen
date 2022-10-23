@@ -12,6 +12,14 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         jcenter()
+        maven { url "https://jitpack.io" }
+//        maven {
+//            url 'https://artifactory.apero.vn/artifactory/gradle-release/'
+//            credentials {
+//                username "reporeader"
+//                password "apero@123"
+//            }
+//        }
     }
 }
 rootProject.name = "My Screen"

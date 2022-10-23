@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1013102291256",
+    "project_id": "my-screen-f5db0",
+    "storage_bucket": "my-screen-f5db0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1013102291256:android:ec24098e0cc9e23a6939cd",
+        "android_client_info": {
+          "package_name": "com.blueapp.screen.mirroring.tv.remote"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1013102291256-4v4v5ot4e0vvpvvi9886oe1o6sm691n7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.blueapp.screen.mirroring.tv.remote",
+            "certificate_hash": "24f7688e06d6e1ced38dfa33541570334468f02e"
+          }
+        },
+        {
+          "client_id": "1013102291256-11f2vu91m2fac2q2bogli99q7h0pdfnd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB68inogYw-SkqeM4It2z8YHEZVzJWr0GM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1013102291256-11f2vu91m2fac2q2bogli99q7h0pdfnd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
