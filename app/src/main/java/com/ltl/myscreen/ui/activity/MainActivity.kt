@@ -8,6 +8,7 @@ import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ads.control.billing.AppPurchase
+import com.ads.control.funtion.PurchaseListener
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -35,15 +36,40 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         binding.ctlVideoPlayer.setOnClickListener {
             Toast.makeText(
                 this,
-                "Functions in development",
+                "Feature will be in next version",
                 Toast.LENGTH_SHORT
             ).show()
+            AppPurchase.getInstance().consumePurchase(AppPurchase.PRODUCT_ID_TEST)
+//            AppPurchase.getInstance().purchase(this,AppPurchase.PRODUCT_ID_TEST)
         }
 
         loadAds()
+
+        AppPurchase.getInstance().setPurchaseListener(object : PurchaseListener{
+            override fun onProductPurchased(p0: String?, p1: String?) {
+                finish()
+                startActivity(Intent(this@MainActivity,MainActivity::class.java))
+            }
+
+            override fun displayErrorMessage(p0: String?) {
+
+            }
+
+            override fun onUserCancelBilling() {
+
+            }
+
+        })
     }
 
     private fun loadAds() {
+        if (AppPurchase.getInstance().isPurchased){
+            binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
+            binding.includeNative.flShimemr.shimmerContainerNative.visibility =
+                View.GONE
+            binding.includeNative.frAds.visibility = View.GONE
+            return
+        }
         App.getInstance().getStorageCommon().nativeMain?.observe(this) {
             if (!AppPurchase.getInstance().isPurchased(this)) {
                 if (it != null) {

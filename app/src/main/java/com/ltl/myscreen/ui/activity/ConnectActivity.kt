@@ -8,8 +8,10 @@ import android.net.wifi.WifiManager
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.Settings
+import android.view.View
 import android.widget.Toast
 import com.ads.control.ads.AperoAd
+import com.ads.control.billing.AppPurchase
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.DeviceSpecs
 import com.ltl.myscreen.R
@@ -27,8 +29,15 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         loadNativeAds()
-        binding.ivBack.setOnClickListener{finish()}
-        binding.ivHelp.setOnClickListener{startActivity(Intent(this,TutorialActivity::class.java))}
+        binding.ivBack.setOnClickListener { finish() }
+        binding.ivHelp.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    TutorialActivity::class.java
+                )
+            )
+        }
         binding.tvConnect.setOnClickListener {
             enablingWiFiDisplay()
         }
@@ -44,7 +53,20 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
     }
 
     private fun loadNativeAds() {
-        AperoAd.getInstance().loadNativeAd(this,BuildConfig.ads_native_cast_tv,R.layout.native_large_admod,binding.includeNative.frAds,binding.includeNative.flShimemr.shimmerContainerNative)
+        if (AppPurchase.getInstance().isPurchased) {
+            binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
+            binding.includeNative.flShimemr.shimmerContainerNative.visibility =
+                View.GONE
+            binding.includeNative.frAds.visibility = View.GONE
+            return
+        }
+        AperoAd.getInstance().loadNativeAd(
+            this,
+            BuildConfig.ads_native_cast_tv,
+            R.layout.native_large_admod,
+            binding.includeNative.frAds,
+            binding.includeNative.flShimemr.shimmerContainerNative
+        )
     }
 
 

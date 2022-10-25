@@ -19,6 +19,9 @@ android {
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        def formattedDate = new Date().format('MMM.dd.yyyy')
+        setProperty("archivesBaseName",  "Screen mirroning-v" + versionCode +  "_${formattedDate}")
     }
     dataBinding {
         enabled = true
@@ -61,7 +64,7 @@ android {
             buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/5725415140\""
             buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-9406599212501913/6452173451\""
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6315645925\""
-            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544/1033173712\""
+            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544\""
             buildConfigField "boolean", "build_debug", "false"
         }
     }

@@ -4,6 +4,7 @@ import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdConfig
 import com.ads.control.application.AdsMultiDexApplication
+import com.ads.control.billing.AppPurchase
 
 class App : AdsMultiDexApplication() {
     companion object {
@@ -22,6 +23,9 @@ class App : AdsMultiDexApplication() {
         super.onCreate()
         instance =this
         storageCommon = StorageCommon()
+        AppPurchase.getInstance().setProductId(AppPurchase.PRODUCT_ID_TEST)
+        AppPurchase.getInstance().initBilling(this)
+
         aperoAdConfig.listDeviceTest = getListTestDeviceId()
 //        aperoAdConfig.idAdResume = getOpenAppAdId()
         aperoAdConfig.setVariant(BuildConfig.build_debug)
@@ -29,6 +33,7 @@ class App : AdsMultiDexApplication() {
 
         AperoAd.getInstance().init(this, aperoAdConfig)
         Admob.getInstance().setOpenActivityAfterShowInterAds(true)
+
     }
 
 

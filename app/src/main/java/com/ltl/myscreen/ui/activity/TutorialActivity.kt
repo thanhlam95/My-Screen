@@ -80,9 +80,9 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         }
 
         binding.imgSelectTv.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
-            intent.putExtra(Util.KEY_SHOULD_SHOW_ON_BOARDING, false)
-            startActivity(intent)
+//            val intent = Intent(this, MainActivity::class.java)
+//            intent.putExtra(Util.KEY_SHOULD_SHOW_ON_BOARDING, false)
+//            startActivity(intent)
             finish()
         }
 
