@@ -1,9 +1,11 @@
 package com.ltl.myscreen.ui.activity
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApInterstitialAd
@@ -16,6 +18,8 @@ import com.ltl.myscreen.databinding.ActivityMainBinding
 import com.ltl.myscreen.ui.base.BaseActivity
 
 class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
+
+    val EXTDIR_REQUEST_CODE = 99
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
@@ -34,13 +38,14 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         binding.imgGoogle.setOnClickListener { WebViewActivity.startGoogle(this) }
         binding.imgYoutube.setOnClickListener { WebViewActivity.startYoutube(this) }
         binding.ctlVideoPlayer.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Feature will be in next version",
-                Toast.LENGTH_SHORT
-            ).show()
-            AppPurchase.getInstance().consumePurchase(AppPurchase.PRODUCT_ID_TEST)
-//            AppPurchase.getInstance().purchase(this,AppPurchase.PRODUCT_ID_TEST)
+           if (hasPermissions(PERMISSIONS_READ)){
+               startActivity(Intent(this,ListVideoActivity::class.java))
+           }else{
+               requestPermissions(
+                   PERMISSIONS_READ,
+                   EXTDIR_REQUEST_CODE
+               )
+           }
         }
 
         loadAds()
@@ -104,6 +109,19 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                 }
             })
 
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String?>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == EXTDIR_REQUEST_CODE) {
+            if (hasPermissions(PERMISSIONS_READ)) {
+                startActivity(Intent(this,ListVideoActivity::class.java))
+            }
         }
     }
 }

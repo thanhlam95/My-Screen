@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
-        minSdk 21
+        minSdk 23
         targetSdk 32
         versionCode 1
         versionName "1.0"
@@ -135,6 +135,8 @@ dependencies {
     implementation 'com.facebook.android:facebook-android-sdk:12.0.1'
 
     implementation 'com.intuit.ssp:ssp-android:1.0.6'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9'
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
 
 //    implementation 'apero:language.first.open:1.1.0@aar'
 }
