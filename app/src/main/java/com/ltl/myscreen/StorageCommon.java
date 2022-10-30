@@ -12,7 +12,7 @@ public class StorageCommon {
     private ApInterstitialAd interstitialAd;
     private InterstitialAd tutorialInterstitialAd;
     private InterstitialAd tutorialInterstitialAdFinal;
-    private InterstitialAd tutorialInterstitialAdSlide2;
+    private ApInterstitialAd tutorialInterstitialViewFile;
     public MutableLiveData<NativeAd> nativeLanguage  = new MutableLiveData<>();
     public MutableLiveData<ApNativeAd> nativeMain  = new MutableLiveData<>();
     public ApInterstitialAd getInterstitialAd() {
@@ -42,11 +42,11 @@ public class StorageCommon {
         this.tutorialInterstitialAdFinal = tutorialInterstitialAdFinal;
     }
 
-    public InterstitialAd getTutorialInterstitialAdSlide2() {
-        return tutorialInterstitialAdSlide2;
+    public ApInterstitialAd getTutorialInterstitialViewFile() {
+        return tutorialInterstitialViewFile;
     }
 
-    public void setTutorialInterstitialAdSlide2(InterstitialAd tutorialInterstitialAdSlide2) {
-        this.tutorialInterstitialAdSlide2 = tutorialInterstitialAdSlide2;
+    public void setTutorialInterstitialViewFile(ApInterstitialAd tutorialInterstitialViewFile) {
+        this.tutorialInterstitialViewFile = tutorialInterstitialViewFile;
     }
 }

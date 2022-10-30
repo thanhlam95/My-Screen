@@ -5,6 +5,7 @@ import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdConfig
 import com.ads.control.application.AdsMultiDexApplication
 import com.ads.control.billing.AppPurchase
+import com.facebook.drawee.backends.pipeline.Fresco
 
 class App : AdsMultiDexApplication() {
     companion object {
@@ -23,6 +24,7 @@ class App : AdsMultiDexApplication() {
         super.onCreate()
         instance =this
         storageCommon = StorageCommon()
+        Fresco.initialize(this)
         AppPurchase.getInstance().setProductId(AppPurchase.PRODUCT_ID_TEST)
         AppPurchase.getInstance().initBilling(this)
 
