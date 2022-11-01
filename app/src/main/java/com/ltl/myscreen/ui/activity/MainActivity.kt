@@ -1,11 +1,9 @@
 package com.ltl.myscreen.ui.activity
 
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.annotation.RequiresApi
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApInterstitialAd
@@ -16,6 +14,10 @@ import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityMainBinding
 import com.ltl.myscreen.ui.base.BaseActivity
+import com.ltl.myscreen.utils.SharePreferenceUtils
+import com.ltl.myscreen.utils.Util.Companion.reviewApp
+import com.rate.control.CallbackListener
+import com.rate.control.funtion.RateUtils
 
 class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
@@ -65,6 +67,31 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             }
 
         })
+    }
+
+    override fun onBackPressed() {
+
+        if (!SharePreferenceUtils.isNumberExitShowRate(this)) {
+            RateUtils.showCustomRateDialog(this, object : CallbackListener {
+                override fun onMaybeLater() {
+                    finish()
+                }
+
+                override fun onRating(rating: Float, feedback: String?) {
+                    if (rating >= 4.0f) {
+                        SharePreferenceUtils.forceRated(this@MainActivity)
+                        reviewApp(this@MainActivity, true)
+                    } else {
+                        SharePreferenceUtils.forceRated(this@MainActivity)
+                        Toast.makeText(this@MainActivity, "Thank you", Toast.LENGTH_SHORT).show()
+                        super@MainActivity.onBackPressed()
+                    }
+                }
+            })
+        } else {
+            super.onBackPressed()
+        }
+
     }
 
     private fun loadAds() {
