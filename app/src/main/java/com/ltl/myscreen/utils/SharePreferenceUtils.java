@@ -51,7 +51,7 @@ public class SharePreferenceUtils {
 
     public static boolean isNumberExitShowRate(Context context) {
         SharedPreferences pre = context.getSharedPreferences("data", Context.MODE_PRIVATE);
-        int count = SharePreferencesManager.getInstance().getIntValue("open_app", 0);
+        int count = getCountOpenApp();
         for (int i = 0; i < getNumberExitShowRate().length; i++) {
             if (getNumberExitShowRate()[i] == count)
                 return pre.getBoolean("rated", false);
@@ -71,6 +71,17 @@ public class SharePreferenceUtils {
             }
         }
         return results;
+    }
+
+    public static void setLanguage(Context context, String language) {
+        SharedPreferences pre = context.getSharedPreferences("data", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = pre.edit();
+        editor.putString("language_app", language);
+        editor.apply();
+    }
+
+    public static String getLanguageApp(Context context) {
+        return context.getSharedPreferences("data", Context.MODE_PRIVATE).getString("language_app" ,"en");
     }
 
     public static boolean isNumberBackFileShowRate(Context context) {

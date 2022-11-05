@@ -91,7 +91,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         } else {
             super.onBackPressed()
         }
-
     }
 
     private fun loadAds() {

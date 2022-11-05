@@ -74,6 +74,7 @@ class SplashActivity : AppCompatActivity() {
             if (isFirstOpen) {
                 languageFirstOpen!!.startLanguageFirstOpen(LanguageListener { language, isUserSelect ->
                     Log.i("LanguageResult", "select :$language   isUserSelect:$isUserSelect")
+                    SharePreferenceUtils.setLanguage(this@SplashActivity,language)
                     TutorialActivity.start(this@SplashActivity,true)
                     finish()
                 })
