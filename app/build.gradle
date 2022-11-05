@@ -14,8 +14,8 @@ android {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
         targetSdk 32
-        versionCode 2
-        versionName "1.1.0"
+        versionCode 3
+        versionName "1.1.1"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -149,5 +149,5 @@ dependencies {
     }
     implementation 'com.github.eGame-Global:AndModuleRate:1.1.4'
 
-//    implementation 'apero:language.first.open:1.1.0@aar'
+    implementation 'apero:language.first.open:1.1.0@aar'
 }

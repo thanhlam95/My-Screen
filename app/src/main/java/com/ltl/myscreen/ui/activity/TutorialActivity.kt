@@ -1,5 +1,6 @@
 package com.ltl.myscreen.ui.activity
 
+import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -21,14 +22,17 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
     lateinit var fragment3: TutorialFragment
     var pagerAdapter: PaperAdapter? = null
     var pos = 0
+    var firstStart = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        firstStart = intent.getBooleanExtra("firstStart", false)
         fragment1 = TutorialFragment.newInstance(1)
         fragment2 = TutorialFragment.newInstance(2)
         fragment3 = TutorialFragment.newInstance(3)
 
-        binding.ivBack.setOnClickListener { finish() }
+        binding.ivBack.setOnClickListener {
+            handleBack()
+        }
         pagerAdapter = PaperAdapter(supportFragmentManager)
         pagerAdapter!!.addTab(fragment1, "")
         pagerAdapter!!.addTab(fragment2, "")
@@ -57,7 +61,7 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
                         binding.btnPreviousTutorial.visibility = View.GONE
                     }
                     1 -> {
-                        binding. btnPreviousTutorial.visibility = View.VISIBLE
+                        binding.btnPreviousTutorial.visibility = View.VISIBLE
                         binding.btnNextTutorial.visibility = View.VISIBLE
                         binding.imgSelectTv.visibility = View.GONE
                     }
@@ -80,12 +84,32 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         }
 
         binding.imgSelectTv.setOnClickListener {
-//            val intent = Intent(this, MainActivity::class.java)
-//            intent.putExtra(Util.KEY_SHOULD_SHOW_ON_BOARDING, false)
-//            startActivity(intent)
-            finish()
+            handleBack()
         }
 
-        AperoAd.getInstance().loadBanner(this,BuildConfig.ad_banner_id)
+        AperoAd.getInstance().loadBanner(this, BuildConfig.ad_banner_id)
+    }
+
+    override fun onBackPressed() {
+        handleBack()
+    }
+
+    private fun handleBack(){
+        if (firstStart) {
+            val intent = Intent(this, MainActivity::class.java)
+            intent.putExtra(Util.KEY_SHOULD_SHOW_ON_BOARDING, true)
+            startActivity(intent)
+            finish()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
+    companion object {
+        fun start(context: Context, firstStart: Boolean) {
+            val intent = Intent(context, TutorialActivity::class.java)
+            intent.putExtra("firstStart", firstStart)
+            context.startActivity(intent)
+        }
     }
 }

@@ -85,8 +85,11 @@ public class SharePreferenceUtils {
     }
 
 
+    public static int getCountOpenApp(){
+        return  SharePreferencesManager.getInstance().getIntValue("open_app", 0);
+    }
 
-    public static void setCoutOpenApp() {
+    public static void setCountOpenApp() {
         int c = SharePreferencesManager.getInstance().getIntValue("open_app", 0);
         SharePreferencesManager.getInstance().setIntValue("open_app", ++c);
     }

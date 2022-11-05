@@ -200,4 +200,5 @@
     <string name="select_tv">Start</string>
     <string name="file_size_megabyte">%sMB</string>
     <string name="list_video">List Video</string>
+    <string name="language">Language</string>
 </resources>
