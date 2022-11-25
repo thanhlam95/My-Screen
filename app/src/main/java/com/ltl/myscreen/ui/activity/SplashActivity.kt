@@ -209,14 +209,13 @@ class SplashActivity : AppCompatActivity() {
                 false
             )
         )
-
+        LanguageFirstOpen.colorDone = R.color.white
+        LanguageFirstOpen.screenMode = ConfigKey.LIGHT_MODE
         LanguageFirstOpen.languagesLimitItem = list
         LanguageFirstOpen.sizeLayoutLoadingAdNative = 300f
         LanguageFirstOpen.icCheckedLanguage = com.ltl.apero.languageopen.R.drawable.ic_checked
         LanguageFirstOpen.bgToolbar = com.ltl.apero.languageopen.R.drawable.shape_bg_toolbar
         LanguageFirstOpen.titleLanguage = getString(R.string.language)
-
-        LanguageFirstOpen.screenMode = ConfigKey.LIGHT_MODE
 
 
     }

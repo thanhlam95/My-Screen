@@ -4,9 +4,16 @@ import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.viewpager.widget.ViewPager
+import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdLoader
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.VideoOptions
+import com.google.android.gms.ads.formats.NativeAdOptions
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityTutorialBinding
@@ -87,9 +94,56 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
             handleBack()
         }
 
-/*
-        AperoAd.getInstance().loadBanner(this, BuildConfig.ad_banner_id)
-*/
+        loadNatives()
+    }
+
+    var adLoader: AdLoader? = null
+    var countLoading = 0
+    private fun loadNatives() {
+        val videoOptions = VideoOptions.Builder()
+            .setStartMuted(true)
+            .build()
+
+        val adOptions = NativeAdOptions.Builder()
+            .setVideoOptions(videoOptions)
+            .build()
+        adLoader = AdLoader.Builder(this, BuildConfig.ads_native_tutorial)
+            .forNativeAd { nativeAd ->
+                Log.i("TAG", "loadNatives tutorial success : $countLoading")
+                when (countLoading) {
+                    0 -> fragment1.onNativeAdLoaded(nativeAd)
+                    1 -> fragment2.onNativeAdLoaded(nativeAd)
+                    2 -> fragment3.onNativeAdLoaded(nativeAd)
+                }
+                if (adLoader!!.isLoading)
+                    countLoading++
+            }
+            .withAdListener(object : AdListener() {
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    when (countLoading) {
+                        0 -> {
+                            fragment1.onNativeAdFailed()
+                            fragment2.onNativeAdFailed()
+                            fragment3.onNativeAdFailed()
+                        }
+                        1 -> {
+                            fragment2.onNativeAdFailed()
+                            fragment3.onNativeAdFailed()
+                        }
+                        2 -> fragment3.onNativeAdFailed()
+                    }
+                    Log.e("loadNatives", "onAdFailedToLoad: $countLoading  msg: " + error.message)
+                }
+
+                override fun onAdClicked() {
+                    super.onAdClicked()
+
+                }
+            })
+            .withNativeAdOptions(adOptions)
+            .build()
+        adLoader!!.loadAds(Admob.getInstance().adRequest, 3)
+
     }
 
     override fun onBackPressed() {

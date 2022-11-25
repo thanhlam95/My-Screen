@@ -6,6 +6,7 @@ import com.ads.control.ads.AperoAdConfig
 import com.ads.control.application.AdsMultiDexApplication
 import com.ads.control.billing.AppPurchase
 import com.facebook.drawee.backends.pipeline.Fresco
+import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferencesManager
 
 class App : AdsMultiDexApplication() {
@@ -29,7 +30,7 @@ class App : AdsMultiDexApplication() {
         SharePreferencesManager.initializeInstance(this)
         AppPurchase.getInstance().setProductId(AppPurchase.PRODUCT_ID_TEST)
         AppPurchase.getInstance().initBilling(this)
-
+        FirebaseAnalyticUtils.init(this)
         aperoAdConfig.listDeviceTest = getListTestDeviceId()
 //        aperoAdConfig.idAdResume = getOpenAppAdId()
         aperoAdConfig.setVariant(BuildConfig.build_debug)

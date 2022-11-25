@@ -14,8 +14,8 @@ android {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
         targetSdk 32
-        versionCode 5
-        versionName "1.2.1"
+        versionCode 6
+        versionName "1.2.2"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -57,6 +57,7 @@ android {
             buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-3940256099942544/6300978111\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-3940256099942544/2247696110\""
+            buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "boolean", "build_debug", "true"
         }
         appRelease {
@@ -71,6 +72,7 @@ android {
             buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-9406599212501913/2181001352\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/8267063400\""
             buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-9406599212501913/4371200362\""
+            buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-9406599212501913/2632456715\""
             buildConfigField "boolean", "build_debug", "false"
         }
     }
@@ -149,5 +151,5 @@ dependencies {
     }
     implementation 'com.github.eGame-Global:AndModuleRate:1.1.4'
 
-    implementation 'apero:language.first.open:1.1.0@aar'
+    implementation 'apero:language.first.open:1.1.4@aar'
 }

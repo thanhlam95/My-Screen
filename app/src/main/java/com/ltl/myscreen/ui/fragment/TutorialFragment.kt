@@ -5,12 +5,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.ads.control.admob.Admob
 import com.ads.control.billing.AppPurchase
+import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
 import com.ltl.myscreen.R
+import com.ltl.myscreen.databinding.FragmentTutorial1Binding
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -19,7 +23,8 @@ private const val ARG_PARAM2 = "param2"
 
 class TutorialFragment : Fragment() {
     private var param1: Int = 0
-
+    lateinit var shimmer_container_native: ShimmerFrameLayout
+    lateinit var fl_adplaceholder: FrameLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -44,6 +49,8 @@ class TutorialFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        shimmer_container_native = view.findViewById(R.id.shimmer_container_native)
+        fl_adplaceholder = view.findViewById(R.id.fl_adplaceholder)
         isViewCreated = true
         if (AppPurchase.getInstance().isPurchased(requireContext())) {
             removeNativeAds()
@@ -93,26 +100,22 @@ class TutorialFragment : Fragment() {
     }
 
     private fun addNativeAds(native: NativeAd?) {
-//        shimmer_container_native.stopShimmer()
-//        shimmer_container_native.visibility = View.GONE
-//        fl_adplaceholder.visibility = View.VISIBLE
-//        @SuppressLint("InflateParams") val adView = if (Util.isShowAdsNewUI()) {
-//            LayoutInflater.from(context)
-//                .inflate(R.layout.custom_native_ads_new_ui, null) as NativeAdView
-//        } else {
-//            LayoutInflater.from(context)
-//                .inflate(R.layout.custom_native_ads, null) as NativeAdView
-//        }
-//        Admob.getInstance().populateUnifiedNativeAdView(
-//            native, adView
-//        )
-//        fl_adplaceholder.removeAllViews()
-//        fl_adplaceholder.addView(adView)
+        shimmer_container_native.stopShimmer()
+        shimmer_container_native.visibility = View.GONE
+        fl_adplaceholder.visibility = View.VISIBLE
+        val adView = LayoutInflater.from(context)
+            .inflate(R.layout.custom_native_ads_new_ui, null) as NativeAdView
+
+        Admob.getInstance().populateUnifiedNativeAdView(
+            native, adView
+        )
+        fl_adplaceholder.removeAllViews()
+        fl_adplaceholder.addView(adView)
     }
 
     private fun removeNativeAds() {
-//        shimmer_container_native.stopShimmer()
-//        shimmer_container_native.visibility = View.GONE
-//        fl_adplaceholder.visibility = View.GONE
+        shimmer_container_native.stopShimmer()
+        shimmer_container_native.visibility = View.GONE
+        fl_adplaceholder.visibility = View.GONE
     }
 }

@@ -28,6 +28,7 @@ import com.ltl.myscreen.databinding.ActivityVideoViewBinding
 import com.ltl.myscreen.extension.toGone
 import com.ltl.myscreen.extension.toVisible
 import com.ltl.myscreen.ui.base.BaseActivity
+import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.Utils
 import java.io.File
 
@@ -76,6 +77,7 @@ class VideoViewActivity : BaseActivity<ActivityVideoViewBinding>(R.layout.activi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        FirebaseAnalyticUtils.logTrackingEventName("view_video")
             val decorView: View = window.decorView
             var systemUiVisibilityFlags: Int = decorView.systemUiVisibility
             systemUiVisibilityFlags =

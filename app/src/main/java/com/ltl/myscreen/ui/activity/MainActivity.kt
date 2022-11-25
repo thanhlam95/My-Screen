@@ -14,6 +14,7 @@ import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityMainBinding
 import com.ltl.myscreen.ui.base.BaseActivity
+import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferenceUtils
 import com.ltl.myscreen.utils.Util.Companion.reviewApp
 import com.rate.control.CallbackListener
@@ -25,6 +26,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
+            FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
             AperoAd.getInstance().forceShowInterstitial(
                 this,
                 App.getInstance().getStorageCommon().interstitialAd,
@@ -37,9 +39,14 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             )
         }
 
-        binding.imgGoogle.setOnClickListener { WebViewActivity.startGoogle(this) }
-        binding.imgYoutube.setOnClickListener { WebViewActivity.startYoutube(this) }
+        binding.imgGoogle.setOnClickListener {
+            FirebaseAnalyticUtils.logTrackingEventName("select_google")
+            WebViewActivity.startGoogle(this) }
+        binding.imgYoutube.setOnClickListener {
+            FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
+            WebViewActivity.startYoutube(this) }
         binding.ctlVideoPlayer.setOnClickListener {
+            FirebaseAnalyticUtils.logTrackingEventName("select_video")
            if (hasPermissions(PERMISSIONS_READ)){
                startActivity(Intent(this,ListVideoActivity::class.java))
            }else{

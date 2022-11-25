@@ -74,12 +74,11 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <ProgressBar
-        android:visibility="gone"
-        android:progressDrawable="@color/colorPrimary"
-        android:progressTint="@color/colorPrimary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:progressDrawable="@color/colorPrimary"
+        android:progressTint="@color/colorPrimary"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

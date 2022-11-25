@@ -43,12 +43,20 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         }
         binding.tvConnect.text = getString(R.string.screen_cast_title)
         wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-        if (wifi!!.isWifiEnabled) {
-            binding.ivWifiConnected.setImageResource(R.drawable.wifi_connected)
-            binding.tvWifiName.text = wifi!!.connectionInfo.ssid
-        } else {
-            binding.ivWifiConnected.setImageResource(R.drawable.wifi_disconnected)
-        }
+        binding.tvConnect.isEnabled = false
+        binding.llInfoWifi.postDelayed({
+            if (wifi!!.isWifiEnabled) {
+                binding.ivWifiConnected.setImageResource(R.drawable.wifi_connected)
+                binding.tvWifiName.text = wifi!!.connectionInfo.ssid
+            } else {
+                binding.ivWifiConnected.setImageResource(R.drawable.wifi_disconnected)
+            }
+            binding.loadingWifi.visibility = View.GONE
+            binding.tvWifiConnect.visibility = View.VISIBLE
+            binding.tvWifiName.visibility = View.VISIBLE
+            binding.tvConnect.isEnabled = true
+        },1500)
+
         device = DeviceSpecs()
     }
 
@@ -63,7 +71,7 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         AperoAd.getInstance().loadNativeAd(
             this,
             BuildConfig.ads_native_cast_tv,
-            R.layout.native_large_admod,
+            R.layout.custom_native_ads_new_ui,
             binding.includeNative.frAds,
             binding.includeNative.flShimemr.shimmerContainerNative
         )
