@@ -87,7 +87,9 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
             handleBack()
         }
 
+/*
         AperoAd.getInstance().loadBanner(this, BuildConfig.ad_banner_id)
+*/
     }
 
     override fun onBackPressed() {
