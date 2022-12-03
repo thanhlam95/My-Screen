@@ -29,7 +29,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
             AperoAd.getInstance().forceShowInterstitial(
                 this,
-                App.getInstance().getStorageCommon().interstitialAd,
+                App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
                     AperoAdCallback() {
                     override fun onNextAction() {
@@ -131,14 +131,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             }
         }
 
-        if (App.getInstance().getStorageCommon().interstitialAd == null || App.getInstance()
-                .getStorageCommon().interstitialAd.isNotReady
+        loadInterCastTv()
+    }
+
+    private fun loadInterCastTv(){
+        if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
+                .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
             AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
                 AperoAdCallback() {
                 override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
                     super.onInterstitialLoad(interstitialAd)
-                    App.getInstance().getStorageCommon().interstitialAd = interstitialAd
+                    App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
                 }
             })
 

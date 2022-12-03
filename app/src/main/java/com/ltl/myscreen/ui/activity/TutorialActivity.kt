@@ -2,24 +2,27 @@ package com.ltl.myscreen.ui.activity
 
 import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.viewpager.widget.ViewPager
 import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
+import com.ads.control.ads.AperoAdCallback
+import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdLoader
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.VideoOptions
 import com.google.android.gms.ads.formats.NativeAdOptions
+import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityTutorialBinding
 import com.ltl.myscreen.ui.adapter.PaperAdapter
 import com.ltl.myscreen.ui.base.BaseActivity
 import com.ltl.myscreen.ui.fragment.TutorialFragment
+import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.Util
 
 class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity_tutorial) {
@@ -91,12 +94,37 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         }
 
         binding.imgSelectTv.setOnClickListener {
-            handleBack()
+            FirebaseAnalyticUtils.logTrackingEventName("select_tv")
+
+            AperoAd.getInstance().forceShowInterstitial(
+                this,
+                App.getInstance().getStorageCommon().interstitialAdCastTv,
+                object :
+                    AperoAdCallback() {
+                    override fun onNextAction() {
+                        handleBack()
+                    }
+                }, true
+            )
         }
 
         loadNatives()
+        loadInterCastTv()
     }
+    private fun loadInterCastTv(){
+        if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
+                .getStorageCommon().interstitialAdCastTv.isNotReady
+        ) {
+            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
+                AperoAdCallback() {
+                override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
+                    super.onInterstitialLoad(interstitialAd)
+                    App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
+                }
+            })
 
+        }
+    }
     var adLoader: AdLoader? = null
     var countLoading = 0
     private fun loadNatives() {

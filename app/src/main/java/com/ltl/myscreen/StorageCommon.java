@@ -9,21 +9,21 @@ import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.nativead.NativeAd;
 
 public class StorageCommon {
-    private ApInterstitialAd interstitialAd;
+    private ApInterstitialAd interstitialAdCastTv;
     private InterstitialAd tutorialInterstitialAd;
     private InterstitialAd tutorialInterstitialAdFinal;
     private ApInterstitialAd tutorialInterstitialViewFile;
     public MutableLiveData<NativeAd> nativeLanguage  = new MutableLiveData<>();
     public MutableLiveData<ApNativeAd> nativeMain  = new MutableLiveData<>();
-    public ApInterstitialAd getInterstitialAd() {
-        return interstitialAd;
+    public ApInterstitialAd getInterstitialAdCastTv() {
+        return interstitialAdCastTv;
     }
 
-    public void setInterstitialAd(ApInterstitialAd interstitialAd) {
-        this.interstitialAd = interstitialAd;
+    public void setInterstitialAdCastTv(ApInterstitialAd interstitialAdCastTv) {
+        this.interstitialAdCastTv = interstitialAdCastTv;
     }
     public boolean interViewIsLoaded(){
-        return interstitialAd != null && interstitialAd.isReady();
+        return interstitialAdCastTv != null && interstitialAdCastTv.isReady();
     }
 
     public InterstitialAd getTutorialInterstitialAd() {

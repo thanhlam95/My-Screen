@@ -94,7 +94,7 @@ class VideoViewActivity : BaseActivity<ActivityVideoViewBinding>(R.layout.activi
         initVideo()
         setEvent()
 
-//        AperoAd.getInstance().loadBanner(this, BuildConfig.ads_banner_video_view)
+        AperoAd.getInstance().loadBanner(this, BuildConfig.ads_banner_video_view)
     }
 
 
