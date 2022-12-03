@@ -23,7 +23,7 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
     lateinit var videoAdapter: SavedVideoAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        loadAdsInter()
+//        loadAdsInter()
         videoAdapter = SavedVideoAdapter(this, this)
         binding.rvVideo.adapter = videoAdapter
         observe(viewModel.listVideoLiveData) { videoList ->
@@ -45,7 +45,7 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
 
     override fun onStart() {
         super.onStart()
-        loadAdsInter()
+//        loadAdsInter()
     }
 
     private fun loadAdsInter(){

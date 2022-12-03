@@ -47,14 +47,23 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             WebViewActivity.startYoutube(this) }
         binding.ctlVideoPlayer.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
-           if (hasPermissions(PERMISSIONS_READ)){
-               startActivity(Intent(this,ListVideoActivity::class.java))
-           }else{
-               requestPermissions(
-                   PERMISSIONS_READ,
-                   EXTDIR_REQUEST_CODE
-               )
-           }
+            AperoAd.getInstance().forceShowInterstitial(
+                this,
+                App.getInstance().getStorageCommon().interstitialAdCastTv,
+                object :
+                    AperoAdCallback() {
+                    override fun onNextAction() {
+                        if (hasPermissions(PERMISSIONS_READ)){
+                            startActivity(Intent(this@MainActivity,ListVideoActivity::class.java))
+                        }else{
+                            requestPermissions(
+                                PERMISSIONS_READ,
+                                EXTDIR_REQUEST_CODE
+                            )
+                        }
+                    }
+                }, true
+            )
         }
 
         loadAds()

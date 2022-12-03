@@ -103,7 +103,10 @@ class VideoViewActivity : BaseActivity<ActivityVideoViewBinding>(R.layout.activi
         binding.imgPlayVideo.setOnClickListener { executePlay() }
         binding.imgBackward5s.setOnClickListener { executePre() }
         binding.imgNextward5s.setOnClickListener { executeNext() }
-
+        binding.imgCast.setOnClickListener {
+            FirebaseAnalyticUtils.logTrackingEventName("click_cast_video")
+            startActivity(Intent(this@VideoViewActivity, ConnectActivity::class.java))
+        }
 
         binding.videoView.setOnClickListener {
             setFullVideo()

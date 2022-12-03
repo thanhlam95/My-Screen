@@ -216,9 +216,7 @@ class SplashActivity : AppCompatActivity() {
         LanguageFirstOpen.icCheckedLanguage = com.ltl.apero.languageopen.R.drawable.ic_checked
         LanguageFirstOpen.bgToolbar = com.ltl.apero.languageopen.R.drawable.shape_bg_toolbar
         LanguageFirstOpen.titleLanguage = getString(R.string.language)
-
-
-    }
+     }
 
     private fun loadLanguageFirstOpenAd() {
 
@@ -226,7 +224,7 @@ class SplashActivity : AppCompatActivity() {
             .loadNativeAdResultCallback(
                 this,
                 BuildConfig.ads_native_Language,
-                com.ltl.apero.languageopen.R.layout.view_native_ads_language_first,
+                 R.layout.custom_view_native_language,
                 object : AperoAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
                         super.onNativeAdLoaded(nativeAd)

@@ -62,18 +62,18 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
 
     private fun loadNativeAds() {
         if (AppPurchase.getInstance().isPurchased) {
-            binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
-            binding.includeNative.flShimemr.shimmerContainerNative.visibility =
+            binding.includeNative.shimmerContainerNative.stopShimmer()
+            binding.includeNative.shimmerContainerNative.visibility =
                 View.GONE
-            binding.includeNative.frAds.visibility = View.GONE
+            binding.flAdplaceholder.visibility = View.GONE
             return
         }
         AperoAd.getInstance().loadNativeAd(
             this,
             BuildConfig.ads_native_cast_tv,
             R.layout.custom_native_ads_new_ui,
-            binding.includeNative.frAds,
-            binding.includeNative.flShimemr.shimmerContainerNative
+            binding.flAdplaceholder,
+            binding.includeNative.shimmerContainerNative
         )
     }
 
