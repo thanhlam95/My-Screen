@@ -71,7 +71,7 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         AperoAd.getInstance().loadNativeAd(
             this,
             BuildConfig.ads_native_cast_tv,
-            R.layout.custom_native_ads_new_ui,
+            R.layout.native_large_admod,
             binding.flAdplaceholder,
             binding.includeNative.shimmerContainerNative
         )
