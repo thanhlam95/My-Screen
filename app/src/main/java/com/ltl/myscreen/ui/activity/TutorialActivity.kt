@@ -68,26 +68,24 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
 
                 when (position) {
                     0 -> {
-                        binding.btnPreviousTutorial.visibility = View.GONE
+                        binding.imgBack.visibility = View.GONE
                     }
                     1 -> {
-                        binding.btnPreviousTutorial.visibility = View.VISIBLE
-                        binding.btnNextTutorial.visibility = View.VISIBLE
-                        binding.imgSelectTv.visibility = View.GONE
+                        binding.imgBack.visibility = View.VISIBLE
+                        binding.imgNext.visibility = View.VISIBLE
                     }
                     else -> {
-                        binding.btnNextTutorial.visibility = View.GONE
-                        binding.imgSelectTv.visibility = View.VISIBLE
+                        binding.imgNext.visibility = View.GONE
                     }
                 }
             }
         })
 
-        binding.btnNextTutorial.setOnClickListener {
+        binding.imgNext.setOnClickListener {
 //            Log.e("btnNextTutorial", "" + pos + "/" + Admod.getInstance().interstialIsLoaded())
             binding.vpTutorial.currentItem = pos + 1
         }
-        binding.btnPreviousTutorial.setOnClickListener {
+        binding.imgBack.setOnClickListener {
 //            Log.e("btnNextTutorial", "" + pos + "/" + Admod.getInstance().interstialIsLoaded())
             if (pos > 0)
                 binding.vpTutorial.currentItem = pos - 1

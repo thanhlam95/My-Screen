@@ -1,12 +1,10 @@
 package com.ltl.myscreen.utils
 
 import android.Manifest
-import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.PendingIntent
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -19,17 +17,14 @@ import android.os.StatFs
 import android.provider.MediaStore
 import android.util.DisplayMetrics
 import android.view.View
+import android.view.Window
 import android.widget.*
-import androidx.appcompat.widget.AppCompatButton
-import androidx.constraintlayout.motion.widget.MotionLayout
-import androidx.core.content.ContextCompat
-import com.google.android.material.bottomsheet.BottomSheetDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import java.io.File
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.*
-import kotlin.collections.ArrayList
 import kotlin.math.abs
 
 object Utils {
@@ -423,6 +418,31 @@ object Utils {
             }
         }
         return true
+    }
+    fun hideSystemNavigationBar(window: Window) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                run {
+                    val windowInsetController =
+                        ViewCompat.getWindowInsetsController(window.decorView)
+                    if (windowInsetController != null) {
+                        windowInsetController.systemBarsBehavior =
+                            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                        windowInsetController.hide(WindowInsetsCompat.Type.navigationBars())
+                        if (window.decorView.rootWindowInsets != null) {
+                            window.decorView.rootWindowInsets.getInsetsIgnoringVisibility(
+                                WindowInsetsCompat.Type.navigationBars()
+                            )
+                        }
+                        window.setDecorFitsSystemWindows(true)
+                    }
+                }
+            } else {
+                window.decorView.systemUiVisibility = (
+                        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        )
+            }
+
     }
 
 }

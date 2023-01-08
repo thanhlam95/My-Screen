@@ -5,18 +5,15 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
-import android.os.PersistableBundle
-import android.preference.PreferenceManager
 import android.util.Log
-import android.view.View
 import androidx.annotation.LayoutRes
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.ViewModelProvider
 import com.ltl.myscreen.utils.SharePreferenceUtils
+import com.ltl.myscreen.utils.Utils
 import java.util.*
 import javax.inject.Inject
 
@@ -66,4 +63,13 @@ abstract class BaseActivity<  DB : ViewDataBinding>( @LayoutRes val layoutRes: I
          return true
      }
 
+     override fun onWindowFocusChanged(hasFocus: Boolean) {
+         super.onWindowFocusChanged(hasFocus)
+//         Utils.hideSystemNavigationBar(window)
+     }
+
+     override fun onResume() {
+         super.onResume()
+//         Utils.hideSystemNavigationBar(window)
+     }
  }

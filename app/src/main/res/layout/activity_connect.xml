@@ -122,7 +122,6 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:layout_marginBottom="32dp"
             android:background="@drawable/selector_connect_tv"
             android:gravity="center"
             android:paddingVertical="12dp"
@@ -131,9 +130,11 @@
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/linearLayoutCompat2"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/llInfoWifi"
+            app:layout_constraintVertical_bias="0.29000002" />
 
         <TextView
             android:id="@+id/tv_disconnect"
@@ -159,11 +160,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
-            android:layout_marginTop="14dp"
             android:layout_marginRight="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tv_connect">
+            app:layout_constraintStart_toStartOf="parent">
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -206,18 +206,16 @@
             app:constraint_referenced_ids="v_enter_cast_loading,spinkit_cast_loading,tv_cast_loading" />
 
         <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/linearLayoutCompat2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
             android:layout_marginEnd="8dp"
             android:layout_marginBottom="8dp"
             android:background="@drawable/shape_bg_native_home"
-            app:layout_constraintBottom_toTopOf="@+id/tv_connect"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/llInfoWifi"
-            app:layout_constraintVertical_bias="0.13">
+            app:layout_constraintStart_toStartOf="parent">
 
 
             <FrameLayout
