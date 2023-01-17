@@ -4,6 +4,7 @@ plugins {
     id 'com.google.firebase.crashlytics'
     id 'com.google.firebase.firebase-perf'
     id 'com.google.gms.google-services'
+    id 'maven-publish'
 }
 
 android {
@@ -152,4 +153,7 @@ dependencies {
     implementation 'com.github.eGame-Global:AndModuleRate:1.1.4'
 
     implementation 'apero:language.first.open:1.1.4@aar'
+    implementation 'com.github.barteksc:android-pdf-viewer:2.8.2'
+
+
 }
