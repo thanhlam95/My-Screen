@@ -10,4 +10,6 @@
     <color name="white">#FFFFFFFF</color>
     <color name="bg">#F1F1F1</color>
     <color name="color_background_gallery">#292A31</color>
+    <color name="black_overlay">#66000000</color>
+
 </resources>

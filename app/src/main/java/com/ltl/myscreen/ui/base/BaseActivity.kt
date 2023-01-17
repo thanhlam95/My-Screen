@@ -13,18 +13,16 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.ViewModelProvider
 import com.ltl.myscreen.utils.SharePreferenceUtils
-import com.ltl.myscreen.utils.Utils
 import java.util.*
 import javax.inject.Inject
 
-abstract class BaseActivity<  DB : ViewDataBinding>( @LayoutRes val layoutRes: Int) :AppCompatActivity()
- {
+abstract class BaseActivity<DB : ViewDataBinding>(@LayoutRes val layoutRes: Int) :
+    AppCompatActivity() {
 
 
-
-         val PERMISSIONS_READ  = arrayOf(
-             Manifest.permission.READ_EXTERNAL_STORAGE
-         )
+    val PERMISSIONS_READ = arrayOf(
+        Manifest.permission.READ_EXTERNAL_STORAGE
+    )
 
 
     @Inject
@@ -34,42 +32,59 @@ abstract class BaseActivity<  DB : ViewDataBinding>( @LayoutRes val layoutRes: I
     val binding by lazy {
         DataBindingUtil.setContentView(this, layoutRes) as DB
     }
-     override fun onCreate(savedInstanceState: Bundle?) {
-         super.onCreate(savedInstanceState)
-         updateLanguageCurrent(SharePreferenceUtils.getLanguageApp(this))
-         Log.e("BaseActivity", "onCreate: ${SharePreferenceUtils.getLanguageApp(this)}")
-         setContentView(binding.root)
 
-     }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        updateLanguageCurrent(SharePreferenceUtils.getLanguageApp(this))
+        Log.e("BaseActivity", "onCreate: ${SharePreferenceUtils.getLanguageApp(this)}")
+        setContentView(binding.root)
+
+    }
 
 
+      fun getPermission(): Array<String> {
+        return arrayOf(
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE
+        )
+    }
 
-      private fun updateLanguageCurrent(localeCode: String?) {
-         val config = Configuration()
-         val locale = Locale(localeCode)
-         Locale.setDefault(locale)
-         config.locale = locale
-         baseContext.resources
-             .updateConfiguration(config, baseContext.resources.displayMetrics)
-     }
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    open fun checkPermission(per: Array<String>): Boolean {
+        for (s in per) {
+            if (checkSelfPermission(s) != PackageManager.PERMISSION_GRANTED) {
+                return false
+            }
+        }
+        return true
+    }
 
-     @RequiresApi(Build.VERSION_CODES.M)
-      fun   hasPermissions(per: Array<String>): Boolean {
-         for (permission in per) {
-             if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
-                 return false
-             }
-         }
-         return true
-     }
+    private fun updateLanguageCurrent(localeCode: String?) {
+        val config = Configuration()
+        val locale = Locale(localeCode)
+        Locale.setDefault(locale)
+        config.locale = locale
+        baseContext.resources
+            .updateConfiguration(config, baseContext.resources.displayMetrics)
+    }
 
-     override fun onWindowFocusChanged(hasFocus: Boolean) {
-         super.onWindowFocusChanged(hasFocus)
+    @RequiresApi(Build.VERSION_CODES.M)
+    fun hasPermissions(per: Array<String>): Boolean {
+        for (permission in per) {
+            if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+                return false
+            }
+        }
+        return true
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
 //         Utils.hideSystemNavigationBar(window)
-     }
+    }
 
-     override fun onResume() {
-         super.onResume()
+    override fun onResume() {
+        super.onResume()
 //         Utils.hideSystemNavigationBar(window)
-     }
- }
+    }
+}

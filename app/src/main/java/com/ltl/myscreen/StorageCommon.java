@@ -13,6 +13,7 @@ public class StorageCommon {
     private InterstitialAd tutorialInterstitialAd;
     private InterstitialAd tutorialInterstitialAdFinal;
     private ApInterstitialAd tutorialInterstitialViewFile;
+    private ApInterstitialAd interstitialViewOffice;
     public MutableLiveData<NativeAd> nativeLanguage  = new MutableLiveData<>();
     public MutableLiveData<ApNativeAd> nativeMain  = new MutableLiveData<>();
     public ApInterstitialAd getInterstitialAdCastTv() {
@@ -48,5 +49,13 @@ public class StorageCommon {
 
     public void setTutorialInterstitialViewFile(ApInterstitialAd tutorialInterstitialViewFile) {
         this.tutorialInterstitialViewFile = tutorialInterstitialViewFile;
+    }
+
+    public ApInterstitialAd getInterstitialViewOffice() {
+        return interstitialViewOffice;
+    }
+
+    public void setInterstitialViewOffice(ApInterstitialAd interstitialViewOffice) {
+        this.interstitialViewOffice = interstitialViewOffice;
     }
 }

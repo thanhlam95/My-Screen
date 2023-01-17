@@ -32,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -48,8 +48,9 @@
                         android:id="@+id/iv_screen_cast"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
+                        android:scaleType="fitXY"
                         android:src="@drawable/img_screen_cast"
-                        app:layout_constraintDimensionRatio="1:1"
+                        app:layout_constraintDimensionRatio="1.5:1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -100,8 +101,9 @@
                         android:id="@+id/iv_screen_video"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
+                        android:scaleType="fitXY"
                         android:src="@drawable/img_video_player"
-                        app:layout_constraintDimensionRatio="1:1"
+                        app:layout_constraintDimensionRatio="1.5:1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.0"
                         app:layout_constraintStart_toStartOf="parent"
@@ -147,7 +149,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout"
                 android:layout_width="0dp"
-                android:layout_height="80dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:background="@drawable/shape_bg_white_rd8"
                 android:padding="8dp"
@@ -155,10 +157,11 @@
                 app:layout_constraintStart_toStartOf="@+id/linearLayoutCompat"
                 app:layout_constraintTop_toBottomOf="@+id/linearLayoutCompat">
 
+
                 <ImageView
                     android:id="@+id/imgGoogle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
                     app:layout_constraintEnd_toStartOf="@+id/imgYoutube"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -166,21 +169,72 @@
 
                 <ImageView
                     android:id="@+id/imgYoutube"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imgGoogle"
-                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/imgGoogle"
                     app:srcCompat="@drawable/icon_youtube" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/shape_bg_white_rd8"
+                android:padding="8dp"
+                app:layout_constraintEnd_toEndOf="@+id/linearLayoutCompat"
+                app:layout_constraintStart_toStartOf="@+id/linearLayoutCompat"
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout">
+
+                <ImageView
+                    android:id="@+id/imgPDF"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/imgDoc"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_file_pdf" />
+
+                <ImageView
+                    android:id="@+id/imgDoc"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintEnd_toStartOf="@+id/imgExcel"
+                    app:layout_constraintStart_toEndOf="@+id/imgPDF"
+                    app:layout_constraintTop_toTopOf="@+id/imgPDF"
+                    app:srcCompat="@drawable/ic_file_doc" />
+
+                <ImageView
+                    android:id="@+id/imgExcel"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintEnd_toStartOf="@+id/imgPPT"
+                    app:layout_constraintStart_toEndOf="@+id/imgDoc"
+                    app:layout_constraintTop_toTopOf="@+id/imgDoc"
+                    app:srcCompat="@drawable/ic_file_xls" />
+
+                <ImageView
+                    android:id="@+id/imgPPT"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imgExcel"
+                    app:layout_constraintTop_toTopOf="@+id/imgExcel"
+                    app:srcCompat="@drawable/ic_file_ppt" />
+
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout"
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout2"
                 app:layout_constraintVertical_bias="1.0">
 
                 <include

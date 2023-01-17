@@ -15,8 +15,8 @@ android {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
         targetSdk 32
-        versionCode 14
-        versionName "1.2.9"
+        versionCode 15
+        versionName "1.3.0"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -56,9 +56,11 @@ android {
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-3940256099942544/6300978111\""
+            buildConfigField "String", "ads_inter_view_office", "\"ca-app-pub-3940256099942544/6300978111\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-3940256099942544/2247696110\""
+            buildConfigField "String", "ads_native_office", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "boolean", "build_debug", "true"
         }
         appRelease {
@@ -72,8 +74,10 @@ android {
             buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544\""
             buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-9406599212501913/2181001352\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/8267063400\""
+            buildConfigField "String", "ads_inter_view_office", "\"ca-app-pub-9406599212501913/3487688406\""
             buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-9406599212501913/4371200362\""
             buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-9406599212501913/2632456715\""
+            buildConfigField "String", "ads_native_office", "\"ca-app-pub-9406599212501913/3595499611\""
             buildConfigField "boolean", "build_debug", "false"
         }
     }
@@ -118,6 +122,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'com.google.android.material:material:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation project(path: ':office-reader')
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
@@ -154,6 +159,9 @@ dependencies {
 
     implementation 'apero:language.first.open:1.1.4@aar'
     implementation 'com.github.barteksc:android-pdf-viewer:2.8.2'
+
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.3'
 
 
 }

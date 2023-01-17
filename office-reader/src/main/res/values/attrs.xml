@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="OfficeReaderView">
+        <attr name="officeView" format="reference"/>
+        <attr name="toolbar" format="reference"/>
+        <attr name="adsViewBottom" format="reference"/>
+        <attr name="adsViewTop" format="reference"/>
+    </declare-styleable>
+</resources>

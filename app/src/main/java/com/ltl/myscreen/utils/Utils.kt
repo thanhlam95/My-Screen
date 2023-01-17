@@ -41,6 +41,14 @@ object Utils {
         return Build.VERSION.SDK_INT >= 26
     }
 
+    fun formatDateToHumanReadable(l: Long): String  {
+        return SimpleDateFormat("MMM dd yyyy", Locale.getDefault()).format(
+            Date(
+                l
+            )
+        )
+    }
+
     fun convertDpToPixel(dp: Float, context: Context): Int {
         val resources = context.resources
         val metrics = resources.displayMetrics

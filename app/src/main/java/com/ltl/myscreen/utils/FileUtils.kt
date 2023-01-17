@@ -28,6 +28,11 @@ object FileUtils {
     const val MINE_TYPE_VIDEO = "video/*"
     const val MINE_TYPE_IMAGE = "image/*"
 
+    const val FILE_PDF = 1
+    const val FILE_DOC = 2
+    const val FILE_EXCEL = 3
+    const val FILE_PPT = 4
+
     fun getFolderDir(): File {
         val dir: File = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             File(
@@ -269,5 +274,32 @@ object FileUtils {
             resolutionValue = 352 * 240
         }
         return resolutionValue
+    }
+
+
+    fun  isDocumentFile(path: String):Boolean{
+        return if (path.endsWith(".txt")) {
+            true
+        } else if (path.endsWith(".ppt") || path.endsWith(".pptx")) {
+            true
+        } else if (path.endsWith(".xls") || path.endsWith(".xlsx") || path.endsWith(".xlsm")) {
+            true
+        } else if (path.endsWith(".pdf") ||path.endsWith(".PDF")  ) {
+            true
+        } else path.endsWith(".doc") || path.endsWith(".docx")
+
+    }
+
+    fun isTxtFile(path:String):Boolean{
+        return   (path.endsWith(".txt"))||path.endsWith(".doc") || path.endsWith(".docx")
+    }
+    fun isPPTFile(path:String):Boolean{
+        return (path.endsWith(".ppt") || path.endsWith(".pptx"))
+    }
+    fun isXLSFile(path:String):Boolean{
+        return (path.endsWith(".xls") || path.endsWith(".xlsx") || path.endsWith(".xlsm"))
+    }
+    fun isPDFFile(path:String):Boolean{
+        return (path.endsWith(".pdf") ||path.endsWith(".PDF")  )
     }
 }

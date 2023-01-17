@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Offices Reader</string>
+
+    <string name="sys_button_ok">oke</string>
+    <string name="sys_button_cancel">cancel</string>
+    <string name="file_toolsbar_rename">file name toolbar</string>
+    <string name="pg_toolsbar_note">toolbar note</string>
+
+    <string name="title_request_permission">Permission request</string>
+    <string name="request_permission_all_file">This app cannot run without does not have the Manage all files on a storage permissions in Android 11 and higher. Please grant permission.</string>
+    <string name="request_permission">This app can\'t run because it does not have the read and write permissions. Please grant permission.</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="text_msg_pdf_uri_null">File data is empty!</string>
+    <string name="input_password">Please input your password file</string>
+    <string name="type_your_pass_file">Type your password</string>
+    <string name="load_file_error">Error to load file!</string>
+    <string name="not_support_file">Don\'t support this file!</string>
+
+    <string name="not_supported">not_supported</string>
+    <string name="fill_out_text_field">fill out text field</string>
+    <string name="choose_value">Choose Value</string>
+    <string name="select_certificate_and_sign">select_certificate_and_sign?</string>
+    <string name="signature_checked">signature_checked</string>
+    <string name="cannot_open_file_Path">Can not File Path</string>
+    <string name="cannot_open_buffer">Can not buffer</string>
+    <string name="searching">searching…</string>
+    <string name="no_match_found">No match found</string>
+</resources>

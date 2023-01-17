@@ -1,18 +1,18 @@
 package com.ltl.myscreen.ui.activity
 
 import android.content.Intent
-import android.content.res.Resources
-import androidx.appcompat.app.AppCompatActivity
+import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.ads.wrapper.StatusAd
-import com.ads.control.billing.AppPurchase
-import com.google.android.gms.ads.LoadAdError
+import com.apero.androidreader.constant.MainConstant
+import com.apero.androidreader.utils.RealPathUtil
 import com.ltl.apero.languageopen.ConfigKey
 import com.ltl.apero.languageopen.Language
 import com.ltl.apero.languageopen.LanguageFirstOpen
@@ -20,13 +20,16 @@ import com.ltl.apero.languageopen.LanguageListener
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
+import com.ltl.myscreen.ui.activity.docreader.ReadAllDocActivity
 import com.ltl.myscreen.utils.SharePreferenceUtils
-import com.ltl.myscreen.utils.Util.Companion.isShowLanguageFirstOpen
+import java.io.File
 
 class SplashActivity : AppCompatActivity() {
-
+    val TAG = "SplashActivity"
     private var languageFirstOpen: LanguageFirstOpen? = null
     private var isFirstOpen = false
+    private var data: Uri? = null
+    private var pathFile: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +37,12 @@ class SplashActivity : AppCompatActivity() {
         if (SharePreferenceUtils.getCountOpenApp() == 0)
             isFirstOpen = true
         SharePreferenceUtils.setCountOpenApp()
+
+        data = intent.data
+        if (data != null) {
+
+            getDataIntent()
+        }
         AperoAd.getInstance().loadSplashInterstitialAds(
             this,
             BuildConfig.ads_inter_splash,
@@ -49,6 +58,24 @@ class SplashActivity : AppCompatActivity() {
         }
     }
 
+
+    private fun getDataIntent() {
+         try {
+            Log.e(TAG, "getDataIntent Authority: " + data!!.authority)
+            if ("application/pdf" == intent.type) {
+                pathFile = data!!.path
+                return
+            }
+            pathFile = RealPathUtil.getPathFromData(this, intent)
+            if (!File(pathFile).exists()) {
+                Log.e("DataPDF", "File not exist :$pathFile")
+                finish()
+                return
+            }
+        } catch (exx: Exception) {
+            exx.printStackTrace()
+        }
+    }
     private fun loadNativeMain() {
         AperoAd.getInstance().loadNativeAdResultCallback(
             this,
@@ -90,10 +117,55 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun startMain() {
+        if (pathFile != null) {
+            openPdfIntent(pathFile!!)
+            return
+        }
+
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
 
+
+    private fun openPdfIntent(path: String) {
+        val file = File(path)
+        val intentMain = Intent(this, MainActivity::class.java)
+        intentMain.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intentMain)
+        finish()
+        if (file.exists()) {
+            var i: Intent? = null
+            Log.e("openPdfIntent", "path:$path")
+            i = if (path.endsWith(".txt")) {
+                Intent(this, ReadAllDocActivity::class.java)
+            } else if (path.endsWith(".ppt") || path.endsWith(".pptx")) {
+                Intent(this, ReadAllDocActivity::class.java)
+            } else if (path.endsWith(".xls") || path.endsWith(".xlsx") || path.endsWith(".xlsm")) {
+                Intent(this, ReadAllDocActivity::class.java)
+            } else if (path.endsWith(".pdf") || intent != null && "application/pdf" == intent.type) {
+                PdfViewActivity.start(this, intent.data!!)
+                finish()
+                return
+            } else if (path.endsWith(".doc") || path.endsWith(".docx")) {
+                Intent(this, ReadAllDocActivity::class.java)
+            } else {
+                Toast.makeText(this, "No support file", Toast.LENGTH_SHORT).show()
+                return
+            }
+            i.putExtra(MainConstant.INTENT_FILED_FILE_URI, data)
+            i.putExtra(MainConstant.INTENT_FILED_FILE_PATH, path)
+            i.putExtra(MainConstant.INTENT_FILED_FILE_NAME, file.name)
+            startActivity(i)
+        } else {
+            if (intent != null && "application/pdf" == intent.type) {
+                Log.e("openPdfIntent", "uri:" + intent.data)
+                PdfViewActivity.start(this, intent.data!!)
+                finish()
+                return
+            } else Toast.makeText(this, "File not exist", Toast.LENGTH_SHORT).show()
+        }
+        finish()
+    }
 
     private fun configLanguageFirstOpen() {
         val list: MutableList<Language> = ArrayList()

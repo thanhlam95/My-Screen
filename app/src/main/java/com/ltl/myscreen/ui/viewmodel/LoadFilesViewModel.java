@@ -1,0 +1,24 @@
+package com.ltl.myscreen.ui.viewmodel;
+
+import androidx.lifecycle.LiveData;
+
+import com.ltl.myscreen.model.FilePdf;
+import com.ltl.myscreen.provider.PdfFileProvider;
+import com.ltl.myscreen.ui.base.BaseViewModel;
+
+import java.util.List;
+
+public class LoadFilesViewModel extends BaseViewModel {
+    private PdfFileProvider pdfFileProvider = PdfFileProvider.getInstance();
+
+    public LiveData<List<FilePdf>> getPdfFileListLiveData() {
+        return pdfFileProvider.getPdfFileListLiveData();
+    }
+    public LiveData<List<FilePdf>> getAllFileListLiveData() {
+        return pdfFileProvider.getAllFileListLiveData();
+    }
+
+    public void loadAllPdfFiles() {
+        pdfFileProvider.loadAllPdfFiles();
+    }
+}

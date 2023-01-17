@@ -117,4 +117,14 @@
     <string name="language">Language</string>
     <string name="start">Start</string>
     <string name="google" translatable="false">Google</string>
+    <string name="ok" translatable="false">OK</string>
+
+    <string name="title_request_permission">Permission request</string>
+    <string name="request_permission">This app can\'t run because it does not have the read and write permissions. Please grant permission.</string>
+
+    <string name="exit_app_has_no_permission">This app can\'t run because it does not have the read and write permissions. The app will now exit.</string>
+    <string name="request_permission_all_file">This app cannot run without does not have the Manage all files on a storage permissions in Android 11. Please grant permission.</string>
+    <string name="cancel">Cancel</string>
+    <string name="all_file">File Office</string>
+
 </resources>
