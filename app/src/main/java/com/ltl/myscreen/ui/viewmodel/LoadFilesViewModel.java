@@ -1,5 +1,7 @@
 package com.ltl.myscreen.ui.viewmodel;
 
+import android.content.Context;
+
 import androidx.lifecycle.LiveData;
 
 import com.ltl.myscreen.model.FilePdf;
@@ -18,7 +20,7 @@ public class LoadFilesViewModel extends BaseViewModel {
         return pdfFileProvider.getAllFileListLiveData();
     }
 
-    public void loadAllPdfFiles() {
-        pdfFileProvider.loadAllPdfFiles();
+    public void loadAllPdfFiles(Context context) {
+        pdfFileProvider.loadAllPdfFiles(context);
     }
 }

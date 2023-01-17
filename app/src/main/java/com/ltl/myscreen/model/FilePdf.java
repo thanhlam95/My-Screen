@@ -15,6 +15,11 @@ public class FilePdf {
 		this.path = path;
 	}
 
+	public FilePdf(String name, Uri fileUri) {
+		this.name = name;
+		this.fileUri = fileUri;
+	}
+
 	public FilePdf(String name, String path, long dateAdded, Uri fileUri) {
 		this.name = name;
 		this.path = path;

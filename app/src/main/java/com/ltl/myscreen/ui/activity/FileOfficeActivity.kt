@@ -45,7 +45,7 @@ class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.acti
         viewModel.allFileListLiveData.observe(this, Observer {
             adapter.setDataFiles(it)
         })
-        viewModel.loadAllPdfFiles()
+        viewModel.loadAllPdfFiles(this)
         loadAdsNative()
         loadAdsInter()
     }
@@ -90,11 +90,12 @@ class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.acti
                 override fun onNextAction() {
                     super.onNextAction()
 
-                    if (filePdf.path.endsWith(".pdf") || filePdf.path.endsWith(".pdf")) {
+                    if (filePdf.path.endsWith(".pdf") || filePdf.path.endsWith(".pdf") || filePdf.fileUri.path!!.endsWith(".pdf")) {
                         PdfViewActivity.start(this@FileOfficeActivity, filePdf.path)
                         return
                     }
                     val i = Intent(this@FileOfficeActivity, ReadAllDocActivity::class.java)
+                    i.putExtra(MainConstant.INTENT_FILED_FILE_URI, filePdf.fileUri)
                     i.putExtra(MainConstant.INTENT_FILED_FILE_PATH, filePdf.path)
                     i.putExtra(MainConstant.INTENT_FILED_FILE_NAME, filePdf.name)
                     startActivity(i)
