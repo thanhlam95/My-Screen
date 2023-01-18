@@ -99,7 +99,6 @@ class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.acti
     }
 
     private fun openFile(filePdf: FilePdf) {
-
         AperoAd.getInstance().forceShowInterstitial(
             this,
             App.getInstance().getStorageCommon().interstitialViewOffice,

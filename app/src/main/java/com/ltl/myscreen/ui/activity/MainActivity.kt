@@ -52,11 +52,43 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
         binding.imgGoogle.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_google")
-            WebViewActivity.startGoogle(this)
+            AperoAd.getInstance().forceShowInterstitial(
+                this,
+                App.getInstance().getStorageCommon().interstitialAdCastTv,
+                object :
+                    AperoAdCallback() {
+                    override fun onNextAction() {
+                        if (hasPermissions(PERMISSIONS_READ)) {
+                            WebViewActivity.startGoogle(this@MainActivity)
+                        } else {
+                            requestPermissions(
+                                PERMISSIONS_READ,
+                                EXTDIR_REQUEST_CODE
+                            )
+                        }
+                    }
+                }, true
+            )
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
-            WebViewActivity.startYoutube(this)
+            AperoAd.getInstance().forceShowInterstitial(
+                this,
+                App.getInstance().getStorageCommon().interstitialAdCastTv,
+                object :
+                    AperoAdCallback() {
+                    override fun onNextAction() {
+                        if (hasPermissions(PERMISSIONS_READ)) {
+                            WebViewActivity.startYoutube(this@MainActivity)
+                        } else {
+                            requestPermissions(
+                                PERMISSIONS_READ,
+                                EXTDIR_REQUEST_CODE
+                            )
+                        }
+                    }
+                }, true
+            )
         }
         binding.ctlVideoPlayer.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
@@ -115,7 +147,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         })
     }
 
-    private fun selectFileOffice(type: Int){
+    private fun selectFileOffice(type: Int) {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             if (Environment.isExternalStorageManager()) {
                 openFileOffice(type)
@@ -130,13 +162,13 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
             }
         } else {
-             openFileOffice(type)
+            openFileOffice(type)
 
         }
 
     }
 
-    private fun openFileOffice(type:Int){
+    private fun openFileOffice(type: Int) {
 
 /*        when(type){
             FILE_PDF ->             startActivity(Intent(this, FileOfficeActivity::class.java))
@@ -144,7 +176,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             FILE_EXCEL ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_PPT ->             startActivity(Intent(this, FileOfficeActivity::class.java))
         }*/
-        FileOfficeActivity.start(this,type)
+        FileOfficeActivity.start(this, type)
     }
 
 
