@@ -108,7 +108,7 @@ public class AllFileListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 });
                 holder.binding.tvTime.setText(Utils.INSTANCE.formatDateToHumanReadable(pdf.getDateAdded()));
                 holder.binding.pdfName.setText(pdf.getName());
-                holder.binding.pdfPath.setText(new File(pdf.getPath()).getParent());
+                holder.binding.pdfPath.setText( pdf.getPath() );
                 holder.binding.viewParrent.setOnClickListener(view -> {
                     try {
                         if (callback != null) {

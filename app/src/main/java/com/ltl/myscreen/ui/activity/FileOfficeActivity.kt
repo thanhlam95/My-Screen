@@ -1,5 +1,6 @@
 package com.ltl.myscreen.ui.activity
 
+import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -27,12 +28,32 @@ import com.ltl.myscreen.ui.viewmodel.LoadFilesViewModel
 class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.activity_file_office),
     OnActionCallback {
 
+    companion object{
+        fun start(context: Context, type:Int){
+            val intent = Intent(context,FileOfficeActivity::class.java)
+            intent.putExtra("type",type)
+            context.startActivity(intent)
+        }
+    }
+
     lateinit var adapter: AllFileListAdapter
 
     val viewModel = LoadFilesViewModel()
+    private var type = 1
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
+        initData()
+        loadAdsNative()
+        loadAdsInter()
+    }
+
+    private fun initData() {
+        type = intent.getIntExtra("type",1)
+        viewModel.allFileListLiveData.observe(this, Observer {
+            adapter.setDataFiles(it)
+        })
+        viewModel.loadAllPdfFiles(this, type)
     }
 
     private fun initView() {
@@ -42,12 +63,8 @@ class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.acti
         adapter.setCallback(this)
         binding.rvAllFile.layoutManager = LinearLayoutManager(this)
         binding.rvAllFile.adapter = adapter
-        viewModel.allFileListLiveData.observe(this, Observer {
-            adapter.setDataFiles(it)
-        })
-        viewModel.loadAllPdfFiles(this)
-        loadAdsNative()
-        loadAdsInter()
+
+
     }
 
     private fun loadAdsNative() {

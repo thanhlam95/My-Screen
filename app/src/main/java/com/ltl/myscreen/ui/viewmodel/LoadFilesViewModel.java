@@ -20,7 +20,7 @@ public class LoadFilesViewModel extends BaseViewModel {
         return pdfFileProvider.getAllFileListLiveData();
     }
 
-    public void loadAllPdfFiles(Context context) {
-        pdfFileProvider.loadAllPdfFiles(context);
+    public void loadAllPdfFiles(Context context, int type) {
+        pdfFileProvider.loadAllPdfFiles(context,type);
     }
 }

@@ -93,7 +93,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
         binding.imgPPT.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("view_ppt")
-            selectFileOffice(FILE_PDF)
+            selectFileOffice(FILE_PPT)
         }
 
         loadAds()
@@ -138,12 +138,13 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
     private fun openFileOffice(type:Int){
 
-        when(type){
+/*        when(type){
             FILE_PDF ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_DOC ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_EXCEL ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_PPT ->             startActivity(Intent(this, FileOfficeActivity::class.java))
-        }
+        }*/
+        FileOfficeActivity.start(this,type)
     }
 
 
