@@ -10,7 +10,6 @@ import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ads.control.funtion.AdCallback
-import com.apero.androidreader.constant.MainConstant
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
@@ -106,7 +105,7 @@ class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.acti
                 override fun onNextAction() {
                     super.onNextAction()
 
-                    if (filePdf.path.endsWith(".pdf") || filePdf.path.endsWith(".pdf") || filePdf.fileUri.path!!.endsWith(".pdf")) {
+/*                    if (filePdf.path.endsWith(".pdf") || filePdf.path.endsWith(".pdf") || filePdf.fileUri.path!!.endsWith(".pdf")) {
                         PdfViewActivity.start(this@FileOfficeActivity, filePdf.path)
                         return
                     }
@@ -114,7 +113,7 @@ class FileOfficeActivity : BaseActivity<ActivityFileOfficeBinding>(R.layout.acti
                     i.putExtra(MainConstant.INTENT_FILED_FILE_URI, filePdf.fileUri)
                     i.putExtra(MainConstant.INTENT_FILED_FILE_PATH, filePdf.path)
                     i.putExtra(MainConstant.INTENT_FILED_FILE_NAME, filePdf.name)
-                    startActivity(i)
+                    startActivity(i)*/
                 }
             },true)
     }

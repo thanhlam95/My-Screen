@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import com.ads.control.ads.AperoAd
-import com.github.barteksc.pdfviewer.util.FitPolicy
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityPdfViewBinding
@@ -36,12 +35,12 @@ class PdfViewActivity : BaseActivity<ActivityPdfViewBinding>(R.layout.activity_p
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.include.ivBack.setOnClickListener { finish() }
-        binding.include.tvTitle.text = getString(R.string.list_video)
+        binding.include.tvTitle.text = getString(R.string.all_file)
 
         uriPdf = intent.getParcelableExtra<Uri>(URI_PDF)
         if (uriPdf == null)
             pathPdf = intent.getStringExtra(PATH_PDF)
-        if (uriPdf != null) {
+    /*    if (uriPdf != null) {
             binding.pdfView.fromUri(uriPdf)
                 .pages(0, 2, 1, 3, 3, 3) // all pages are displayed by default
                 .enableSwipe(true) // allows to block changing pages using swipe
@@ -83,7 +82,7 @@ class PdfViewActivity : BaseActivity<ActivityPdfViewBinding>(R.layout.activity_p
                 .pageFling(false) // make a fling change only a single page like ViewPager
                 .nightMode(false) // toggle night mode
                 .load();
-        }
+        }*/
         AperoAd.getInstance().loadBanner(this, BuildConfig.ad_banner_id)
 
     }

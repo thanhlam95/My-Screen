@@ -1,11 +1,13 @@
 package com.ltl.myscreen.ui.activity
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.annotation.RequiresApi
@@ -19,6 +21,7 @@ import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityMainBinding
+import com.ltl.myscreen.ui.activity.docreader.ReadAllDocActivity
 import com.ltl.myscreen.ui.base.BaseActivity
 import com.ltl.myscreen.utils.FileUtils.FILE_DOC
 import com.ltl.myscreen.utils.FileUtils.FILE_EXCEL
@@ -30,8 +33,10 @@ import com.ltl.myscreen.utils.Util.Companion.reviewApp
 import com.rate.control.CallbackListener
 import com.rate.control.funtion.RateUtils
 
+
 class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     private var isRequestPermissionAndroid11 = false
+    private var TAG = "MainActivity"
 
     val EXTDIR_REQUEST_CODE = 99
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -148,35 +153,70 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     }
 
     private fun selectFileOffice(type: Int) {
+
+/*
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             if (Environment.isExternalStorageManager()) {
                 openFileOffice(type)
             } else {
                 requestPermissionAndroid11()
             }
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (!checkPermission(getPermission())) {
-                requestPermissions(getPermission(), 2)
-            } else {
-                openFileOffice(type)
+        } else
+         */
+        AperoAd.getInstance().forceShowInterstitial(
+            this,
+            App.getInstance().getStorageCommon().interstitialAdCastTv,
+            object :
+                AperoAdCallback() {
+                override fun onNextAction() {
+                    if (!checkPermission(getPermission())) {
+                        requestPermissions(getPermission(), 2)
+                    } else {
+                        openFileOffice(type)
+                    }
+                }
+            }, true
+        )
 
-            }
-        } else {
-            openFileOffice(type)
 
-        }
 
     }
 
-    private fun openFileOffice(type: Int) {
+    private val OPEN_DIRECTORY_REQUEST_CODE = 909
+    var mimeTypes = arrayOf(
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",  // .doc & .docx
+        "application/vnd.ms-powerpoint",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",  // .ppt & .pptx
+        "application/vnd.ms-excel",
+        "text/plain",
+        "application/vnd.ms-word.document.macroenabled.12",
+        "application/vnd.ms-excel.addin.macroenabled.12",
+        "application/vnd.ms-excel.template.macroenabled.12",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",  // .xls & .xlsx
+        "application/pdf",
+        "application/msword",
+    )
+
+    private fun openFileOffice(typeFile: Int) {
 
 /*        when(type){
             FILE_PDF ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_DOC ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_EXCEL ->             startActivity(Intent(this, FileOfficeActivity::class.java))
             FILE_PPT ->             startActivity(Intent(this, FileOfficeActivity::class.java))
-        }*/
+        }
         FileOfficeActivity.start(this, type)
+
+        */
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
+
+            // mimeTypes = mimeTypes
+        }
+
+        startActivityForResult(intent, OPEN_DIRECTORY_REQUEST_CODE)
     }
 
 
@@ -284,4 +324,41 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             }
         }
     }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        Log.e(">>>>>>", "check")
+        if (requestCode == OPEN_DIRECTORY_REQUEST_CODE
+            && resultCode == Activity.RESULT_OK
+        ) {
+            // The result data contains a URI for the document or directory that
+            // the user selected.
+            data?.data?.also { uri ->
+                openFile2(uri)
+            }
+        }
+
+    }
+
+    fun openFile2(pickerInitialUri: Uri) {
+         val intent = Intent(Intent.ACTION_VIEW)
+        intent.setDataAndType( pickerInitialUri , "application/*")
+        intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY
+        startActivity(intent)
+    }
+
+    private fun openFile(uri: Uri) {
+        Log.d(TAG, "openFile: $uri")
+
+        if (uri.path!!.endsWith(".pdf")) {
+            PdfViewActivity.start(this, uri)
+            return
+        }
+        val i = Intent(this, ReadAllDocActivity::class.java)
+//        i.putExtra(MainConstant.INTENT_FILED_FILE_URI, uri)
+        i.data = uri
+        i.action = Intent.ACTION_VIEW
+        startActivity(i)
+    }
+
 }

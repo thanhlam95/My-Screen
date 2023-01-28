@@ -11,8 +11,6 @@ import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.ads.wrapper.StatusAd
-import com.apero.androidreader.constant.MainConstant
-import com.apero.androidreader.utils.RealPathUtil
 import com.ltl.apero.languageopen.ConfigKey
 import com.ltl.apero.languageopen.Language
 import com.ltl.apero.languageopen.LanguageFirstOpen
@@ -60,7 +58,7 @@ class SplashActivity : AppCompatActivity() {
 
 
     private fun getDataIntent() {
-         try {
+/*         try {
             Log.e(TAG, "getDataIntent Authority: " + data!!.authority)
             if ("application/pdf" == intent.type) {
                 pathFile = data!!.path
@@ -74,7 +72,7 @@ class SplashActivity : AppCompatActivity() {
             }
         } catch (exx: Exception) {
             exx.printStackTrace()
-        }
+        }*/
     }
     private fun loadNativeMain() {
         AperoAd.getInstance().loadNativeAdResultCallback(
@@ -128,7 +126,7 @@ class SplashActivity : AppCompatActivity() {
 
 
     private fun openPdfIntent(path: String) {
-        val file = File(path)
+   /*     val file = File(path)
         val intentMain = Intent(this, MainActivity::class.java)
         intentMain.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intentMain)
@@ -164,7 +162,7 @@ class SplashActivity : AppCompatActivity() {
                 return
             } else Toast.makeText(this, "File not exist", Toast.LENGTH_SHORT).show()
         }
-        finish()
+        finish()*/
     }
 
     private fun configLanguageFirstOpen() {

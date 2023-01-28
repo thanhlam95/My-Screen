@@ -44,8 +44,7 @@ abstract class BaseActivity<DB : ViewDataBinding>(@LayoutRes val layoutRes: Int)
 
       fun getPermission(): Array<String> {
         return arrayOf(
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE
+            Manifest.permission.READ_EXTERNAL_STORAGE
         )
     }
 

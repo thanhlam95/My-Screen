@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "My Screen"
 include ':app'
-include ':office-reader'
