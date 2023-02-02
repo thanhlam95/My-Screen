@@ -23,7 +23,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyScreen"
         tools:targetApi="31">
-
+         <service
+             android:name=".service.MyFirebaseMessagingService"
+             android:exported="true">
+             <intent-filter>
+                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
+             </intent-filter>
+         </service>
         <activity
             android:name=".ui.activity.VideoViewActivity"
             android:exported="false">
