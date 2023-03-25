@@ -15,8 +15,8 @@ android {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
         targetSdk 32
-        versionCode 20
-        versionName "1.4.0"
+        versionCode 23
+        versionName "1.5.0"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -46,11 +46,12 @@ android {
 
     flavorDimensions "default"
     productFlavors {
-        appTest {
+        appDev {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-4973559944609228~5503302061" ]
             buildConfigField "String", "ad_banner_id", "\"ca-app-pub-3940256099942544/6300978111\""
             buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-3940256099942544/1033173712\""
+            buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_native_main", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-3940256099942544/2247696110\""
@@ -63,15 +64,16 @@ android {
             buildConfigField "String", "ads_native_office", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "boolean", "build_debug", "true"
         }
-        appRelease {
+        appProd {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-9406599212501913~5449286811" ]
             buildConfigField "String", "ad_banner_id", "\"ca-app-pub-9406599212501913/6835316830\""
             buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/7038496815\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-9406599212501913/2795999478\""
+            buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-9406599212501913/6164485846\""
             buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/5725415140\""
             buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-9406599212501913/6452173451\""
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6315645925\""
-            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544\""
+            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/9664365316\""
             buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-9406599212501913/2181001352\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/8267063400\""
             buildConfigField "String", "ads_inter_view_office", "\"ca-app-pub-9406599212501913/3487688406\""
@@ -122,6 +124,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'com.google.android.material:material:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation project(path: ':selectmedia')
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
@@ -133,6 +136,7 @@ dependencies {
     // Add the Firebase Crashlytics SDK.
     implementation 'com.google.firebase:firebase-crashlytics'
     implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-perf'
 
     implementation 'com.google.firebase:firebase-analytics-ktx'
     //core play google
@@ -142,7 +146,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:21.3.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
     //module ads Apero
-    implementation 'com.github.AperoVN:AperoModuleAds:5.0.0-alpha08'
+    implementation 'apero-inhouse:apero-ads:1.0.3-alpha02'
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
 
     implementation 'com.facebook.android:facebook-android-sdk:12.0.1'

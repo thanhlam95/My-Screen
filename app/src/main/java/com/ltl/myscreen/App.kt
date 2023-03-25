@@ -2,9 +2,9 @@ package com.ltl.myscreen
 
 import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdConfig
 import com.ads.control.application.AdsMultiDexApplication
 import com.ads.control.billing.AppPurchase
+import com.ads.control.config.AperoAdConfig
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferencesManager
@@ -17,24 +17,28 @@ class App : AdsMultiDexApplication() {
             return instance!!
         }
     }
+
     private var storageCommon: StorageCommon? = null
 
     fun getStorageCommon(): StorageCommon {
         return storageCommon!!
     }
+
     override fun onCreate() {
         super.onCreate()
-        instance =this
+        instance = this
         storageCommon = StorageCommon()
         Fresco.initialize(this)
         SharePreferencesManager.initializeInstance(this)
-        AppPurchase.getInstance().setProductId(AppPurchase.PRODUCT_ID_TEST)
-        AppPurchase.getInstance().initBilling(this)
+        AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
         FirebaseAnalyticUtils.init(this)
+
+        val environment =
+            if (BuildConfig.build_debug) AperoAdConfig.ENVIRONMENT_DEVELOP else AperoAdConfig.ENVIRONMENT_PRODUCTION
+        aperoAdConfig = AperoAdConfig(this, AperoAdConfig.PROVIDER_ADMOB, environment)
+
         aperoAdConfig.listDeviceTest = getListTestDeviceId()
-//        aperoAdConfig.idAdResume = getOpenAppAdId()
-        aperoAdConfig.setVariant(BuildConfig.build_debug)
-        aperoAdConfig.application = this
+        aperoAdConfig.idAdResume = getOpenAppAdId()
 
         AperoAd.getInstance().init(this, aperoAdConfig)
         Admob.getInstance().setOpenActivityAfterShowInterAds(true)

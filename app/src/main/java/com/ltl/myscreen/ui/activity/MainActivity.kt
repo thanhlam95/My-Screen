@@ -17,6 +17,7 @@ import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ads.control.billing.AppPurchase
 import com.ads.control.funtion.PurchaseListener
+import com.apero.selectmedia.select.SelectMediaActivity
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -97,7 +98,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
         binding.ctlVideoPlayer.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
-            AperoAd.getInstance().forceShowInterstitial(
+            SelectMediaActivity.startViewActivity(this,99)
+/*            AperoAd.getInstance().forceShowInterstitial(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
@@ -113,7 +115,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                         }
                     }
                 }, true
-            )
+            )*/
         }
 
         binding.imgPDF.setOnClickListener {

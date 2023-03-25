@@ -20,7 +20,10 @@ dependencyResolutionManagement {
                 password "apero@123"
             }
         }
+
     }
 }
 rootProject.name = "My Screen"
 include ':app'
+include ':selectmedia'
+include ':common'

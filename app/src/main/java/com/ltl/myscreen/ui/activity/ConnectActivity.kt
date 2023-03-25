@@ -10,6 +10,8 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.View
 import android.widget.Toast
+import com.ads.control.admob.Admob
+import com.ads.control.admob.AppOpenManager
 import com.ads.control.ads.AperoAd
 import com.ads.control.billing.AppPurchase
 import com.ltl.myscreen.BuildConfig
@@ -79,6 +81,7 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
 
 
     private fun enablingWiFiDisplay() {
+        AppOpenManager.getInstance().disableAdResumeByClickAction()
         if (wifi!!.isWifiEnabled) {
             wifiDisplay()
             return

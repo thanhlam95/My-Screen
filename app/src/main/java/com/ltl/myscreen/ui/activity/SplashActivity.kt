@@ -11,6 +11,10 @@ import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.ads.wrapper.StatusAd
+import com.facebook.internal.WebDialog
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.android.gms.tasks.Task
+import com.google.firebase.messaging.FirebaseMessaging
 import com.ltl.apero.languageopen.ConfigKey
 import com.ltl.apero.languageopen.Language
 import com.ltl.apero.languageopen.LanguageFirstOpen
@@ -18,9 +22,8 @@ import com.ltl.apero.languageopen.LanguageListener
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
-import com.ltl.myscreen.ui.activity.docreader.ReadAllDocActivity
 import com.ltl.myscreen.utils.SharePreferenceUtils
-import java.io.File
+
 
 class SplashActivity : AppCompatActivity() {
     val TAG = "SplashActivity"
@@ -41,11 +44,13 @@ class SplashActivity : AppCompatActivity() {
 
             getDataIntent()
         }
-        AperoAd.getInstance().loadSplashInterstitialAds(
+        AperoAd.getInstance().loadSplashInterPrioritySameTime(
             this,
+            BuildConfig.ads_inter_splash_hl,
             BuildConfig.ads_inter_splash,
             30000,
             3000,
+            true,
             aperoAdCallback
         )
         loadNativeMain()
@@ -54,6 +59,18 @@ class SplashActivity : AppCompatActivity() {
             configLanguageFirstOpen()
             loadLanguageFirstOpenAd()
         }
+
+        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
+            if (!task.isSuccessful) {
+                Log.w(TAG, "Fetching FCM registration token failed", task.exception)
+                return@OnCompleteListener
+            }
+
+            // Get new FCM registration token
+            val token = task.result
+
+            Log.d(TAG,"token fcm:$token")
+         })
     }
 
 
