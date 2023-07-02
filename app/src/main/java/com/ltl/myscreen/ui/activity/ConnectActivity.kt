@@ -8,11 +8,15 @@ import android.net.wifi.WifiManager
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import com.ads.control.admob.Admob
 import com.ads.control.admob.AppOpenManager
 import com.ads.control.ads.AperoAd
+import com.ads.control.ads.AperoAdCallback
+import com.ads.control.ads.wrapper.ApAdError
+import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.billing.AppPurchase
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.DeviceSpecs
@@ -72,10 +76,33 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         }
         AperoAd.getInstance().loadNativeAd(
             this,
-            BuildConfig.ads_native_cast_tv,
+            BuildConfig.ads_native_cast_tv_medium,
             R.layout.native_large_admod,
             binding.flAdplaceholder,
-            binding.includeNative.shimmerContainerNative
+            binding.includeNative.shimmerContainerNative,
+           object : AperoAdCallback(){
+               override fun onAdFailedToLoad(adError: ApAdError?) {
+                   Log.e("ConnectActivity", "onAdFailedToLoad: ads_native_cast_tv_medium", )
+                   AperoAd.getInstance().loadNativeAd(
+                       this@ConnectActivity,
+                       BuildConfig.ads_native_cast_tv,
+                       R.layout.native_large_admod,
+                       binding.flAdplaceholder,
+                       binding.includeNative.shimmerContainerNative)
+               }
+
+               override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
+                   super.onNativeAdLoaded(nativeAd)
+                   Log.e("ConnectActivity", "onNativeAdLoaded: ads_native_cast_tv_medium", )
+
+               }
+
+               override fun onAdLoaded() {
+                   super.onAdLoaded()
+                   Log.e("ConnectActivity", "onAdLoaded: ads_native_cast_tv_medium", )
+
+               }
+           }
         )
     }
 

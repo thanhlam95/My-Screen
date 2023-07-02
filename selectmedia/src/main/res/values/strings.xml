@@ -1,0 +1,19 @@
+<resources>
+    <string name="apply">Apply</string>
+    <string name="used">Used</string>
+    <string name="added">Added</string>
+    <string name="replace">Replace</string>
+    <string name="title_tab_video">Videos</string>
+    <string name="title_tab_photo">Photos</string>
+    <string name="notice_waiting">Importing video,\nplease wait a moment…</string>
+    <string name="extract_waiting">Extracting video,\nplease wait a moment…</string>
+    <string name="extract">Extract</string>
+    <string name="no_files_has_been_found">No Files has been found</string>
+    <string name="select_value_clips">Select %d clips</string>
+    <string name="video_too_short">Video too short</string>
+    <string name="notice_select_over_media">Can not select more than 50 videos and images</string>
+    <string name="folder_name_recent">Recents</string>
+    <string name="notice_video_play_error">Can not play this video, do you want to skip to the next video?</string>
+    <string name="next_video">Play next video</string>
+    <string name="notice_extract_audio">Can not extract audio from this video</string>
+</resources>

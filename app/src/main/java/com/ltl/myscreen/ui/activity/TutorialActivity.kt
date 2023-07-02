@@ -9,6 +9,7 @@ import androidx.viewpager.widget.ViewPager
 import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
+import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdLoader
@@ -113,11 +114,24 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
-            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
+            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv_medium, object :
                 AperoAdCallback() {
                 override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
                     super.onInterstitialLoad(interstitialAd)
                     App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
+                }
+
+                override fun onAdFailedToLoad(adError: ApAdError?) {
+                    super.onAdFailedToLoad(adError)
+                    Log.e("TAG", "onAdFailedToLoad: ads_inter_cast_tv_medium", )
+
+                    AperoAd.getInstance().getInterstitialAds(this@TutorialActivity, BuildConfig.ads_inter_cast_tv, object :
+                        AperoAdCallback() {
+                        override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
+                            super.onInterstitialLoad(interstitialAd)
+                            App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
+                        }
+                    })
                 }
             })
 

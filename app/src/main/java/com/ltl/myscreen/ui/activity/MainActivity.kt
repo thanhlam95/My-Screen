@@ -14,6 +14,7 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
+import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ads.control.billing.AppPurchase
 import com.ads.control.funtion.PurchaseListener
@@ -303,11 +304,26 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
-            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
+            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv_medium, object :
                 AperoAdCallback() {
                 override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
                     super.onInterstitialLoad(interstitialAd)
+                    Log.e(TAG, "onInterstitialLoad: ads_inter_cast_tv_medium", )
+
                     App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
+                }
+
+                override fun onAdFailedToLoad(adError: ApAdError?) {
+                    super.onAdFailedToLoad(adError)
+                    Log.e(TAG, "onAdFailedToLoad: ads_inter_cast_tv_medium", )
+
+                    AperoAd.getInstance().getInterstitialAds(this@MainActivity, BuildConfig.ads_inter_cast_tv, object :
+                        AperoAdCallback() {
+                        override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
+                            super.onInterstitialLoad(interstitialAd)
+                            App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
+                        }
+                    })
                 }
             })
 

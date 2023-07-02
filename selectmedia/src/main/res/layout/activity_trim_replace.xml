@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <ImageView
+        android:id="@+id/ivClose"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:padding="@dimen/_5sdp"
+        android:src="@drawable/ic_select_video_close"
+        app:layout_constraintBottom_toBottomOf="@id/btnReplace"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnReplace" />
+
+    <TextView
+        android:id="@+id/btnReplace"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:background="@drawable/bg_green_button"
+        android:fontFamily="@font/gilroy_medium"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingVertical="@dimen/_5sdp"
+        android:text="@string/replace"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_10ssp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@+id/layoutVideo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_15sdp"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@id/layoutTimeline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnReplace">
+
+        <com.apero.selectmedia.utils.CustomVideoView
+            android:id="@+id/videoView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <ImageView
+            android:id="@+id/ivPlay"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_play"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- app:layout_constraintDimensionRatio="6"-->
+    <!-- chiều ngang hiển thị tối đa 6 frame-->
+    <!-- thời gian cắt ứng với 5 frame-->
+
+    <FrameLayout
+        android:id="@+id/loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+
+    <LinearLayout
+        android:id="@+id/layoutTimeline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <View
+                android:id="@+id/viewCenter"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/scrollTimeline"
+                app:layout_constraintDimensionRatio="7"
+                app:layout_constraintEnd_toEndOf="@id/scrollTimeline"
+                app:layout_constraintStart_toStartOf="@id/scrollTimeline"
+                app:layout_constraintTop_toTopOf="@id/scrollTimeline" />
+
+            <HorizontalScrollView
+                android:id="@+id/scrollTimeline"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:scrollbars="none"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="8"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <FrameLayout
+                    android:id="@+id/flTimeline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent" />
+            </HorizontalScrollView>
+
+            <View
+                android:id="@+id/viewTop"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_3sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@color/color_red_theme"
+                app:layout_constraintBottom_toTopOf="@id/viewCenter"
+                app:layout_constraintEnd_toEndOf="@id/viewCenter"
+                app:layout_constraintStart_toStartOf="@id/viewCenter"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/viewBottom"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_3sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:background="@color/color_red_theme"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/viewCenter"
+                app:layout_constraintStart_toStartOf="@id/viewCenter"
+                app:layout_constraintTop_toBottomOf="@id/viewCenter" />
+
+            <View
+                android:id="@+id/viewStart"
+                android:layout_width="@dimen/_5sdp"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_green_view_start"
+                app:layout_constraintBottom_toBottomOf="@id/viewBottom"
+                app:layout_constraintEnd_toStartOf="@id/viewCenter"
+                app:layout_constraintTop_toTopOf="@id/viewTop" />
+
+            <View
+                android:id="@+id/viewEnd"
+                android:layout_width="@dimen/_5sdp"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_green_view_end"
+                app:layout_constraintBottom_toBottomOf="@id/viewBottom"
+                app:layout_constraintStart_toEndOf="@id/viewCenter"
+                app:layout_constraintTop_toTopOf="@id/viewTop" />
+
+            <View
+                android:id="@+id/viewCurrentSeek"
+                android:layout_width="@dimen/_2sdp"
+                android:layout_height="0dp"
+                android:background="@color/white"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/viewStart"
+                app:layout_constraintStart_toEndOf="@id/viewStart"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/tvRequiredDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:fontFamily="@font/gilroy_medium"
+            android:text="10s"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_13ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/scrollTimeline" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
