@@ -42,7 +42,7 @@ class App : AdsMultiDexApplication() {
 
         AperoAd.getInstance().init(this, aperoAdConfig)
         Admob.getInstance().setOpenActivityAfterShowInterAds(true)
-
+        AperoAd.getInstance().setCountClickToShowAds(2,2)
     }
 
 

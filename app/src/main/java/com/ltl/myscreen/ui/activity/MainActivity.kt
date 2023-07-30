@@ -45,7 +45,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
-            AperoAd.getInstance().forceShowInterstitial(
+            AperoAd.getInstance().showInterstitialAdByTimes(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
@@ -59,7 +59,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
         binding.imgGoogle.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_google")
-            AperoAd.getInstance().forceShowInterstitial(
+            AperoAd.getInstance().showInterstitialAdByTimes(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
@@ -79,7 +79,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
-            AperoAd.getInstance().forceShowInterstitial(
+            AperoAd.getInstance().showInterstitialAdByTimes(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :

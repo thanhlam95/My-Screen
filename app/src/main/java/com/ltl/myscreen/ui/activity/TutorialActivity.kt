@@ -94,17 +94,17 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
 
         binding.imgSelectTv.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_tv")
-
-            AperoAd.getInstance().forceShowInterstitial(
-                this,
-                App.getInstance().getStorageCommon().interstitialAdCastTv,
-                object :
-                    AperoAdCallback() {
-                    override fun onNextAction() {
-                        handleBack()
-                    }
-                }, true
-            )
+            handleBack()
+//            AperoAd.getInstance().forceShowInterstitial(
+//                this,
+//                App.getInstance().getStorageCommon().interstitialAdCastTv,
+//                object :
+//                    AperoAdCallback() {
+//                    override fun onNextAction() {
+//
+//                    }
+//                }, true
+//            )
         }
 
         loadNatives()

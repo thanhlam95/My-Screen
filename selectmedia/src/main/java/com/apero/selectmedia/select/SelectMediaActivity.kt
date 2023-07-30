@@ -20,7 +20,8 @@ import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.billing.AppPurchase
 import com.apero.common.entities.mergedata.ProjectDataEntity
 import com.apero.common.utils.*
- import com.apero.selectmedia.R
+import com.apero.selectmedia.BuildConfig
+import com.apero.selectmedia.R
 import com.apero.selectmedia.adapter.FolderAdapter
 import com.apero.selectmedia.adapter.MediaAdapter
 import com.apero.selectmedia.adapter.SelectedMediaAdapter
@@ -103,14 +104,14 @@ class SelectMediaActivity : AppCompatActivity() {
             !AppPurchase.getInstance().isPurchased
         ) {
             binding.nativeSelect.setLayoutCustomNativeAd(com.apero.common.R.layout.native_ad_small_dark)
-/*            binding.nativeSelect.loadNativeAd(this,
+            binding.nativeSelect.loadNativeAd(this,
                 BuildConfig.native_select,
                 object : AperoAdCallback() {
                     override fun onAdFailedToLoad(adError: ApAdError?) {
                         super.onAdFailedToLoad(adError)
                         binding.nativeSelect.visibility = View.GONE
                     }
-                })*/
+                })
         } else {
             binding.nativeSelect.visibility = View.GONE
         }
