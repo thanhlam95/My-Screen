@@ -72,11 +72,11 @@ android {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-9406599212501913~5449286811" ]
             buildConfigField "String", "ad_banner_id", "\"ca-app-pub-9406599212501913/6835316830\""
             buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/7038496815\""
-            buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-9406599212501913/2795999478\""
+            buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-9406599212501913/3925110281\""
             buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-9406599212501913/6164485846\""
             buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/5725415140\""
             buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-9406599212501913/6452173451\""
-            buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6315645925\""
+            buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6666043443\""
             buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/9664365316\""
             buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-9406599212501913/2181001352\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/8267063400\""
