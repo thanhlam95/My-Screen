@@ -94,7 +94,7 @@ class SplashActivity : AppCompatActivity() {
     private fun loadNativeMain() {
         AperoAd.getInstance().loadNativeAdResultCallback(
             this,
-            BuildConfig.ads_native_main_medium,
+            BuildConfig.ads_native_main,
             R.layout.native_large_admod,
             object :
                 AperoAdCallback() {
@@ -108,26 +108,6 @@ class SplashActivity : AppCompatActivity() {
                 override fun onAdFailedToLoad(adError: ApAdError?) {
                     super.onAdFailedToLoad(adError)
                     Log.e(TAG, "onAdFailedToLoad: ads_native_main_medium", )
-
-
-                    AperoAd.getInstance().loadNativeAdResultCallback(
-                        this@SplashActivity,
-                        BuildConfig.ads_native_main,
-                        R.layout.native_large_admod,
-                        object :
-                            AperoAdCallback() {
-                            override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
-                                super.onNativeAdLoaded(nativeAd)
-                                App.getInstance().getStorageCommon().nativeMain.value = nativeAd
-                            }
-
-                            override fun onAdFailedToLoad(adError: ApAdError?) {
-                                super.onAdFailedToLoad(adError)
-                                App.getInstance().getStorageCommon().nativeMain.value =
-                                    ApNativeAd(StatusAd.AD_LOAD_FAIL)
-                            }
-                        })
-
                 }
             })
     }

@@ -41,11 +41,29 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     private var TAG = "MainActivity"
 
     val EXTDIR_REQUEST_CODE = 99
+
+    private val OPEN_DIRECTORY_REQUEST_CODE = 909
+    private final val REQUEST_CODE_FILE_OFFICE = 2
+    private final val REQUEST_CODE_FILE_MEDIA = 1
+    var mimeTypes = arrayOf(
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",  // .doc & .docx
+        "application/vnd.ms-powerpoint",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",  // .ppt & .pptx
+        "application/vnd.ms-excel",
+        "text/plain",
+        "application/vnd.ms-word.document.macroenabled.12",
+        "application/vnd.ms-excel.addin.macroenabled.12",
+        "application/vnd.ms-excel.template.macroenabled.12",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",  // .xls & .xlsx
+        "application/pdf",
+        "application/msword",
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
-            AperoAd.getInstance().showInterstitialAdByTimes(
+            AperoAd.getInstance().forceShowInterstitial(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
@@ -65,152 +83,130 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 //                object :
 //                    AperoAdCallback() {
 //                    override fun onNextAction() {
-                        if (hasPermissions(PERMISSIONS_READ)) {
-                            WebViewActivity.startGoogle(this@MainActivity)
-                        } else {
-                            requestPermissions(
-                                PERMISSIONS_READ,
-                                EXTDIR_REQUEST_CODE
-                            )
-                        }
+            if (hasPermissions(PERMISSIONS_READ)) {
+                WebViewActivity.startGoogle(this@MainActivity)
+            } else {
+                requestPermissions(
+                    PERMISSIONS_READ,
+                    EXTDIR_REQUEST_CODE
+                )
+            }
 //                    }
 //                }, true
 //            )
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
-//            AperoAd.getInstance().showInterstitialAdByTimes(
-//                this,
-//                App.getInstance().getStorageCommon().interstitialAdCastTv,
-//                object :
-//                    AperoAdCallback() {
-//                    override fun onNextAction() {
-                        if (hasPermissions(PERMISSIONS_READ)) {
-                            WebViewActivity.startYoutube(this@MainActivity)
-                        } else {
-                            requestPermissions(
-                                PERMISSIONS_READ,
-                                EXTDIR_REQUEST_CODE
-                            )
-                        }
-//                    }
-//                }, true
-//            )
+
+            if (hasPermissions(PERMISSIONS_READ)) {
+                WebViewActivity.startYoutube(this@MainActivity)
+            } else {
+                requestPermissions(
+                    PERMISSIONS_READ,
+                    EXTDIR_REQUEST_CODE
+                )
+            }
+
         }
         binding.ctlVideoPlayer.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
-            SelectMediaActivity.startViewActivity(this,99)
-/*            AperoAd.getInstance().forceShowInterstitial(
-                this,
-                App.getInstance().getStorageCommon().interstitialAdCastTv,
-                object :
-                    AperoAdCallback() {
-                    override fun onNextAction() {
-                        if (hasPermissions(PERMISSIONS_READ)) {
-                            startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
-                        } else {
-                            requestPermissions(
-                                PERMISSIONS_READ,
-                                EXTDIR_REQUEST_CODE
-                            )
-                        }
-                    }
-                }, true
-            )*/
+            if (hasPermissions(PERMISSIONS_READ)) {
+                SelectMediaActivity.startViewActivity(this, 99)
+//                startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
+            } else {
+                requestPermissions(
+                    PERMISSIONS_READ,
+                    EXTDIR_REQUEST_CODE
+                )
+            }
+
+            /*            AperoAd.getInstance().forceShowInterstitial(
+                            this,
+                            App.getInstance().getStorageCommon().interstitialAdCastTv,
+                            object :
+                                AperoAdCallback() {
+                                override fun onNextAction() {
+                                    if (hasPermissions(PERMISSIONS_READ)) {
+                                        startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
+                                    } else {
+                                        requestPermissions(
+                                            PERMISSIONS_READ,
+                                            EXTDIR_REQUEST_CODE
+                                        )
+                                    }
+                                }
+                            }, true
+                        )*/
         }
 
-        binding.imgPDF.setOnClickListener {
+        binding.imgPDF.setOnClickListener{
             FirebaseAnalyticUtils.logTrackingEventName("view_pdf")
             selectFileOffice(FILE_PDF)
         }
-        binding.imgDoc.setOnClickListener {
+        binding.imgDoc.setOnClickListener{
             FirebaseAnalyticUtils.logTrackingEventName("view_doc")
             selectFileOffice(FILE_DOC)
         }
-        binding.imgExcel.setOnClickListener {
+        binding.imgExcel.setOnClickListener{
             FirebaseAnalyticUtils.logTrackingEventName("view_excel")
             selectFileOffice(FILE_EXCEL)
         }
-        binding.imgPPT.setOnClickListener {
+        binding.imgPPT.setOnClickListener{
             FirebaseAnalyticUtils.logTrackingEventName("view_ppt")
             selectFileOffice(FILE_PPT)
         }
 
         loadAds()
 
-        AppPurchase.getInstance().setPurchaseListener(object : PurchaseListener {
-            override fun onProductPurchased(p0: String?, p1: String?) {
-                finish()
-                startActivity(Intent(this@MainActivity, MainActivity::class.java))
-            }
+        AppPurchase.getInstance().setPurchaseListener(
+            object : PurchaseListener {
+                override fun onProductPurchased(p0: String?, p1: String?) {
+                    finish()
+                    startActivity(Intent(this@MainActivity, MainActivity::class.java))
+                }
 
-            override fun displayErrorMessage(p0: String?) {
+                override fun displayErrorMessage(p0: String?) {
 
-            }
+                }
 
-            override fun onUserCancelBilling() {
+                override fun onUserCancelBilling() {
 
-            }
+                }
 
-        })
+            })
     }
 
     private fun selectFileOffice(type: Int) {
 
-/*
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-            if (Environment.isExternalStorageManager()) {
-                openFileOffice(type)
-            } else {
-                requestPermissionAndroid11()
-            }
-        } else
-         */
-        AperoAd.getInstance().forceShowInterstitial(
-            this,
-            App.getInstance().getStorageCommon().interstitialAdCastTv,
-            object :
-                AperoAdCallback() {
-                override fun onNextAction() {
-                    if (!checkPermission(getPermission())) {
-                        requestPermissions(getPermission(), 2)
-                    } else {
+        /*
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    if (Environment.isExternalStorageManager()) {
                         openFileOffice(type)
+                    } else {
+                        requestPermissionAndroid11()
                     }
-                }
-            }, true
-        )
-
-
+                } else
+                 */
+        if (!checkPermission(getPermission())) {
+            requestPermissions(getPermission(), REQUEST_CODE_FILE_OFFICE)
+        } else {
+            openFileOffice(type)
+        }
 
     }
 
-    private val OPEN_DIRECTORY_REQUEST_CODE = 909
-    var mimeTypes = arrayOf(
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",  // .doc & .docx
-        "application/vnd.ms-powerpoint",
-        "application/vnd.openxmlformats-officedocument.presentationml.presentation",  // .ppt & .pptx
-        "application/vnd.ms-excel",
-        "text/plain",
-        "application/vnd.ms-word.document.macroenabled.12",
-        "application/vnd.ms-excel.addin.macroenabled.12",
-        "application/vnd.ms-excel.template.macroenabled.12",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",  // .xls & .xlsx
-        "application/pdf",
-        "application/msword",
-    )
 
     private fun openFileOffice(typeFile: Int) {
 
-/*        when(type){
-            FILE_PDF ->             startActivity(Intent(this, FileOfficeActivity::class.java))
-            FILE_DOC ->             startActivity(Intent(this, FileOfficeActivity::class.java))
-            FILE_EXCEL ->             startActivity(Intent(this, FileOfficeActivity::class.java))
-            FILE_PPT ->             startActivity(Intent(this, FileOfficeActivity::class.java))
-        }
-        FileOfficeActivity.start(this, type)
+        /*        when(type){
+                    FILE_PDF ->             startActivity(Intent(this, FileOfficeActivity::class.java))
+                    FILE_DOC ->             startActivity(Intent(this, FileOfficeActivity::class.java))
+                    FILE_EXCEL ->             startActivity(Intent(this, FileOfficeActivity::class.java))
+                    FILE_PPT ->             startActivity(Intent(this, FileOfficeActivity::class.java))
+                }
+                FileOfficeActivity.start(this, type)
 
-        */
+                */
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
@@ -304,26 +300,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
-            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv_medium, object :
+            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
                 AperoAdCallback() {
                 override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
                     super.onInterstitialLoad(interstitialAd)
-                    Log.e(TAG, "onInterstitialLoad: ads_inter_cast_tv_medium", )
+                    Log.e(TAG, "onInterstitialLoad: ads_native_cast_tv")
 
                     App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
                 }
 
                 override fun onAdFailedToLoad(adError: ApAdError?) {
                     super.onAdFailedToLoad(adError)
-                    Log.e(TAG, "onAdFailedToLoad: ads_inter_cast_tv_medium", )
-
-                    AperoAd.getInstance().getInterstitialAds(this@MainActivity, BuildConfig.ads_inter_cast_tv, object :
-                        AperoAdCallback() {
-                        override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
-                            super.onInterstitialLoad(interstitialAd)
-                            App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
-                        }
-                    })
+                    Log.e(TAG, "onAdFailedToLoad: ads_native_cast_tv")
                 }
             })
 
@@ -359,8 +347,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     }
 
     fun openFile2(pickerInitialUri: Uri) {
-         val intent = Intent(Intent.ACTION_VIEW)
-        intent.setDataAndType( pickerInitialUri , "application/*")
+        val intent = Intent(Intent.ACTION_VIEW)
+        intent.setDataAndType(pickerInitialUri, "application/*")
         intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY
         startActivity(intent)
     }

@@ -114,7 +114,7 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
-            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv_medium, object :
+            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
                 AperoAdCallback() {
                 override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
                     super.onInterstitialLoad(interstitialAd)
@@ -124,14 +124,6 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
                 override fun onAdFailedToLoad(adError: ApAdError?) {
                     super.onAdFailedToLoad(adError)
                     Log.e("TAG", "onAdFailedToLoad: ads_inter_cast_tv_medium", )
-
-                    AperoAd.getInstance().getInterstitialAds(this@TutorialActivity, BuildConfig.ads_inter_cast_tv, object :
-                        AperoAdCallback() {
-                        override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
-                            super.onInterstitialLoad(interstitialAd)
-                            App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
-                        }
-                    })
                 }
             })
 
