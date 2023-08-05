@@ -111,8 +111,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         binding.ctlVideoPlayer.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
             if (hasPermissions(PERMISSIONS_READ)) {
-                SelectMediaActivity.startViewActivity(this, 99)
-//                startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
+//                SelectMediaActivity.startViewActivity(this, 99)
+                startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
             } else {
                 requestPermissions(
                     PERMISSIONS_READ,
