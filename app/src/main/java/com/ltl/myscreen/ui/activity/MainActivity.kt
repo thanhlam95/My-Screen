@@ -59,12 +59,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
         binding.imgGoogle.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_google")
-            AperoAd.getInstance().showInterstitialAdByTimes(
-                this,
-                App.getInstance().getStorageCommon().interstitialAdCastTv,
-                object :
-                    AperoAdCallback() {
-                    override fun onNextAction() {
+//            AperoAd.getInstance().showInterstitialAdByTimes(
+//                this,
+//                App.getInstance().getStorageCommon().interstitialAdCastTv,
+//                object :
+//                    AperoAdCallback() {
+//                    override fun onNextAction() {
                         if (hasPermissions(PERMISSIONS_READ)) {
                             WebViewActivity.startGoogle(this@MainActivity)
                         } else {
@@ -73,18 +73,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                                 EXTDIR_REQUEST_CODE
                             )
                         }
-                    }
-                }, true
-            )
+//                    }
+//                }, true
+//            )
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
-            AperoAd.getInstance().showInterstitialAdByTimes(
-                this,
-                App.getInstance().getStorageCommon().interstitialAdCastTv,
-                object :
-                    AperoAdCallback() {
-                    override fun onNextAction() {
+//            AperoAd.getInstance().showInterstitialAdByTimes(
+//                this,
+//                App.getInstance().getStorageCommon().interstitialAdCastTv,
+//                object :
+//                    AperoAdCallback() {
+//                    override fun onNextAction() {
                         if (hasPermissions(PERMISSIONS_READ)) {
                             WebViewActivity.startYoutube(this@MainActivity)
                         } else {
@@ -93,9 +93,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                                 EXTDIR_REQUEST_CODE
                             )
                         }
-                    }
-                }, true
-            )
+//                    }
+//                }, true
+//            )
         }
         binding.ctlVideoPlayer.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
