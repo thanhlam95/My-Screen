@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">casttv</string>
+    <string name="connected">Connected</string>
+    <string name="connect_to_tv_success">Connect to TV success</string>
+    <string name="stop_casting_successfully">Stop casting successfully</string>
+    <string name="failed">Failed</string>
+    <string name="stop_cast">Stop cast</string>
+    <string name="preview_cast">Preview cast</string>
+    <string name="scanning">Scanning</string>
+    <string name="choose_your_device">Choose your device</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resume" translatable="false">Resume</string>
+    <string name="no_content_playing" translatable="false">No content is playing</string>
+    <string name="connecting_to_tv" translatable="false">Connecting to your TV</string>
+    <string name="confirm_connection" translatable="false">Confirm the connection with your TV</string>
+    <string name="accept" translatable="false">Accept</string>
+    <string name="cancel" translatable="false">Cancel</string>
+    <string name="enter_code" translatable="false">Enter the code you see on TV</string>
+    <string name="device_not_connected">Device not connnected</string>
+</resources>

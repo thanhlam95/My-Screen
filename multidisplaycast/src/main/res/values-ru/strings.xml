@@ -1,0 +1,15 @@
+<resources>
+<string name="connect_sdk_connection_failed">Введите код сопряжения, отображаемый на телевизоре</string>
+<string name="connect_sdk_pairing_pin_prompt_tv">Введите код сопряжения, отображаемый на телевизоре</string>
+<string name="connect_sdk_pairing_simple_prompt_tv">Подтвердите сопряжение на телевизоре</string>
+<string name="connect_sdk_pairing_simple_title_tv">Запрос на сопряжение</string>
+<string name="connect_sdk_picker_select_device">Выберите устройство</string>
+<string name="enter_code">Введите код, который вы видите по телевизору</string>
+<string name="cancel">Отмена</string>
+<string name="accept">Принимать</string>
+<string name="confirm_connection">Подтвердите подключение к телевизору</string>
+<string name="connecting_to_tv">Подключение к телевизору</string>
+<string name="no_content_playing">Контент не воспроизводится</string>
+<string name="resume">Продолжить</string>
+    <string name="device_not_connected">Device not connnected</string>
+</resources>

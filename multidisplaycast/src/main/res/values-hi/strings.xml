@@ -1,0 +1,15 @@
+<resources>
+<string name="connect_sdk_connection_failed">टीवी पर प्रदर्शित युग्मन कोड दर्ज करें</string>
+<string name="connect_sdk_pairing_pin_prompt_tv">टीवी पर प्रदर्शित युग्मन कोड दर्ज करें</string>
+<string name="connect_sdk_pairing_simple_prompt_tv">टीवी पर जोड़ी बनाने की पुष्टि करें</string>
+<string name="connect_sdk_pairing_simple_title_tv">जोड़ी का अनुरोध</string>
+<string name="connect_sdk_picker_select_device">एक उपकरण का चयन करें</string>
+<string name="enter_code">टीवी पर आपको जो कोड दिखाई दे रहा है, उसे दर्ज करें</string>
+<string name="cancel">रद्द करना</string>
+<string name="accept">स्वीकार करना</string>
+<string name="confirm_connection">अपने टीवी के साथ कनेक्शन की पुष्टि करें</string>
+<string name="connecting_to_tv">अपने टीवी से कनेक्ट कर रहा है</string>
+<string name="no_content_playing">कोई सामग्री नहीं खेल रहा है</string>
+<string name="resume">बायोडाटा</string>
+    <string name="device_not_connected">Device not connnected</string>
+</resources>

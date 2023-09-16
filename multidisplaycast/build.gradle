@@ -1,0 +1,57 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    compileSdkVersion 33
+    buildToolsVersion "28.0.0"
+    useLibrary 'org.apache.http.legacy'
+
+    defaultConfig {
+        minSdkVersion 15
+        targetSdkVersion 33
+        /**
+         *  ConnectSDK Version
+         *  android:versionCode="12"
+         *  android:versionName="1.6.0"
+         *  Core from: https://github.com/sprehn/Connect-SDK-Android-Core
+         *  Lo he mergeado en mi carpeta para tenerlo mas bonito y he eliminado firetv
+         */
+        resConfigs "en", "hi", "de", "es", "fr", "ru", "pt"
+    }
+
+    packagingOptions {
+        exclude 'LICENSE.txt'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/NOTICE'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+//    implementation files('libs/javax.jmdns_3.4.1-patch2.jar')
+    implementation 'org.java-websocket:Java-WebSocket:1.5.3'
+
+    implementation files('libs/android-smartview-sdk-2.5.0.jar')
+    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'androidx.mediarouter:mediarouter:1.0.0'
+    implementation 'com.google.android.material:material:1.0.0'
+    implementation 'com.google.android.gms:play-services-cast:21.2.0'
+    implementation 'com.github.bumptech.glide:glide:3.6.0'
+    implementation 'com.google.code.gson:gson:2.2.1'
+    implementation "androidx.core:core-ktx:1.8.0"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.6.0"
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+
+    implementation 'com.google.android.gms:play-services-cast-framework:21.2.0'
+}
+

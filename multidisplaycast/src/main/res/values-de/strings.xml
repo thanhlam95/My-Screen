@@ -1,0 +1,15 @@
+<resources>
+<string name="connect_sdk_connection_failed">Geben Sie den im Fernsehen angezeigten Pairing-Code ein</string>
+<string name="connect_sdk_pairing_pin_prompt_tv">Geben Sie den im Fernsehen angezeigten Pairing-Code ein</string>
+<string name="connect_sdk_pairing_simple_prompt_tv">Bestätigen Sie die Kopplung am Fernsehgerät</string>
+<string name="connect_sdk_pairing_simple_title_tv">Pairing-Anfrage</string>
+<string name="connect_sdk_picker_select_device">Wählen Sie ein Gerät aus</string>
+<string name="enter_code">Geben Sie den Code ein, den Sie im Fernsehen sehen</string>
+<string name="cancel">Stornieren</string>
+<string name="accept">Akzeptieren</string>
+<string name="confirm_connection">Bestätigen Sie die Verbindung mit Ihrem Fernseher</string>
+<string name="connecting_to_tv">Anschließen an Ihren Fernseher</string>
+<string name="no_content_playing">Es wird kein Inhalt abgespielt</string>
+<string name="resume">Weitermachen</string>
+    <string name="device_not_connected">Device not connnected</string>
+</resources>
