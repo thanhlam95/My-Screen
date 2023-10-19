@@ -7,8 +7,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import androidx.databinding.DataBindingUtil
-import com.apero.remotecontroller.R
-import com.apero.remotecontroller.databinding.DialogConnectionStatusBinding
+import com.casttv.R
+import com.casttv.databinding.DialogConnectionStatusBinding
 import com.connectsdk.device.ConnectableDevice
 import com.casttv.utils.Constants
 

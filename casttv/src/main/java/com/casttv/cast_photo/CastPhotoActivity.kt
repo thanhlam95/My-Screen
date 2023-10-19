@@ -26,8 +26,11 @@ import com.casttv.modle.TypeModel
 import com.casttv.service.ForegroundService
 import com.casttv.utils.Constants
 import com.bumptech.glide.Glide
+import com.casttv.AppControl
+import com.casttv.R
 import com.casttv.cast_photo.adapter.CastPhotoAdapter
 import com.casttv.databinding.ActivityCastPhotoBinding
+import com.casttv.utils.DialogUtils
 import com.connectsdk.device.ConnectableDevice
 import com.connectsdk.device.ConnectableDeviceListener
 import com.connectsdk.service.DeviceService
@@ -51,7 +54,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
     private lateinit var photoPath: String
     private lateinit var photoName: String
     private lateinit var photoType: String
-    private lateinit var app: App
+    private lateinit var app: AppControl
     private var mediaPlayer: MediaPlayer? = null
     private var mediaControl: MediaControl? = null
     private var countClickRotate = 0
@@ -115,7 +118,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
                             Constants.mTV = null
                             Looper.getMainLooper()?.let {
                                 Handler(it).post {
-                                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                                     iConnectTV.onDisconnect()
                                 }
                             }
@@ -151,9 +154,9 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
 
     override fun onResume() {
         super.onResume()
-        if (Constants.mTV == null || Constants.mTV?.isConnected != true) {
-            AdInterUtils.loadInterScanning(this)
-        }
+//        if (Constants.mTV == null || Constants.mTV?.isConnected != true) {
+//            AdInterUtils.loadInterScanning(this)
+//        }
     }
 
     private val deviceListener: ConnectableDeviceListener = object : ConnectableDeviceListener {
@@ -182,7 +185,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
             Constants.serviceId = ""
             Looper.getMainLooper()?.let {
                 Handler(it).post {
-                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                     iConnectTV.onFail()
                 }
             }
@@ -192,7 +195,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
             Constants.serviceId = device.serviceId
             Looper.getMainLooper()?.let {
                 Handler(it).post {
-                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                     iConnectTV.onConnect()
                     lifecycleScope.launch {
                         delay(800)
@@ -210,7 +213,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
             Constants.serviceId = ""
             Looper.getMainLooper()?.let {
                 Handler(it).post {
-                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                     iConnectTV.onDisconnect()
                     if (connectingDialog.isShowing) {
                         connectingDialog.dismiss()
@@ -241,8 +244,8 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
         listImage = arrayListOf()
 
         /* init App */
-        app = App()
-        App.setOnConnectTV(this)
+        app = AppControl()
+        AppControl.setOnConnectTV(this)
         setDialogCast()
 
         if (Constants.mTV != null && Constants.mTV?.isConnected == true) {
@@ -443,7 +446,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
                 isDisconnect = true
             }
         } else {
-            AdInterUtils.showInterScanning(this, false) {
+//            AdInterUtils.showInterScanning(this, false) {
                 isActionCastByUser = false
                 startActivityForResult(
                     Intent(
@@ -452,7 +455,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
                     ),
                     1999
                 )
-            }
+//            }
         }
     }
 
@@ -478,11 +481,11 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
             connectStatusDialog.dismiss()
             connectingDialog.dismiss()
             handlerTimeOut?.removeCallbacks(runnable)
-            Utils.showCustomToast(
-                this,
-                R.drawable.ic_check_toast,
-                getString(R.string.connect_to_tv_success)
-            )
+//            Utils.showCustomToast(
+//                this,
+//                R.drawable.ic_check_toast,
+//                getString(R.string.connect_to_tv_success)
+//            )
         }
     }
 
@@ -680,7 +683,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
                 toggleCasted(false)
             }
         } else {
-            AdInterUtils.showInterScanning(this, false) {
+//            AdInterUtils.showInterScanning(this, false) {
                 isActionCastByUser = true
                 startActivityForResult(
                     Intent(
@@ -689,7 +692,7 @@ class CastPhotoActivity : BaseActivity<CastPhotoViewModel, ActivityCastPhotoBind
                     ),
                     1999
                 )
-            }
+//            }
         }
     }
 

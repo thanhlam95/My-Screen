@@ -1,15 +1,19 @@
 package com.ltl.myscreen.ui.activity
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import com.ads.control.ads.AperoAd
@@ -19,6 +23,20 @@ import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ads.control.billing.AppPurchase
 import com.ads.control.funtion.PurchaseListener
 import com.apero.selectmedia.select.SelectMediaActivity
+import com.casttv.IConnectTV
+import com.casttv.connect_sdk_tv.DevicesScanningActivity
+import com.casttv.dialog.DialogConnectToTvStatus
+import com.casttv.service.ForegroundService
+import com.casttv.utils.Constants
+import com.casttv.utils.Constants.CONNECT_DEVICE_FALSE
+import com.casttv.utils.Constants.TIME_OUT_CONNECT_DEVICE
+import com.casttv.utils.Constants.connectableDevice
+import com.casttv.utils.Constants.mTV
+import com.casttv.utils.DialogUtils
+import com.connectsdk.device.ConnectableDevice
+import com.connectsdk.device.ConnectableDeviceListener
+import com.connectsdk.service.DeviceService
+import com.connectsdk.service.command.ServiceCommandError
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -36,7 +54,7 @@ import com.rate.control.CallbackListener
 import com.rate.control.funtion.RateUtils
 
 
-class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
+class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), IConnectTV {
     private var isRequestPermissionAndroid11 = false
     private var TAG = "MainActivity"
 
@@ -109,16 +127,16 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
         }
         binding.ctlVideoPlayer.setOnClickListener {
-            FirebaseAnalyticUtils.logTrackingEventName("select_video")
+            handleConnectToggle()
+/*            FirebaseAnalyticUtils.logTrackingEventName("select_video")
             if (hasPermissions(PERMISSIONS_READ)) {
-//                SelectMediaActivity.startViewActivity(this, 99)
                 startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
             } else {
                 requestPermissions(
                     PERMISSIONS_READ,
                     EXTDIR_REQUEST_CODE
                 )
-            }
+            }*/
 
             /*            AperoAd.getInstance().forceShowInterstitial(
                             this,
@@ -176,6 +194,228 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             })
     }
 
+    private lateinit var connectStatusDialog: DialogConnectToTvStatus
+    private var isConnectedCastTv = false
+    private lateinit var connectingDialog: Dialog
+    private var isDisconnect = false
+
+
+    private var handlerTimeOut: Handler? = null
+    private var runnable: Runnable = Runnable {
+        disconnectDevice()
+        connectingDialog.dismiss()
+        if (isConnectedCastTv) {
+            connectStatusDialog.dismiss()
+        } else {
+            connectStatusDialog.progressConnectStatus(CONNECT_DEVICE_FALSE)
+            connectStatusDialog.show()
+        }
+    }
+    private var resultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val isConnectDevice = result.data?.getBooleanExtra(
+                    Constants.ACTION_CONNECT_DEVICES,
+                    true
+                )
+                if (isConnectDevice == true) {
+                    Constants.connectableDevice?.let {
+                        connectStatusDialog.device = it
+                        if (isConnectedCastTv) {
+                            connectingDialog.dismiss()
+                        } else {
+                            connectingDialog.show()
+                        }
+                        connectDevice(it)
+                        handlerTimeOut?.postDelayed(
+                            runnable,
+                            TIME_OUT_CONNECT_DEVICE
+                        )
+                    }
+                } else {
+                    disconnectDevice()
+                }
+            }
+        }
+
+
+    private fun disconnectDevice() {
+        sendActionToService()
+        isDisconnect = true
+    }
+    private fun connectDevice(device: ConnectableDevice?) {
+        if (mTV != null) {
+            mTV = null
+        }
+        mTV = device
+        mTV?.addListener(deviceListener)
+        mTV?.connect()
+        if (isConnectedCastTv) {
+            connectingDialog.dismiss()
+        } else {
+            connectingDialog.show()
+        }
+    }
+    private fun sendActionToService() {
+        val intentService = Intent(this, ForegroundService::class.java)
+        intentService.putExtra("action_service", ForegroundService.ACTION_STOP)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Handler(Looper.getMainLooper()).post {
+                startForegroundService(intentService)
+            }
+        } else {
+            startService(intentService)
+        }
+    }
+
+
+    private val deviceListener: ConnectableDeviceListener = object : ConnectableDeviceListener {
+        override fun onPairingRequired(
+            device: ConnectableDevice,
+            service: DeviceService,
+            pairingType: DeviceService.PairingType
+        ) {
+            when (pairingType) {
+                DeviceService.PairingType.FIRST_SCREEN -> {
+                }
+
+                DeviceService.PairingType.PIN_CODE -> {
+                }
+
+                DeviceService.PairingType.NONE -> {
+                }
+
+                else -> {
+                }
+            }
+        }
+
+        override fun onConnectionFailed(device: ConnectableDevice, error: ServiceCommandError) {
+            connectFailed(mTV)
+            Constants.serviceId = ""
+            Looper.getMainLooper()?.let {
+                Handler(it).post {
+                    val iConnectTV: IConnectTV = this@MainActivity
+                    iConnectTV.onFail()
+                }
+            }
+        }
+
+        override fun onDeviceReady(device: ConnectableDevice) {
+            Constants.serviceId = device.serviceId
+            Looper.getMainLooper()?.let {
+                Handler(it).post {
+                    val iConnectTV: IConnectTV = this@MainActivity
+                    iConnectTV.onConnect()
+                }
+            }
+        }
+
+        override fun onDeviceDisconnected(device: ConnectableDevice) {
+            connectEnded()
+            Constants.serviceId = ""
+            Looper.getMainLooper()?.let {
+                Handler(it).post {
+                    val iConnectTV: IConnectTV = this@MainActivity
+                    iConnectTV.onDisconnect()
+                    if (connectingDialog.isShowing) {
+                        connectingDialog.dismiss()
+                    }
+                    if (connectingDialog.isShowing) {
+                        connectingDialog.dismiss()
+                    }
+                }
+            }
+        }
+
+        override fun onCapabilityUpdated(
+            device: ConnectableDevice,
+            added: List<String>,
+            removed: List<String>
+        ) {
+        }
+    }
+
+    override fun onConnect() {
+/*        if (mTV != null) {
+            isConnectedCastTv = true
+            binding.imgConnect.setImageResource(R.drawable.ic_cast_to_tv_success)
+            connectStatusDialog.progressConnectStatus(CONNECT_DEVICE_SUCCESS)
+            connectStatusDialog.dismiss()
+            connectingDialog.dismiss()
+            handlerTimeOut?.removeCallbacks(runnable)
+            Utils.showCustomToast(
+                myContext,
+                R.drawable.ic_check_toast,
+                getString(R.string.connect_to_tv_success)
+            )
+        }*/
+    }
+
+    override fun onDisconnect() {
+/*        try {
+            if (isConnectedCastTv) {
+                Toast.makeText(
+                    myContext,
+                    getString(R.string.disconnect_tv),
+                    Toast.LENGTH_SHORT
+                ).show()
+                isConnectedCastTv = false
+            }
+            mTV = null
+            connectableDevice = null
+            binding.imgConnect.setImageResource(R.drawable.ic_cast_to_tv)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        handlerTimeOut?.removeCallbacks(runnable)*/
+    }
+
+    override fun onFail() {
+/*        binding.imgConnect.setImageResource(R.drawable.ic_cast_to_tv)
+        Toast.makeText(myContext, getString(R.string.failed), Toast.LENGTH_SHORT).show()
+        connectStatusDialog.progressConnectStatus(CONNECT_DEVICE_FALSE)
+        if (isConnectedCastTv) {
+            connectStatusDialog.dismiss()
+        } else {
+            connectStatusDialog.progressConnectStatus(CONNECT_DEVICE_FALSE)
+            connectStatusDialog.show()
+        }
+        connectingDialog.dismiss()*/
+    }
+    fun connectFailed(device: ConnectableDevice?) {
+        if (device != null) Log.d("2ndScreenAPP", "Failed to connect to " + device.ipAddress)
+        if (mTV != null) {
+            mTV?.removeListener(deviceListener)
+            mTV?.disconnect()
+            mTV = null
+        }
+    }
+
+    fun connectEnded() {
+        mTV?.removeListener(deviceListener)
+        mTV = null
+    }
+    private fun handleConnectToggle() {
+//        if (networkConnectivity.isConnected()) {
+//            AdInterUtils.showInterScanning(myContext) {
+                resultLauncher.launch(
+                    Intent(
+                        this,
+                        DevicesScanningActivity::class.java
+                    )
+                )
+//            }
+//        } else {
+//            DialogUtils.showNoInternetDialog(
+//                myActivity,
+//                onRetryClick = {
+//                    handleConnectToggle()
+//                },
+//                onCancelClick = {}
+//            )
+//        }
+    }
     private fun selectFileOffice(type: Int) {
 
         /*

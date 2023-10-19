@@ -186,7 +186,6 @@
             android:text="@string/start_cast"
             android:textColor="@color/white"
             android:textSize="@dimen/_12ssp"
-            style="@style/RemoteTvTextStyleRegular"
             app:layout_constraintBottom_toTopOf="@+id/vLineBot"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -207,9 +206,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-            <include
-                android:id="@+id/banner_ads"
-                layout="@layout/layout_banner_control" />
+
         </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

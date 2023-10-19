@@ -1,23 +1,42 @@
 package com.casttv.base
 
+import android.Manifest
+import android.app.Activity
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings
+import android.view.MenuItem
+import android.view.View
 import android.view.Window
+import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
+import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
-import com.apero.remotecontroller.App
-import com.apero.remotecontroller.R
 import com.casttv.service.DeviceConnectService
 import com.casttv.scheduler.ISchedulerProvider
 import com.connectsdk.discovery.DiscoveryManager
 import com.casttv.DataManager
-import com.apero.remotecontroller.utils.Utils
+import com.casttv.R
+import com.casttv.local.PreferenceHelper
+import com.casttv.utils.Constants
+import com.casttv.utils.NetworkConnectivity
+import com.casttv.utils.Utils
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import java.util.*
@@ -66,7 +85,7 @@ abstract class BaseActivity<VM : BaseViewModel, DB : ViewDataBinding> :
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        (application as? App)?.requestInject(this)
+//        (application as? App)?.requestInject(this)
         super.onCreate(savedInstanceState)
         mDataBinding = DataBindingUtil.setContentView(this, getContentView())
         mViewModel = ViewModelProviders.of(this, factory).get(createViewModel())

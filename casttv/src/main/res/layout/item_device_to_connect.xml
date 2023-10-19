@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/_5sdp"
+         >
+
+            <ImageView
+                android:id="@+id/imgLogoV2"
+                android:layout_width="@dimen/_34sdp"
+                android:layout_height="@dimen/_34sdp"
+                android:layout_margin="@dimen/_12sdp"
+                android:src="@drawable/ic_not_connected_device_reskin"
+                style="@style/RemoteTvTextStyleMedium"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                style="@style/RemoteTvTextStyleMedium"
+                app:layout_constraintEnd_toStartOf="@id/txtConnected"
+                app:layout_constraintStart_toEndOf="@id/imgLogoV2"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/txtTitle"
+                    style="@style/RemoteTvTextStyleMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:maxLines="1"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12ssp"
+                    tools:text="[LG]webOS TV UQ7550PSF" />
+
+                <TextView
+                    android:id="@+id/txtDeviceName"
+                    style="@style/RemoteTvTextStyleMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:maxLines="2"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:textColor="@color/color_text_device_status"
+                    android:textSize="@dimen/_10ssp"
+                    tools:text="192.168.69.69" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtConnected"
+                 android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/imgLogoV2"
+                app:layout_constraintBottom_toBottomOf="@id/imgLogoV2"
+                android:textColor="@color/color_3083ff"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:text="@string/connected"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
+</layout>

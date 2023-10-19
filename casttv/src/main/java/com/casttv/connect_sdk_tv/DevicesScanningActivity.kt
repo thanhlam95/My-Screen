@@ -1,19 +1,24 @@
 package com.casttv.connect_sdk_tv
 
-import android.app.Activity
 import android.app.Dialog
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.casttv.R
+import com.casttv.adapter.DeviceConnectAdapter
+import com.casttv.base.Base2Activity
 import com.casttv.base.BaseActivity
 import com.casttv.cast_video_audio.CastVideoAudioActivity
+import com.casttv.databinding.ActivityDevicesScanningBinding
 import com.casttv.utils.Constants
+import com.casttv.utils.DialogUtils
+import com.casttv.utils.Network
 import com.connectsdk.core.Util
 import com.connectsdk.device.ConnectableDevice
 import com.connectsdk.discovery.DiscoveryManager
 import com.connectsdk.discovery.DiscoveryManagerListener
 import com.connectsdk.service.command.ServiceCommandError
 
-class DevicesScanningActivity : BaseActivity<ActivityDevicesScanningBinding>(R.layout.activity_devices_scanning) {
+class DevicesScanningActivity : Base2Activity<ActivityDevicesScanningBinding>(R.layout.activity_devices_scanning) {
     private lateinit var deviceConnectAdapter: DeviceConnectAdapter
     private lateinit var dialogNoInternet: Dialog
 
@@ -51,12 +56,12 @@ class DevicesScanningActivity : BaseActivity<ActivityDevicesScanningBinding>(R.l
                     DialogUtils.STATUS_NO_INTERNET,
                     "", {
                         finish()
-                    }, {
-                        if (Network(this).isConnected()) {
-                            dialogNoInternet.cancel()
-                        }
                     }
-                )
+                ) {
+                    if (Network(this).isConnected()) {
+                        dialogNoInternet.cancel()
+                    }
+                }
             }
             if ( !isFinishing && !dialogNoInternet.isShowing) {
                    dialogNoInternet.show()

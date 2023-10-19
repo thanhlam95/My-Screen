@@ -9,12 +9,12 @@ plugins {
 
 android {
     namespace 'com.ltl.myscreen'
-    compileSdk 32
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
-        targetSdk 32
+        targetSdk 33
         versionCode 27
         versionName "1.6.0"
 
@@ -126,6 +126,8 @@ dependencies {
     implementation 'com.google.android.material:material:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation project(path: ':selectmedia')
+    implementation project(path: ':casttv')
+    implementation project(path: ':multidisplaycast')
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'

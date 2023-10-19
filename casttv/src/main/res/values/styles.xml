@@ -20,5 +20,8 @@
         <item name="android:textSize">@dimen/_12ssp</item>
     </style>
 
-
+    <style name="BaseDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <!--        <item name="android:layout_margin">@dimen/_3sdp</item>-->
+    </style>
 </resources>

@@ -5,6 +5,7 @@ import com.ads.control.ads.AperoAd
 import com.ads.control.application.AdsMultiDexApplication
 import com.ads.control.billing.AppPurchase
 import com.ads.control.config.AperoAdConfig
+import com.connectsdk.discovery.DiscoveryManager
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferencesManager
@@ -32,7 +33,7 @@ class App : AdsMultiDexApplication() {
         SharePreferencesManager.initializeInstance(this)
         AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
         FirebaseAnalyticUtils.init(this)
-
+        DiscoveryManager.init(applicationContext)
         val environment =
             if (BuildConfig.build_debug) AperoAdConfig.ENVIRONMENT_DEVELOP else AperoAdConfig.ENVIRONMENT_PRODUCTION
         aperoAdConfig = AperoAdConfig(this, AperoAdConfig.PROVIDER_ADMOB, environment)

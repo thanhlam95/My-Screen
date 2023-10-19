@@ -8,4 +8,26 @@
     <string name="preview_cast">Preview cast</string>
     <string name="scanning">Scanning</string>
     <string name="choose_your_device">Choose your device</string>
+    <string name="warning">Warning</string>
+    <string name="warning_wifi_not_connect">Wifi not connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="ok">ok</string>
+    <string name="successfully">Successfully</string>
+    <string name="successfully_connected_tv">Successfully connect TV</string>
+    <string name="retry">Retry</string>
+    <string name="connect_error">Connect error</string>
+    <string name="connect_again">Connect again</string>
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="connecting_to_device">Connect to device</string>
+    <string name="connection_error">Connect error</string>
+    <string name="unable_to_connect_to">Unable to connect to "%s"</string>
+    <string name="unable_to_connect_device">Unable to connect to %s</string>
+    <string name="casting_to_tv">Cast to TV</string>
+    <string name="cannot_forward">Cannot forward</string>
+    <string name="cannot_back_cast">Cannot back cast</string>
+    <string name="start_cast">Start casting</string>
+    <string name="make_sure_connect_wifi">Make sure connect wifi</string>
+    <string name="wifi_connected_reskin">Wifi connected</string>
+    <string name="connection_successfully">Connect successfully</string>
+
 </resources>

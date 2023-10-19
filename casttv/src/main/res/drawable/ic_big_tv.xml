@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="110dp"
+    android:height="110dp"
+    android:viewportWidth="110"
+    android:viewportHeight="110">
+  <group>
+    <clip-path
+        android:pathData="M0,0.14h110v109h-110z"/>
+    <path
+        android:pathData="M102.22,87.01H7.61V89.14H102.22V87.01Z"
+        android:fillColor="#058DD9"/>
+    <path
+        android:pathData="M102.22,29.82H7.61V34.24H102.22V29.82Z"
+        android:fillColor="#058DD9"/>
+    <path
+        android:pathData="M107.94,25.09H2.06V94.04H107.94V25.09Z"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:strokeColor="#E4E5E6"
+        android:strokeLineCap="round"/>
+    <path
+        android:pathData="M102.39,61.03C101.57,61.03 100.92,60.38 100.92,59.56V31.3H9.25V50.58C9.25,51.39 8.59,52.05 7.78,52.05C6.96,52.05 6.31,51.39 6.31,50.58V29.82C6.31,29.01 6.96,28.35 7.78,28.35H102.39C103.2,28.35 103.86,29.01 103.86,29.82V59.56C103.86,60.38 103.2,61.03 102.39,61.03Z"
+        android:fillColor="#E4E5E6"/>
+    <path
+        android:pathData="M102.39,90.77H7.61C6.8,90.77 6.14,90.12 6.14,89.3V59.56C6.14,58.75 6.8,58.09 7.61,58.09C8.43,58.09 9.08,58.75 9.08,59.56V87.67H100.75V74.27C100.75,73.45 101.4,72.8 102.22,72.8C103.04,72.8 103.69,73.45 103.69,74.27V89.3C103.86,90.12 103.2,90.77 102.39,90.77Z"
+        android:fillColor="#E4E5E6"/>
+    <path
+        android:pathData="M55,26.56C54.67,26.56 54.35,26.39 54.18,26.23L21.5,3.19C20.85,2.7 20.69,1.72 21.18,1.07C21.67,0.41 22.65,0.25 23.3,0.74L55.16,23.13L68.73,15.61C69.38,15.12 70.36,15.45 70.85,16.26C71.18,16.92 71.01,17.9 70.2,18.39L55.82,26.39C55.49,26.56 55.16,26.56 55,26.56Z"
+        android:fillColor="#E4E5E6"/>
+    <path
+        android:pathData="M73.46,100.58H35.23C34.41,100.58 33.76,99.92 33.76,99.11C33.76,98.29 34.41,97.64 35.23,97.64H73.46C74.28,97.64 74.93,98.29 74.93,99.11C75.1,99.92 74.44,100.58 73.46,100.58Z"
+        android:fillColor="#E4E5E6"/>
+  </group>
+</vector>

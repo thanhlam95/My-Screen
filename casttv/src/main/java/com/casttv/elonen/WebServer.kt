@@ -1,6 +1,6 @@
 package com.casttv.elonen
 
-import com.apero.remotecontroller.utils.Constant
+import com.casttv.utils.Constant
 import java.io.File
 
 

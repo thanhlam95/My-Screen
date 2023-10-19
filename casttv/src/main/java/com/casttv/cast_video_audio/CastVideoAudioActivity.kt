@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.casttv.AppControl
 import com.casttv.DialogUtil
 import com.casttv.ExtendedTimeBar
 import com.casttv.IConnectTV
@@ -27,7 +28,7 @@ import com.casttv.modle.TypeModel
 import com.casttv.service.ForegroundService
 import com.casttv.utils.Constant
 import com.casttv.utils.Constants
-import com.casttv.utils.Utils
+import com.casttv.utils.DialogUtils
 import com.casttv.utils.toVisible
 import com.connectsdk.device.ConnectableDevice
 import com.connectsdk.device.ConnectableDeviceListener
@@ -62,7 +63,7 @@ class CastVideoAudioActivity :
     private lateinit var videoSelect: String
     private lateinit var editor: SharedPreferences
     private var timeForwardRewind = 10000
-    private lateinit var app: App
+    private lateinit var app: AppControl
     private lateinit var pathSelect: String
     private lateinit var mimeType: String
     private var mediaPlayer: MediaPlayer? = null
@@ -175,7 +176,7 @@ class CastVideoAudioActivity :
                             Constants.mTV = null
                             Looper.getMainLooper()?.let {
                                 Handler(it).post {
-                                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                                     iConnectTV.onDisconnect()
                                 }
                             }
@@ -277,7 +278,7 @@ class CastVideoAudioActivity :
             Constants.serviceId = ""
             Looper.getMainLooper()?.let {
                 Handler(it).post {
-                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                     iConnectTV.onFail()
                 }
             }
@@ -289,7 +290,7 @@ class CastVideoAudioActivity :
                 .logEvent("User_Connect_Success", Bundle())
             Looper.getMainLooper()?.let {
                 Handler(it).post {
-                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                     iConnectTV.onConnect()
                 }
             }
@@ -301,7 +302,7 @@ class CastVideoAudioActivity :
             connectEnded()
             Looper.getMainLooper()?.let {
                 Handler(it).post {
-                    val iConnectTV: IConnectTV = App.getOnConnectTV()
+                    val iConnectTV: IConnectTV = AppControl.getOnConnectTV()
                     iConnectTV.onDisconnect()
                     if (connectingDialog.isShowing) {
                         connectingDialog.dismiss()
@@ -330,9 +331,9 @@ class CastVideoAudioActivity :
         typeMedia = bundle?.getString(Constants.BUNDLE_TYPE)
             ?: Constant.TYPE_VIDEO
         val path = bundle?.getString(Constants.INTENT_BUNDLE_VIDEO_PATH)
-        app = App()
+        app = AppControl()
         mDataBinding.ctlViewAudio.isVisible = typeMedia == Constant.TYPE_AUDIO
-        App.setOnConnectTV(this)
+        AppControl.setOnConnectTV(this)
         setDialogCast()
         if (Constants.mTV != null && Constants.mTV?.isConnected == true) {
             mediaPlayer = Constants.mTV?.getCapability(MediaPlayer::class.java)
@@ -521,7 +522,7 @@ class CastVideoAudioActivity :
             onBackPressed()
         }
 
-        mDataBinding.playerControlVideo.findViewById<ImageView>(R.id.exo_play).setOnClickListener {
+        mDataBinding.playerControlVideo.findViewById<ImageView>(com.google.android.exoplayer2.R.id.exo_play).setOnClickListener {
             if (isLoadingCastTv) return@setOnClickListener
             handleClickPlayButton()
         }
@@ -529,7 +530,7 @@ class CastVideoAudioActivity :
         mDataBinding.imgConnect.setOnClickListener {
             hConnectToggle()
         }
-        mDataBinding.playerControlVideo.findViewById<ImageView>(R.id.exo_pause).setOnClickListener {
+        mDataBinding.playerControlVideo.findViewById<ImageView>(com.google.android.exoplayer2.R.id.exo_pause).setOnClickListener {
             mDataBinding.playerControlVideo.toVisible()
             handleClickPauseButton()
         }
@@ -654,7 +655,7 @@ class CastVideoAudioActivity :
                 isDisconnect = true
             }
         } else {
-            AdInterUtils.showInterScanning(this, false) {
+//            AdInterUtils.showInterScanning(this, false) {
                 isActionCastByUser = false
                 startActivityForResult(
                     Intent(
@@ -663,7 +664,7 @@ class CastVideoAudioActivity :
                     ),
                     1999
                 )
-            }
+//            }
         }
     }
 
@@ -953,7 +954,7 @@ class CastVideoAudioActivity :
     private fun disableTimeBar(isDisable: Boolean) {
         isLoadingCastTv = isDisable
         mDataBinding.playerControl
-            .findViewById<ExtendedTimeBar>(R.id.exo_progress)
+            .findViewById<ExtendedTimeBar>(com.google.android.exoplayer2.R.id.exo_progress)
             .setForceDisabled(isDisable)
     }
 

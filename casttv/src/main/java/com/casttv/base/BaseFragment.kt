@@ -17,9 +17,9 @@ import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.apero.remotecontroller.R
 import com.casttv.scheduler.ISchedulerProvider
 import com.casttv.DataManager
+import com.casttv.R
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import javax.inject.Inject

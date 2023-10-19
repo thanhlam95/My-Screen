@@ -2,14 +2,12 @@ package com.casttv.utils
 
 import android.app.ActivityManager
 import android.content.Context
-import android.content.Context.WIFI_SERVICE
 import android.content.res.Configuration
 import android.net.wifi.WifiManager
 import android.text.format.Formatter
 import androidx.appcompat.app.AppCompatActivity
 import com.connectsdk.device.ConnectableDevice
-import java.util.*
-
+import java.util.Locale
 
 object Constants {
     const val APP_NAME: String = "My Remote"
@@ -52,6 +50,12 @@ object Constants {
 
     const val BUNDLE_LIST_VIDEO_PLAY_ON_PHONE = "bundle list video play on phone"
     const val BUNDLE_VIDEO_PLAY_ON_PHONE = "bundle video play on phone"
+    const val REQUEST_PERMISSION_CODE = 10
+    const val SHARE_PREFERENCE_NAME = "preference_remote_controller"
+
+    const val MANUFACTURER_SAMSUNG_TV = "Samsung Electronics"
+
+    const val TIME_OUT_LOAD_DEVICES = 15 * 1000L
 
     var checkFragmentShow = 1
     var isShowPermission = false
@@ -78,7 +82,7 @@ object Constants {
     }
 
     fun getLocalIpStr(context: Context): String? {
-        val wifiManager = context.getSystemService(WIFI_SERVICE) as WifiManager
+        val wifiManager = context.getSystemService(Context.WIFI_SERVICE) as WifiManager
         val wifiInfo = wifiManager.connectionInfo
         return intToIpAddr(wifiInfo.ipAddress)
     }
@@ -169,4 +173,6 @@ object Constants {
     const val SAVED_SAMPLE_FILE_AUDIO = "File Sample.mp3"
     const val SAVED_SAMPLE_FILE_PHOTO = "File Sample.png"
     const val TIME_OUT_CONNECT_DEVICE: Long = 30000
+
+    const val ACTION_CONNECT_DEVICES = "ACTION_CONNECT_DEVICES"
 }
