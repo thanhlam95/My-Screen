@@ -29,5 +29,7 @@
     <string name="make_sure_connect_wifi">Make sure connect wifi</string>
     <string name="wifi_connected_reskin">Wifi connected</string>
     <string name="connection_successfully">Connect successfully</string>
+    <string name="cancel">Cancel</string>
+    <string name="device_connecting">Device connecting</string>
 
 </resources>

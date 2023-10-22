@@ -7,5 +7,13 @@
     <application>
         <activity android:name=".cast_photo.CastPhotoActivity" android:exported="false"/>
         <activity android:name=".connect_sdk_tv.DevicesScanningActivity" android:exported="false"/>
+
+        <service android:name=".service.ForegroundService" />
+        <service
+            android:name=".service.DeviceConnectService"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver android:name=".broadcast_receiver.PlayMediaAppReceiver" />
     </application>
+
 </manifest>

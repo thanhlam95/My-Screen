@@ -192,8 +192,25 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
                 }
 
             })
+
+        setDialogCast()
     }
 
+
+    private fun setDialogCast() {
+        connectStatusDialog = DialogConnectToTvStatus(this) {
+            connectDevice(it)
+            handlerTimeOut?.postDelayed(
+                runnable,
+                TIME_OUT_CONNECT_DEVICE
+            )
+        }
+        connectingDialog = DialogUtils.createDialogConnecting(this) {
+            disconnectDevice()
+            connectStatusDialog.dismiss()
+            handlerTimeOut?.removeCallbacks(runnable)
+        }
+    }
     private lateinit var connectStatusDialog: DialogConnectToTvStatus
     private var isConnectedCastTv = false
     private lateinit var connectingDialog: Dialog

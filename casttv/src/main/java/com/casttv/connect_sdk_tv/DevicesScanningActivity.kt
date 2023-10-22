@@ -1,14 +1,14 @@
 package com.casttv.connect_sdk_tv
 
-import android.app.Dialog
+import android.content.Intent
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.casttv.R
 import com.casttv.adapter.DeviceConnectAdapter
 import com.casttv.base.Base2Activity
-import com.casttv.base.BaseActivity
 import com.casttv.cast_video_audio.CastVideoAudioActivity
 import com.casttv.databinding.ActivityDevicesScanningBinding
+import com.casttv.local.PreferenceHelper
 import com.casttv.utils.Constants
 import com.casttv.utils.DialogUtils
 import com.casttv.utils.Network
@@ -17,22 +17,56 @@ import com.connectsdk.device.ConnectableDevice
 import com.connectsdk.discovery.DiscoveryManager
 import com.connectsdk.discovery.DiscoveryManagerListener
 import com.connectsdk.service.command.ServiceCommandError
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-class DevicesScanningActivity : Base2Activity<ActivityDevicesScanningBinding>(R.layout.activity_devices_scanning) {
+class DevicesScanningActivity :
+    Base2Activity<ActivityDevicesScanningBinding>(R.layout.activity_devices_scanning) {
     private lateinit var deviceConnectAdapter: DeviceConnectAdapter
-    private lateinit var dialogNoInternet: Dialog
+
+    @Inject
+    lateinit var preferenceHelper: PreferenceHelper
 
     companion object {
         private const val TAG = "DevicesScanningDialog"
     }
+
     override fun initView() {
         devicesDiscovery()
         binding.rcvTvList.layoutManager = LinearLayoutManager(this)
         deviceConnectAdapter = DeviceConnectAdapter(this, itemClick = {
-            CastVideoAudioActivity.DataVideoAudioHolder.dataDevice = it
-            Constants.connectableDevice = it
-            setResult(RESULT_OK)
-            finish()
+
+            val data = Intent()
+            data.putExtra(
+                Constants.ACTION_CONNECT_DEVICES,
+                it != Constants.mTV
+            )
+            if (it == Constants.mTV) {
+                val deviceName: String = if (it.friendlyName != null) {
+                    it.friendlyName
+                } else {
+                    it.modelName
+                }
+                DialogUtils.showConfirmDialog(
+                    activity = this,
+                    content = deviceName,
+                    description = it.connectedServiceNames,
+                    onNegativeClick = {
+
+                    },
+                    positive = getString(R.string.disconnect)
+                ) {
+                    CastVideoAudioActivity.DataVideoAudioHolder.dataDevice = null
+                    Constants.connectableDevice = null
+                    setResult(RESULT_OK, data)
+                    this@DevicesScanningActivity.finish()
+                }
+            } else {
+                CastVideoAudioActivity.DataVideoAudioHolder.dataDevice = it
+                Constants.connectableDevice = it
+                setResult(RESULT_OK, data)
+                finish()
+            }
         })
         if (deviceConnectAdapter.getListDevicesConnect().size != 0) {
             binding.rcvTvList.visibility = View.VISIBLE
@@ -46,25 +80,22 @@ class DevicesScanningActivity : Base2Activity<ActivityDevicesScanningBinding>(R.
             onBackPressed()
         }
         checkConnectNetwork()
+        initAds()
     }
 
     private fun checkConnectNetwork() {
         if (!Network(this).isConnected()) {
-            if (!this::dialogNoInternet.isInitialized && !isFinishing) {
-                dialogNoInternet = DialogUtils.showStatusDialog(
+            try {
+                DialogUtils.showNoInternetDialog(
                     this,
-                    DialogUtils.STATUS_NO_INTERNET,
-                    "", {
+                    onRetryClick = {
+                        checkConnectNetwork()
+                    },
+                    onCancelClick = {
                         finish()
-                    }
-                ) {
-                    if (Network(this).isConnected()) {
-                        dialogNoInternet.cancel()
-                    }
-                }
-            }
-            if ( !isFinishing && !dialogNoInternet.isShowing) {
-                   dialogNoInternet.show()
+                    })
+            } catch (ex: Exception) {
+                ex.printStackTrace()
             }
         }
     }
@@ -167,5 +198,22 @@ class DevicesScanningActivity : Base2Activity<ActivityDevicesScanningBinding>(R.
     override fun onBackPressed() {
         super.onBackPressed()
         finish()
+    }
+
+    private fun initAds() {
+/*        if (!AppPurchase.getInstance().isPurchased
+            && preferenceHelper.isShowBannerScan
+            && isNetworkConnecting()
+        ) {
+            binding.frAds.toVisible()
+            binding.vLineBot.toVisible()
+            AperoAd.getInstance().loadBanner(
+                this,
+                BuildConfig.banner_scan,
+            )
+        } else {
+            binding.frAds.toGone()
+            binding.vLineBot.toGone()
+        }*/
     }
 }

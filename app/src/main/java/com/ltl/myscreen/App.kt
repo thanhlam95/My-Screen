@@ -1,10 +1,12 @@
 package com.ltl.myscreen
 
+import android.content.Intent
 import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
 import com.ads.control.application.AdsMultiDexApplication
 import com.ads.control.billing.AppPurchase
 import com.ads.control.config.AperoAdConfig
+import com.casttv.service.DeviceConnectService
 import com.connectsdk.discovery.DiscoveryManager
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
@@ -44,6 +46,10 @@ class App : AdsMultiDexApplication() {
         AperoAd.getInstance().init(this, aperoAdConfig)
         Admob.getInstance().setOpenActivityAfterShowInterAds(true)
         AperoAd.getInstance().setCountClickToShowAds(2,2)
+
+        DiscoveryManager.init(applicationContext)
+        DiscoveryManager.getInstance().start()
+        DeviceConnectService.enqueueWork(this, Intent())
     }
 
 

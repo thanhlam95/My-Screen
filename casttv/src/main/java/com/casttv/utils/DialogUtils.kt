@@ -4,12 +4,12 @@ import android.app.Activity
 import android.app.Dialog
 import android.view.View
 import androidx.annotation.DrawableRes
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.Observer
 import com.casttv.R
 import com.casttv.databinding.DialogConnectingDeviceBinding
+import com.casttv.databinding.LayoutConfirmDialogBinding
 import com.casttv.databinding.LayoutDialogConnectStatusBinding
 import com.casttv.databinding.LayoutInformationDialogBinding
+import com.casttv.databinding.LayoutNoInternetDialogBinding
 
 
 object DialogUtils {
@@ -63,37 +63,37 @@ object DialogUtils {
         return dialog
     }
 
-//    fun showConfirmDialog(
-//        activity: Activity,
-//        description: String,
-//        content: String,
-//        negative: String = activity.getString(R.string.cancel),
-//        onNegativeClick: (() -> Unit)? = null,
-//        positive: String = activity.getString(R.string.disconnect),
-//        onPositive: (() -> Unit)? = null
-//    ) {
-//        val dialog = Dialog(activity)
-//        val binding: LayoutConfirmDialogBinding =
-//            LayoutConfirmDialogBinding.inflate(activity.layoutInflater)
-//
-//        dialog.setContentView(binding.root)
-//
-//        binding.apply {
-//            txtContent.text = content
-//            txtDescription.text = description
-//            txtPositive.text = positive
-//            txtPositive.setOnClickListener {
-//                dialog.dismiss()
-//                onPositive?.invoke()
-//            }
-//            txtNegative.text = negative
-//            txtNegative.setOnClickListener {
-//                dialog.dismiss()
-//                onNegativeClick?.invoke()
-//            }
-//        }
-//        dialog.showWithTransparentBackground()
-//    }
+    fun showConfirmDialog(
+        activity: Activity,
+        description: String,
+        content: String,
+        negative: String = activity.getString(R.string.cancel),
+        onNegativeClick: (() -> kotlin.Unit) ,
+        positive: String = activity.getString(R.string.disconnect),
+        onPositive: () -> kotlin.Unit
+    ) {
+        val dialog = Dialog(activity)
+        val binding: LayoutConfirmDialogBinding =
+            LayoutConfirmDialogBinding.inflate(activity.layoutInflater)
+
+        dialog.setContentView(binding.root)
+
+        binding.apply {
+            txtContent.text = content
+            txtDescription.text = description
+            txtPositive.text = positive
+            txtPositive.setOnClickListener {
+                dialog.dismiss()
+                onPositive?.invoke()
+            }
+            txtNegative.text = negative
+            txtNegative.setOnClickListener {
+                dialog.dismiss()
+                onNegativeClick?.invoke()
+            }
+        }
+        dialog.showWithTransparentBackground()
+    }
 //
 //    fun showInputDialog(
 //        activity: Activity,
@@ -312,31 +312,31 @@ object DialogUtils {
         dialog.window?.let { Utils.hideSystemNavigationDependRemote(it, activity) }
         return dialog
     }
-//
-//    fun showNoInternetDialog(
-//        activity: Activity,
-//        onRetryClick: () -> Unit,
-//        onCancelClick: () -> Unit,
-//    ): Dialog {
-//        val dialog = Dialog(activity)
-//        val binding: LayoutNoInternetDialogBinding =
-//            LayoutNoInternetDialogBinding.inflate(activity.layoutInflater)
-//        dialog.setContentView(binding.root)
-//
-//        binding.txtRetry.setOnClickListener {
-//            dialog.dismiss()
-//            onRetryClick()
-//        }
-//
-//        binding.txtCancel.setOnClickListener {
-//            dialog.dismiss()
-//            onCancelClick()
-//        }
-//
-//        dialog.setCancelable(false)
-//        dialog.showWithTransparentBackground()
-//        return dialog
-//    }
+
+    fun showNoInternetDialog(
+        activity: Activity,
+        onRetryClick: (() -> kotlin.Unit) ,
+        onCancelClick: (() -> kotlin.Unit),
+    ): Dialog {
+        val dialog = Dialog(activity)
+        val binding: LayoutNoInternetDialogBinding =
+            LayoutNoInternetDialogBinding.inflate(activity.layoutInflater)
+        dialog.setContentView(binding.root)
+
+        binding.txtRetry.setOnClickListener {
+            dialog.dismiss()
+            onRetryClick()
+        }
+
+        binding.txtCancel.setOnClickListener {
+            dialog.dismiss()
+            onCancelClick()
+        }
+
+        dialog.setCancelable(false)
+        dialog.showWithTransparentBackground()
+        return dialog
+    }
 //
 //    fun showNewInformationDialog(
 //        activity: Activity,
