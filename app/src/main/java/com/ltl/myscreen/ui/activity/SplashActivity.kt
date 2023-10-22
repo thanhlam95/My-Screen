@@ -4,16 +4,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.ads.wrapper.StatusAd
-import com.facebook.internal.WebDialog
 import com.google.android.gms.tasks.OnCompleteListener
-import com.google.android.gms.tasks.Task
 import com.google.firebase.messaging.FirebaseMessaging
 import com.ltl.apero.languageopen.ConfigKey
 import com.ltl.apero.languageopen.Language
@@ -53,7 +50,6 @@ class SplashActivity : AppCompatActivity() {
             true,
             aperoAdCallback
         )
-        loadNativeMain()
         if (isFirstOpen) {
             languageFirstOpen = LanguageFirstOpen(this)
             configLanguageFirstOpen()
@@ -91,26 +87,7 @@ class SplashActivity : AppCompatActivity() {
             exx.printStackTrace()
         }*/
     }
-    private fun loadNativeMain() {
-        AperoAd.getInstance().loadNativeAdResultCallback(
-            this,
-            BuildConfig.ads_native_main,
-            R.layout.native_large_admod,
-            object :
-                AperoAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
-                    Log.e(TAG, "onNativeAdLoaded: ads_native_main_medium", )
 
-                    App.getInstance().getStorageCommon().nativeMain.value = nativeAd
-                }
-
-                override fun onAdFailedToLoad(adError: ApAdError?) {
-                    super.onAdFailedToLoad(adError)
-                    Log.e(TAG, "onAdFailedToLoad: ads_native_main_medium", )
-                }
-            })
-    }
 
     private val aperoAdCallback = object : AperoAdCallback() {
         override fun onNextAction() {
@@ -316,12 +293,18 @@ class SplashActivity : AppCompatActivity() {
                 object : AperoAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
                         super.onNativeAdLoaded(nativeAd)
+                        Log.d( TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
                         LanguageFirstOpen.nativeAdsLanguage.postValue(nativeAd)
                     }
 
                     override fun onAdFailedToLoad(adError: ApAdError?) {
                         super.onAdFailedToLoad(adError)
                         LanguageFirstOpen.nativeAdsLanguage.postValue(ApNativeAd(StatusAd.AD_LOAD_FAIL))
+                    }
+                    override fun onAdClicked() {
+                        super.onAdClicked()
+                        Log.d( TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
+                        loadLanguageFirstOpenAd()
                     }
                 })
     }

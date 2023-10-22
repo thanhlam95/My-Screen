@@ -16,9 +16,9 @@ import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApInterstitialAd
+import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.billing.AppPurchase
 import com.ads.control.funtion.PurchaseListener
-import com.apero.selectmedia.select.SelectMediaActivity
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -74,41 +74,24 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                 }, true
             )
         }
-
+        loadNativeMain()
         binding.imgGoogle.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_google")
-//            AperoAd.getInstance().showInterstitialAdByTimes(
-//                this,
-//                App.getInstance().getStorageCommon().interstitialAdCastTv,
-//                object :
-//                    AperoAdCallback() {
-//                    override fun onNextAction() {
-            if (hasPermissions(PERMISSIONS_READ)) {
+
+                loadNativeMain()
                 WebViewActivity.startGoogle(this@MainActivity)
-            } else {
-                requestPermissions(
-                    PERMISSIONS_READ,
-                    EXTDIR_REQUEST_CODE
-                )
-            }
-//                    }
-//                }, true
-//            )
+
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
 
-            if (hasPermissions(PERMISSIONS_READ)) {
+                loadNativeMain()
                 WebViewActivity.startYoutube(this@MainActivity)
-            } else {
-                requestPermissions(
-                    PERMISSIONS_READ,
-                    EXTDIR_REQUEST_CODE
-                )
-            }
+
 
         }
         binding.ctlVideoPlayer.setOnClickListener {
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("select_video")
             if (hasPermissions(PERMISSIONS_READ)) {
 //                SelectMediaActivity.startViewActivity(this, 99)
@@ -140,18 +123,22 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
 
         binding.imgPDF.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_pdf")
             selectFileOffice(FILE_PDF)
         }
         binding.imgDoc.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_doc")
             selectFileOffice(FILE_DOC)
         }
         binding.imgExcel.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_excel")
             selectFileOffice(FILE_EXCEL)
         }
         binding.imgPPT.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_ppt")
             selectFileOffice(FILE_PPT)
         }
@@ -261,6 +248,41 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             super.onBackPressed()
         }
     }
+    private fun loadNativeMain() {
+        AperoAd.getInstance().loadNativeAdResultCallback(
+            this,
+            BuildConfig.ads_native_main,
+            R.layout.native_large_admod,
+            object :
+                AperoAdCallback() {
+                override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
+                    super.onNativeAdLoaded(nativeAd)
+                    Log.e(TAG, "loadNativeMain: onNativeAdLoaded")
+
+                    AperoAd.getInstance()
+                        .populateNativeAdView(
+                            this@MainActivity,
+                            nativeAd,
+                            binding.includeNative.frAds,
+                            binding.includeNative.flShimemr.shimmerContainerNative
+                        )
+
+                }
+
+                override fun onAdFailedToLoad(adError: ApAdError?) {
+                    super.onAdFailedToLoad(adError)
+                    Log.e(TAG, "loadNativeMain: onAdFailedToLoad ${adError?.message}")
+                }
+                override fun onAdClicked() {
+                    super.onAdClicked()
+                    Log.d(
+                        TAG,
+                        "loadNativeMain onAdClicked: "
+                    )
+                    loadNativeMain()
+                }
+            })
+    }
 
     private fun loadAds() {
         if (AppPurchase.getInstance().isPurchased) {
@@ -269,28 +291,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                 View.GONE
             binding.includeNative.frAds.visibility = View.GONE
             return
-        }
-        App.getInstance().getStorageCommon().nativeMain?.observe(this) {
-            if (!AppPurchase.getInstance().isPurchased(this)) {
-                if (it != null) {
-                    if (it.isLoadFail) {
-                        binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
-                        binding.includeNative.flShimemr.shimmerContainerNative.visibility =
-                            View.GONE
-                        binding.includeNative.frAds.visibility = View.GONE
-                    } else {
-                        AperoAd.getInstance()
-                            .populateNativeAdView(
-                                this,
-                                it,
-                                binding.includeNative.frAds,
-                                binding.includeNative.flShimemr.shimmerContainerNative
-                            )
-
-                    }
-                }
-
-            }
         }
 
         loadInterCastTv()

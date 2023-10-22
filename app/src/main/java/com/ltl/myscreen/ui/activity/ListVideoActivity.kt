@@ -40,7 +40,6 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
         AperoAd.getInstance()
             .loadNativeAd(this, BuildConfig.ads_native_list_video, R.layout.custom_view_native_home)
 
-
     }
 
     override fun onStart() {
@@ -65,6 +64,7 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
     }
 
     override fun onVideoClicked(model: Video, pos: Int) {
+        loadAdsNative()
         AperoAd.getInstance().forceShowInterstitial(
             this,
             App.getInstance().getStorageCommon().tutorialInterstitialViewFile,

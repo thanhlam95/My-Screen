@@ -27,7 +27,7 @@ import com.ltl.myscreen.utils.DeviceDetectUtil
 import com.ltl.myscreen.utils.Constant
 
 class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_connect) {
-
+    private val TAG = "ConnectActivity"
     private val ACTION_WIFI_DISPLAY_SETTINGS = "android.settings.WIFI_DISPLAY_SETTINGS"
     var wifi: WifiManager? = null
     private var app_preferences: SharedPreferences? = null
@@ -37,6 +37,7 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         loadNativeAds()
         binding.ivBack.setOnClickListener { finish() }
         binding.ivHelp.setOnClickListener {
+            loadNativeAds()
             startActivity(
                 Intent(
                     this,
@@ -45,6 +46,7 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
             )
         }
         binding.tvConnect.setOnClickListener {
+            loadNativeAds()
             enablingWiFiDisplay()
         }
         binding.tvConnect.text = getString(R.string.screen_cast_title)
@@ -74,41 +76,46 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
             binding.flAdplaceholder.visibility = View.GONE
             return
         }
-        AperoAd.getInstance().loadNativeAd(
+
+        AperoAd.getInstance().loadNativeAdResultCallback(
             this,
             BuildConfig.ads_native_cast_tv,
             R.layout.native_large_admod,
-            binding.flAdplaceholder,
-            binding.includeNative.shimmerContainerNative,
-           object : AperoAdCallback(){
-               override fun onAdFailedToLoad(adError: ApAdError?) {
-                   Log.e("ConnectActivity", "onAdFailedToLoad: ads_native_cast_tv_medium", )
-                   AperoAd.getInstance().loadNativeAd(
-                       this@ConnectActivity,
-                       BuildConfig.ads_native_cast_tv,
-                       R.layout.native_large_admod,
-                       binding.flAdplaceholder,
-                       binding.includeNative.shimmerContainerNative)
-               }
+            object :
+                AperoAdCallback() {
+                override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
+                    super.onNativeAdLoaded(nativeAd)
+                    Log.e(TAG, "loadNativeAds: onNativeAdLoaded")
 
-               override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
-                   super.onNativeAdLoaded(nativeAd)
-                   Log.e("ConnectActivity", "onNativeAdLoaded: ads_native_cast_tv_medium", )
+                    AperoAd.getInstance()
+                        .populateNativeAdView(
+                            this@ConnectActivity,
+                            nativeAd,
+                            binding.flAdplaceholder,
+                            binding.includeNative.shimmerContainerNative
+                        )
 
-               }
+                }
 
-               override fun onAdLoaded() {
-                   super.onAdLoaded()
-                   Log.e("ConnectActivity", "onAdLoaded: ads_native_cast_tv_medium", )
+                override fun onAdFailedToLoad(adError: ApAdError?) {
+                    super.onAdFailedToLoad(adError)
+                    Log.e(TAG, "loadNativeAds: onAdFailedToLoad ${adError?.message}")
+                }
+                override fun onAdClicked() {
+                    super.onAdClicked()
+                    Log.d(
+                        TAG,
+                        "loadNativeAds onAdClicked: "
+                    )
+                    loadNativeAds()
+                }
+            })
 
-               }
-           }
-        )
     }
 
 
     private fun enablingWiFiDisplay() {
-        AppOpenManager.getInstance().disableAdResumeByClickAction()
+//        AppOpenManager.getInstance().disableAdResumeByClickAction()
         if (wifi!!.isWifiEnabled) {
             wifiDisplay()
             return
