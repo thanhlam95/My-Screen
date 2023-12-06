@@ -9,14 +9,14 @@ plugins {
 
 android {
     namespace 'com.ltl.myscreen'
-    compileSdk 32
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
-        targetSdk 32
-        versionCode 28
-        versionName "1.7.0"
+        targetSdk 33
+        versionCode 32
+        versionName "1.7.1"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

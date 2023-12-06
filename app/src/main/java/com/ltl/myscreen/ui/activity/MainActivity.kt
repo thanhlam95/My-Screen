@@ -63,7 +63,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
-            AperoAd.getInstance().forceShowInterstitial(
+            AperoAd.getInstance().showInterstitialAdByTimes(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
@@ -249,10 +249,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
     }
     private fun loadNativeMain() {
+
         AperoAd.getInstance().loadNativeAdResultCallback(
             this,
             BuildConfig.ads_native_main,
-            R.layout.native_large_admod,
+            R.layout.native_medium_admod,
             object :
                 AperoAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
