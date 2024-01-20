@@ -14,6 +14,8 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver android:name=".broadcast_receiver.PlayMediaAppReceiver" />
+
+
     </application>
 
 </manifest>
