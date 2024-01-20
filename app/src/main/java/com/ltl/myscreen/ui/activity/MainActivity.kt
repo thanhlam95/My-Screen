@@ -19,6 +19,7 @@ import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.billing.AppPurchase
 import com.ads.control.funtion.PurchaseListener
+import com.apero.selectmedia.select.SelectMediaActivity
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -63,7 +64,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
-            AperoAd.getInstance().showInterstitialAdByTimes(
+            AperoAd.getInstance().forceShowInterstitial(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
@@ -84,15 +85,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
-
                 loadNativeMain()
                 WebViewActivity.startYoutube(this@MainActivity)
 
-
         }
         binding.ctlVideoPlayer.setOnClickListener {
-            loadNativeMain()
-            FirebaseAnalyticUtils.logTrackingEventName("select_video")
             if (hasPermissions(PERMISSIONS_READ)) {
 //                SelectMediaActivity.startViewActivity(this, 99)
                 startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
@@ -103,6 +100,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                 )
             }
 
+            loadNativeMain()
+            FirebaseAnalyticUtils.logTrackingEventName("select_video")
             /*            AperoAd.getInstance().forceShowInterstitial(
                             this,
                             App.getInstance().getStorageCommon().interstitialAdCastTv,

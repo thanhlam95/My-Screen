@@ -20,11 +20,18 @@ abstract class BaseActivity<DB : ViewDataBinding>(@LayoutRes val layoutRes: Int)
     AppCompatActivity() {
 
 
-    val PERMISSIONS_READ = arrayOf(
-        Manifest.permission.READ_EXTERNAL_STORAGE
-    )
-
-
+    val PERMISSIONS_READ =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO,
+                Manifest.permission.READ_MEDIA_AUDIO
+            )
+        } else {
+            arrayOf(
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            )
+        }
     @Inject
     internal lateinit var viewModelProviderFactory: ViewModelProvider.Factory
 
