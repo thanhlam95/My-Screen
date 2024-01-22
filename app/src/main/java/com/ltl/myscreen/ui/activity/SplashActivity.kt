@@ -64,7 +64,7 @@ class SplashActivity : AppCompatActivity() {
 
     private fun checkUMP() {
         val adsConsentManager = AdsConsentManager(this)
-        adsConsentManager.requestUMP(true,"41D972D680DC05B456522CEA0CAE96DA",true) {
+        adsConsentManager.requestUMP{
             loadAdSplash()
             if (isFirstOpen) {
                 loadLanguageFirstOpenAd()
