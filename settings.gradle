@@ -4,6 +4,9 @@ pluginManagement {
         google()
         mavenCentral()
         jcenter()
+        maven {
+            setUrl("https://artifact.bytedance.com/repository/pangle")
+        }
     }
 }
 dependencyResolutionManagement {
@@ -20,6 +23,10 @@ dependencyResolutionManagement {
                 password "apero@123"
             }
         }
+        maven {
+            setUrl("https://artifact.bytedance.com/repository/pangle")
+        }
+        maven { setUrl("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea") }
 
     }
 }

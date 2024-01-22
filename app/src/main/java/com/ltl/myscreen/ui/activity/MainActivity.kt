@@ -252,7 +252,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         AperoAd.getInstance().loadNativeAdResultCallback(
             this,
             BuildConfig.ads_native_main,
-            R.layout.native_medium_admod,
+            R.layout.native_large_admod,
             object :
                 AperoAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: ApNativeAd) {

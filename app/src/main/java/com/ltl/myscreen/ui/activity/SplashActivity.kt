@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import com.ads.control.admob.AdsConsentManager
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
@@ -41,19 +42,10 @@ class SplashActivity : AppCompatActivity() {
 
             getDataIntent()
         }
-        AperoAd.getInstance().loadSplashInterPrioritySameTime(
-            this,
-            BuildConfig.ads_inter_splash_hl,
-            BuildConfig.ads_inter_splash,
-            30000,
-            3000,
-            true,
-            aperoAdCallback
-        )
+        checkUMP()
         if (isFirstOpen) {
             languageFirstOpen = LanguageFirstOpen(this)
             configLanguageFirstOpen()
-            loadLanguageFirstOpenAd()
         }
 
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
@@ -65,27 +57,50 @@ class SplashActivity : AppCompatActivity() {
             // Get new FCM registration token
             val token = task.result
 
-            Log.d(TAG,"token fcm:$token")
-         })
+            Log.d(TAG, "token fcm:$token")
+        })
+    }
+
+
+    private fun checkUMP() {
+        val adsConsentManager = AdsConsentManager(this)
+        adsConsentManager.requestUMP(true,"41D972D680DC05B456522CEA0CAE96DA",true) {
+            loadAdSplash()
+            if (isFirstOpen) {
+                loadLanguageFirstOpenAd()
+            }
+        }
+
+    }
+
+    private fun loadAdSplash(){
+        AperoAd.getInstance().loadSplashInterstitialAds(
+            this,
+            BuildConfig.ads_inter_splash,
+            30000,
+            3000,
+            true,
+            aperoAdCallback
+        )
     }
 
 
     private fun getDataIntent() {
-/*         try {
-            Log.e(TAG, "getDataIntent Authority: " + data!!.authority)
-            if ("application/pdf" == intent.type) {
-                pathFile = data!!.path
-                return
-            }
-            pathFile = RealPathUtil.getPathFromData(this, intent)
-            if (!File(pathFile).exists()) {
-                Log.e("DataPDF", "File not exist :$pathFile")
-                finish()
-                return
-            }
-        } catch (exx: Exception) {
-            exx.printStackTrace()
-        }*/
+        /*         try {
+                    Log.e(TAG, "getDataIntent Authority: " + data!!.authority)
+                    if ("application/pdf" == intent.type) {
+                        pathFile = data!!.path
+                        return
+                    }
+                    pathFile = RealPathUtil.getPathFromData(this, intent)
+                    if (!File(pathFile).exists()) {
+                        Log.e("DataPDF", "File not exist :$pathFile")
+                        finish()
+                        return
+                    }
+                } catch (exx: Exception) {
+                    exx.printStackTrace()
+                }*/
     }
 
 
@@ -94,8 +109,8 @@ class SplashActivity : AppCompatActivity() {
             if (isFirstOpen) {
                 languageFirstOpen!!.startLanguageFirstOpen(LanguageListener { language, isUserSelect ->
                     Log.i("LanguageResult", "select :$language   isUserSelect:$isUserSelect")
-                    SharePreferenceUtils.setLanguage(this@SplashActivity,language)
-                    TutorialActivity.start(this@SplashActivity,true)
+                    SharePreferenceUtils.setLanguage(this@SplashActivity, language)
+                    TutorialActivity.start(this@SplashActivity, true)
                     finish()
                 })
             } else {
@@ -121,43 +136,43 @@ class SplashActivity : AppCompatActivity() {
 
 
     private fun openPdfIntent(path: String) {
-   /*     val file = File(path)
-        val intentMain = Intent(this, MainActivity::class.java)
-        intentMain.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        startActivity(intentMain)
-        finish()
-        if (file.exists()) {
-            var i: Intent? = null
-            Log.e("openPdfIntent", "path:$path")
-            i = if (path.endsWith(".txt")) {
-                Intent(this, ReadAllDocActivity::class.java)
-            } else if (path.endsWith(".ppt") || path.endsWith(".pptx")) {
-                Intent(this, ReadAllDocActivity::class.java)
-            } else if (path.endsWith(".xls") || path.endsWith(".xlsx") || path.endsWith(".xlsm")) {
-                Intent(this, ReadAllDocActivity::class.java)
-            } else if (path.endsWith(".pdf") || intent != null && "application/pdf" == intent.type) {
-                PdfViewActivity.start(this, intent.data!!)
-                finish()
-                return
-            } else if (path.endsWith(".doc") || path.endsWith(".docx")) {
-                Intent(this, ReadAllDocActivity::class.java)
-            } else {
-                Toast.makeText(this, "No support file", Toast.LENGTH_SHORT).show()
-                return
-            }
-            i.putExtra(MainConstant.INTENT_FILED_FILE_URI, data)
-            i.putExtra(MainConstant.INTENT_FILED_FILE_PATH, path)
-            i.putExtra(MainConstant.INTENT_FILED_FILE_NAME, file.name)
-            startActivity(i)
-        } else {
-            if (intent != null && "application/pdf" == intent.type) {
-                Log.e("openPdfIntent", "uri:" + intent.data)
-                PdfViewActivity.start(this, intent.data!!)
-                finish()
-                return
-            } else Toast.makeText(this, "File not exist", Toast.LENGTH_SHORT).show()
-        }
-        finish()*/
+        /*     val file = File(path)
+             val intentMain = Intent(this, MainActivity::class.java)
+             intentMain.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+             startActivity(intentMain)
+             finish()
+             if (file.exists()) {
+                 var i: Intent? = null
+                 Log.e("openPdfIntent", "path:$path")
+                 i = if (path.endsWith(".txt")) {
+                     Intent(this, ReadAllDocActivity::class.java)
+                 } else if (path.endsWith(".ppt") || path.endsWith(".pptx")) {
+                     Intent(this, ReadAllDocActivity::class.java)
+                 } else if (path.endsWith(".xls") || path.endsWith(".xlsx") || path.endsWith(".xlsm")) {
+                     Intent(this, ReadAllDocActivity::class.java)
+                 } else if (path.endsWith(".pdf") || intent != null && "application/pdf" == intent.type) {
+                     PdfViewActivity.start(this, intent.data!!)
+                     finish()
+                     return
+                 } else if (path.endsWith(".doc") || path.endsWith(".docx")) {
+                     Intent(this, ReadAllDocActivity::class.java)
+                 } else {
+                     Toast.makeText(this, "No support file", Toast.LENGTH_SHORT).show()
+                     return
+                 }
+                 i.putExtra(MainConstant.INTENT_FILED_FILE_URI, data)
+                 i.putExtra(MainConstant.INTENT_FILED_FILE_PATH, path)
+                 i.putExtra(MainConstant.INTENT_FILED_FILE_NAME, file.name)
+                 startActivity(i)
+             } else {
+                 if (intent != null && "application/pdf" == intent.type) {
+                     Log.e("openPdfIntent", "uri:" + intent.data)
+                     PdfViewActivity.start(this, intent.data!!)
+                     finish()
+                     return
+                 } else Toast.makeText(this, "File not exist", Toast.LENGTH_SHORT).show()
+             }
+             finish()*/
     }
 
     private fun configLanguageFirstOpen() {
@@ -281,7 +296,7 @@ class SplashActivity : AppCompatActivity() {
         LanguageFirstOpen.icCheckedLanguage = com.ltl.apero.languageopen.R.drawable.ic_checked
         LanguageFirstOpen.bgToolbar = com.ltl.apero.languageopen.R.drawable.shape_bg_toolbar
         LanguageFirstOpen.titleLanguage = getString(R.string.language)
-     }
+    }
 
     private fun loadLanguageFirstOpenAd() {
 
@@ -293,7 +308,7 @@ class SplashActivity : AppCompatActivity() {
                 object : AperoAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
                         super.onNativeAdLoaded(nativeAd)
-                        Log.d( TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
+                        Log.d(TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
                         LanguageFirstOpen.nativeAdsLanguage.postValue(nativeAd)
                     }
 
@@ -301,9 +316,10 @@ class SplashActivity : AppCompatActivity() {
                         super.onAdFailedToLoad(adError)
                         LanguageFirstOpen.nativeAdsLanguage.postValue(ApNativeAd(StatusAd.AD_LOAD_FAIL))
                     }
+
                     override fun onAdClicked() {
                         super.onAdClicked()
-                        Log.d( TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
+                        Log.d(TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
                         loadLanguageFirstOpenAd()
                     }
                 })

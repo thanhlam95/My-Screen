@@ -4,6 +4,7 @@ import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
 import com.ads.control.application.AdsMultiDexApplication
 import com.ads.control.billing.AppPurchase
+import com.ads.control.config.AdjustConfig
 import com.ads.control.config.AperoAdConfig
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
@@ -36,7 +37,7 @@ class App : AdsMultiDexApplication() {
         val environment =
             if (BuildConfig.build_debug) AperoAdConfig.ENVIRONMENT_DEVELOP else AperoAdConfig.ENVIRONMENT_PRODUCTION
         aperoAdConfig = AperoAdConfig(this, AperoAdConfig.PROVIDER_ADMOB, environment)
-
+        aperoAdConfig.adjustConfig = AdjustConfig("")
         aperoAdConfig.listDeviceTest = getListTestDeviceId()
         aperoAdConfig.idAdResume = getOpenAppAdId()
 

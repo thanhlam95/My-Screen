@@ -69,9 +69,13 @@
                 android:name="android.app.lib_name"
                 android:value="" />
         </activity>
+
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="fb501022657874000" />
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_app_id" />
         <meta-data
             android:name="com.facebook.sdk.AutoInitEnabled"
             android:value="true" />
