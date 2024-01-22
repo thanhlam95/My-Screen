@@ -15,8 +15,8 @@ android {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
         targetSdk 33
-        versionCode 34
-        versionName "1.8.0"
+        versionCode 35
+        versionName "1.8.1"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -51,7 +51,6 @@ android {
             buildConfigField "String", "ad_banner_id", "\"ca-app-pub-3940256099942544/6300978111\""
             buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-3940256099942544/1033173712\""
-            buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_native_main", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-3940256099942544/2247696110\""
@@ -68,10 +67,9 @@ android {
         appProd {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-9406599212501913~5449286811" ]
             buildConfigField "String", "ad_banner_id", "\"ca-app-pub-9406599212501913/6835316830\""
-            buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/5258373256\""
+            buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/5845484316\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-9406599212501913/3925110281\""
-            buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-9406599212501913/6164485846\""
-            buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/5725415140\""
+            buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/7158565985\""
             buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-9406599212501913/6452173451\""
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6666043443\""
             buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/9664365316\""
