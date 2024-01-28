@@ -5,12 +5,18 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import com.ads.control.admob.Admob
 import com.ads.control.admob.AdsConsentManager
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
 import com.ads.control.ads.wrapper.ApNativeAd
 import com.ads.control.ads.wrapper.StatusAd
+import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdLoader
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.VideoOptions
+import com.google.android.gms.ads.formats.NativeAdOptions
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
 import com.ltl.apero.languageopen.ConfigKey
@@ -107,6 +113,7 @@ class SplashActivity : AppCompatActivity() {
     private val aperoAdCallback = object : AperoAdCallback() {
         override fun onNextAction() {
             if (isFirstOpen) {
+                loadNativeTutorial()
                 languageFirstOpen!!.startLanguageFirstOpen(LanguageListener { language, isUserSelect ->
                     Log.i("LanguageResult", "select :$language   isUserSelect:$isUserSelect")
                     SharePreferenceUtils.setLanguage(this@SplashActivity, language)
@@ -117,6 +124,24 @@ class SplashActivity : AppCompatActivity() {
                 startMain()
             }
         }
+    }
+
+    private fun loadNativeTutorial() {
+        val videoOptions = VideoOptions.Builder()
+            .setStartMuted(true)
+            .build()
+        App.getInstance().getStorageCommon().nativeTutorial.clear()
+        val adOptions = NativeAdOptions.Builder()
+            .setVideoOptions(videoOptions)
+            .build()
+       val adLoader = AdLoader.Builder(this, BuildConfig.ads_native_tutorial)
+            .forNativeAd { nativeAd ->
+                Log.i("TAG", "loadNatives tutorial success :")
+                App.getInstance().getStorageCommon().nativeTutorial.add(nativeAd)
+            }.withNativeAdOptions(adOptions)
+            .build()
+        adLoader.loadAds(Admob.getInstance().adRequest, 3)
+
     }
 
     override fun onResume() {

@@ -165,9 +165,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
         <View
             android:id="@+id/v_enter_cast_loading"
@@ -227,7 +225,7 @@
 
             <include
                 android:id="@+id/includeNative"
-                layout="@layout/shimmer_native" />
+                layout="@layout/loading_native_main" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

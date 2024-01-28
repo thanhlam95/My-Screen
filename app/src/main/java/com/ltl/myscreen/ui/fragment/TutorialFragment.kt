@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.ads.control.admob.Admob
@@ -15,6 +16,7 @@ import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.FragmentTutorial1Binding
+import com.ltl.myscreen.ui.activity.TutorialActivity
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -25,6 +27,7 @@ class TutorialFragment : Fragment() {
     private var param1: Int = 0
     lateinit var shimmer_container_native: ShimmerFrameLayout
     lateinit var fl_adplaceholder: FrameLayout
+    lateinit var btnNext: TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -51,7 +54,9 @@ class TutorialFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         shimmer_container_native = view.findViewById(R.id.shimmer_container_native)
         fl_adplaceholder = view.findViewById(R.id.fl_adplaceholder)
+        btnNext = view.findViewById(R.id.btnNext)
         isViewCreated = true
+        initView()
         if (AppPurchase.getInstance().isPurchased(requireContext())) {
             removeNativeAds()
         }
@@ -62,6 +67,18 @@ class TutorialFragment : Fragment() {
                 removeNativeAds()
         }
 
+    }
+
+    private fun initView() {
+        btnNext.setOnClickListener {
+            if (param1 == 1) {
+                (activity as TutorialActivity).actionNext()
+            } else if (param1 == 2) {
+                (activity as TutorialActivity).actionNext()
+            } else {
+                (activity as TutorialActivity).actionStart()
+            }
+        }
     }
 
     companion object {

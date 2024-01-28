@@ -69,14 +69,14 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
 
                 when (position) {
                     0 -> {
-                        binding.imgBack.visibility = View.GONE
+//                        binding.imgBack.visibility = View.GONE
                     }
                     1 -> {
-                        binding.imgBack.visibility = View.VISIBLE
-                        binding.imgNext.visibility = View.VISIBLE
+//                        binding.imgBack.visibility = View.VISIBLE
+//                        binding.imgNext.visibility = View.VISIBLE
                     }
                     else -> {
-                        binding.imgNext.visibility = View.GONE
+//                        binding.imgNext.visibility = View.GONE
                     }
                 }
             }
@@ -106,10 +106,30 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
 //                }, true
 //            )
         }
-
-        loadNatives()
+        if (firstStart){
+            App.getInstance().getStorageCommon().nativeTutorial.forEachIndexed { index, nativeAd ->
+                if (index == 0)
+                    fragment1.onNativeAdLoaded(nativeAd)
+                else if (index==1)
+                    fragment2.onNativeAdLoaded(nativeAd)
+                else
+                fragment3.onNativeAdLoaded(nativeAd)
+             }
+        } else {
+            loadNatives()
+        }
         loadInterCastTv()
     }
+
+    fun actionNext(){
+        binding.vpTutorial.currentItem = pos + 1
+    }
+
+    fun actionStart(){
+        FirebaseAnalyticUtils.logTrackingEventName("select_tv")
+        handleBack()
+    }
+
     private fun loadInterCastTv(){
         if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady

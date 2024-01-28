@@ -8,6 +8,8 @@ import com.ads.control.ads.wrapper.ApNativeAd;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.nativead.NativeAd;
 
+import java.util.ArrayList;
+
 public class StorageCommon {
     private ApInterstitialAd interstitialAdCastTv;
     private InterstitialAd tutorialInterstitialAd;
@@ -16,6 +18,9 @@ public class StorageCommon {
     private ApInterstitialAd interstitialViewOffice;
     public MutableLiveData<NativeAd> nativeLanguage  = new MutableLiveData<>();
     public MutableLiveData<ApNativeAd> nativeMain  = new MutableLiveData<>();
+    public ArrayList<NativeAd> nativeTutorial  = new ArrayList<>();
+
+
     public ApInterstitialAd getInterstitialAdCastTv() {
         return interstitialAdCastTv;
     }
