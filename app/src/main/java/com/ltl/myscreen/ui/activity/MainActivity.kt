@@ -12,6 +12,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
+import com.ads.control.admob.Admob
 import com.ads.control.ads.AperoAd
 import com.ads.control.ads.AperoAdCallback
 import com.ads.control.ads.wrapper.ApAdError
@@ -63,6 +64,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
+            Admob.getInstance().setOpenActivityAfterShowInterAds(false)
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
             AperoAd.getInstance().forceShowInterstitial(
                 this,

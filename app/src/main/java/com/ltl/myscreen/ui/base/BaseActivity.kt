@@ -13,6 +13,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.ViewModelProvider
 import com.ltl.myscreen.utils.SharePreferenceUtils
+import com.ltl.myscreen.utils.Utils
 import java.util.*
 import javax.inject.Inject
 
@@ -86,11 +87,11 @@ abstract class BaseActivity<DB : ViewDataBinding>(@LayoutRes val layoutRes: Int)
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-//         Utils.hideSystemNavigationBar(window)
+         Utils.hideSystemNavigationBar(window)
     }
 
     override fun onResume() {
         super.onResume()
-//         Utils.hideSystemNavigationBar(window)
+         Utils.hideSystemNavigationBar(window)
     }
 }
