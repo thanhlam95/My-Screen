@@ -1,16 +1,12 @@
 package com.ltl.myscreen
 
-import com.ads.control.admob.Admob
-import com.ads.control.ads.AperoAd
-import com.ads.control.application.AdsMultiDexApplication
-import com.ads.control.billing.AppPurchase
-import com.ads.control.config.AdjustConfig
-import com.ads.control.config.AperoAdConfig
+import androidx.multidex.MultiDexApplication
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferencesManager
+import com.sdk.ads.AdsManager
 
-class App : AdsMultiDexApplication() {
+class App : MultiDexApplication() {
     companion object {
         private var instance: App? = null
 
@@ -31,27 +27,19 @@ class App : AdsMultiDexApplication() {
         storageCommon = StorageCommon()
         Fresco.initialize(this)
         SharePreferencesManager.initializeInstance(this)
-        AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
+//        AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
         FirebaseAnalyticUtils.init(this)
 
-        val environment =
-            if (BuildConfig.build_debug) AperoAdConfig.ENVIRONMENT_DEVELOP else AperoAdConfig.ENVIRONMENT_PRODUCTION
-        aperoAdConfig = AperoAdConfig(this, AperoAdConfig.PROVIDER_ADMOB, environment)
-        aperoAdConfig.adjustConfig = AdjustConfig("")
-        aperoAdConfig.listDeviceTest = getListTestDeviceId()
-        aperoAdConfig.idAdResume = getOpenAppAdId()
+        AdsManager.getInstance().init(this, BuildConfig.ads_appopen_resume, addDeviceTest())
 
-        AperoAd.getInstance().init(this, aperoAdConfig)
-        Admob.getInstance().setOpenActivityAfterShowInterAds(true)
-        AperoAd.getInstance().setCountClickToShowAds(2)
     }
 
-
-    private fun getListTestDeviceId(): MutableList<String> {
-        val listDeviceTest = mutableListOf<String>()
-        listDeviceTest.add("41D972D680DC05B456522CEA0CAE96DA")
+    private fun addDeviceTest(): ArrayList<String> {
+        val listDeviceTest = ArrayList<String>()
+        listDeviceTest.add("916F5B638CFDCFE10EA30E146B94880C")
         return listDeviceTest
     }
+
 
     private fun getOpenAppAdId(): String {
         return BuildConfig.ads_app_resume

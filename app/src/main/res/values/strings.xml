@@ -128,5 +128,6 @@
     <string name="request_permission_all_file">This app cannot run without does not have the Manage all files on a storage permissions in Android 11. Please grant permission.</string>
     <string name="cancel">Cancel</string>
     <string name="all_file">File Office</string>
+    <string name="offline_notification_text">offline_notification_text</string>
 
 </resources>

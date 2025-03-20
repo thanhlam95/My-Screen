@@ -48,13 +48,11 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <com.github.ybq.android.spinkit.SpinKitView
+    <ProgressBar
         android:id="@+id/skv_start"
         android:layout_width="46dp"
         android:layout_height="46dp"
         android:layout_marginBottom="54dp"
-        app:SpinKit_Color="#d1e3ff"
-        app:SpinKit_Style="Circle"
         app:layout_constraintBottom_toBottomOf="@+id/tv_start"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

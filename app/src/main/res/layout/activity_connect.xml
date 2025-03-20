@@ -176,7 +176,7 @@
             android:layout_height="match_parent"
             android:background="#66000000" />
 
-        <com.github.ybq.android.spinkit.SpinKitView
+        <ProgressBar
             android:id="@+id/spinkit_cast_loading"
             android:layout_width="58dp"
             android:layout_height="58dp"

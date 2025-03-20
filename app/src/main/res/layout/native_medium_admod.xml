@@ -49,18 +49,6 @@
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-                        <com.ads.control.util.CustomRatingBar
-                            android:id="@+id/ad_stars"
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="@dimen/_2sdp"
-                            android:minHeight="13dp"
-                            android:numStars="5"
-                            android:progressDrawable="@drawable/ratingbar_full"
-                            android:rating="3.5"
-                            android:stepSize="0.01"
-                            app:layout_constraintStart_toEndOf="@id/ad_app_icon"
-                            app:layout_constraintTop_toBottomOf="@id/ad_body" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -83,7 +71,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_16sdp"
-                android:background="@drawable/ads_bg_lib"
+                android:background="@drawable/bg_native_ads"
                 android:gravity="center"
                 android:text="Cài Đặt"
                 android:textColor="@color/colorWhite"
@@ -91,7 +79,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView style="@style/AppTheme.Ads" />
 
     </RelativeLayout>
 

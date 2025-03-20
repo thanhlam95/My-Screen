@@ -7,8 +7,6 @@ import android.net.Uri
 import android.util.Log
 import android.widget.Toast
 import com.google.android.gms.tasks.Task
-import com.google.android.play.core.review.ReviewInfo
-import com.google.android.play.core.review.ReviewManagerFactory
 
 class Util {
 
@@ -343,7 +341,7 @@ class Util {
         }
 
         fun reviewApp(activity: Activity, shouldFinish: Boolean) {
-            val manager = ReviewManagerFactory.create(activity)
+       /*     val manager = ReviewManagerFactory.create(activity)
             val request = manager.requestReviewFlow()
             request.addOnCompleteListener { task: Task<ReviewInfo?>? ->
                 if (task!!.isSuccessful) {
@@ -368,7 +366,7 @@ class Util {
                     // There was some problem, continue regardless of the result.
                     Log.e("ReviewError", "" + task.exception.toString())
                 }
-            }
+            }*/
         }
 
         //force update

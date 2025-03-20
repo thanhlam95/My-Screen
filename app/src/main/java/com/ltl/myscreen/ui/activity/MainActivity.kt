@@ -12,15 +12,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
-import com.ads.control.admob.Admob
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
-import com.ads.control.ads.wrapper.ApAdError
-import com.ads.control.ads.wrapper.ApInterstitialAd
-import com.ads.control.ads.wrapper.ApNativeAd
-import com.ads.control.billing.AppPurchase
-import com.ads.control.funtion.PurchaseListener
-import com.apero.selectmedia.select.SelectMediaActivity
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -34,8 +25,6 @@ import com.ltl.myscreen.utils.FileUtils.FILE_PPT
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferenceUtils
 import com.ltl.myscreen.utils.Util.Companion.reviewApp
-import com.rate.control.CallbackListener
-import com.rate.control.funtion.RateUtils
 
 
 class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
@@ -64,18 +53,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
-            Admob.getInstance().setOpenActivityAfterShowInterAds(false)
+  /*          Admob.getInstance().setOpenActivityAfterShowInterAds(false)
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
             AperoAd.getInstance().forceShowInterstitial(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
                     AperoAdCallback() {
-                    override fun onNextAction() {
+                    override fun onNextAction() {*/
                         startActivity(Intent(this@MainActivity, ConnectActivity::class.java))
-                    }
+      /*              }
                 }, true
-            )
+            )*/
         }
         loadNativeMain()
         binding.imgGoogle.setOnClickListener {
@@ -146,7 +135,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
         loadAds()
 
-        AppPurchase.getInstance().setPurchaseListener(
+   /*     AppPurchase.getInstance().setPurchaseListener(
             object : PurchaseListener {
                 override fun onProductPurchased(p0: String?, p1: String?) {
                     finish()
@@ -161,7 +150,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
                 }
 
-            })
+            })*/
     }
 
     private fun selectFileOffice(type: Int) {
@@ -250,7 +239,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
         }
     }
     private fun loadNativeMain() {
-
+/*
         AperoAd.getInstance().loadNativeAdResultCallback(
             this,
             BuildConfig.ads_native_main,
@@ -283,11 +272,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                     )
                     loadNativeMain()
                 }
-            })
+            })*/
     }
 
     private fun loadAds() {
-        if (AppPurchase.getInstance().isPurchased) {
+   /*     if (AppPurchase.getInstance().isPurchased) {
             binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
             binding.includeNative.flShimemr.shimmerContainerNative.visibility =
                 View.GONE
@@ -295,11 +284,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
             return
         }
 
-        loadInterCastTv()
+        loadInterCastTv()*/
     }
 
     private fun loadInterCastTv() {
-        if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
+    /*    if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
             AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
@@ -317,7 +306,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
                 }
             })
 
-        }
+        }*/
     }
 
     override fun onRequestPermissionsResult(

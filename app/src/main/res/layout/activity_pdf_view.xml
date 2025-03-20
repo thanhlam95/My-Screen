@@ -18,13 +18,7 @@
             layout="@layout/view_toolbar" />
     </LinearLayout>
 
-    <com.github.barteksc.pdfviewer.PDFView
-        android:id="@+id/pdfView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/ll_ads"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/viewToolbar" />
+
 
     <RelativeLayout
         android:id="@+id/ll_ads"
@@ -45,7 +39,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <include layout="@layout/load_fb_banner" />
         </FrameLayout>
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

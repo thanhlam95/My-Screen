@@ -5,7 +5,7 @@
     android:id="@+id/shimmer_container_native"
     android:layout_width="match_parent"
     android:layout_height="@dimen/_110sdp"
-    android:background="@drawable/bg_card_ads"
+    android:background="@drawable/bg_card_ad"
     app:shimmer_auto_start="true"
     app:shimmer_base_color="#ccc">
 
@@ -135,10 +135,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            style="@style/AppTheme.Ads"
-            android:layout_alignParentLeft="true"
-            android:layout_alignParentTop="true" />
 
     </RelativeLayout>
 </com.facebook.shimmer.ShimmerFrameLayout>

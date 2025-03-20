@@ -11,15 +11,6 @@ import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.widget.Toast
-import com.ads.control.admob.Admob
-import com.ads.control.admob.AppOpenManager
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
-import com.ads.control.ads.wrapper.ApAdError
-import com.ads.control.ads.wrapper.ApNativeAd
-import com.ads.control.billing.AppPurchase
-import com.ads.control.funtion.AdCallback
-import com.ads.control.util.AppConstant
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.DeviceSpecs
 import com.ltl.myscreen.R
@@ -36,10 +27,10 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
     var device: DeviceSpecs? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        loadBannerRecord()
+//        loadBannerRecord()
         binding.ivBack.setOnClickListener { finish() }
         binding.ivHelp.setOnClickListener {
-            loadBannerRecord()
+//            loadBannerRecord()
             startActivity(
                 Intent(
                     this,
@@ -48,7 +39,7 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
             )
         }
         binding.tvConnect.setOnClickListener {
-            loadBannerRecord()
+//            loadBannerRecord()
             enablingWiFiDisplay()
         }
         binding.tvConnect.text = getString(R.string.screen_cast_title)
@@ -117,23 +108,23 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
 
     }
 
-
-    private fun loadBannerRecord(){
-        Admob.getInstance().loadCollapsibleBanner(
-            this,
-            BuildConfig.ads_banner_collap_connect,
-            AppConstant.CollapsibleGravity.BOTTOM,
-            object : AdCallback() {
-                override fun onAdClicked() {
-                    super.onAdClicked()
-                }
-
-                override fun onAdLoaded() {
-                    super.onAdLoaded()
-                }
-            }
-        )
-    }
+//
+//    private fun loadBannerRecord(){
+//        Admob.getInstance().loadCollapsibleBanner(
+//            this,
+//            BuildConfig.ads_banner_collap_connect,
+//            AppConstant.CollapsibleGravity.BOTTOM,
+//            object : AdCallback() {
+//                override fun onAdClicked() {
+//                    super.onAdClicked()
+//                }
+//
+//                override fun onAdLoaded() {
+//                    super.onAdLoaded()
+//                }
+//            }
+//        )
+//    }
 
     private fun enablingWiFiDisplay() {
 //        AppOpenManager.getInstance().disableAdResumeByClickAction()

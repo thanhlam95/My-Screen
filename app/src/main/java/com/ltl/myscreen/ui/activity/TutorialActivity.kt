@@ -6,16 +6,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.viewpager.widget.ViewPager
-import com.ads.control.admob.Admob
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
-import com.ads.control.ads.wrapper.ApAdError
-import com.ads.control.ads.wrapper.ApInterstitialAd
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdLoader
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.VideoOptions
-import com.google.android.gms.ads.formats.NativeAdOptions
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -106,7 +96,7 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
 //                }, true
 //            )
         }
-        if (firstStart){
+   /*     if (firstStart){
             App.getInstance().getStorageCommon().nativeTutorial.forEachIndexed { index, nativeAd ->
                 if (index == 0)
                     fragment1.onNativeAdLoaded(nativeAd)
@@ -118,7 +108,7 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         } else {
             loadNatives()
         }
-        loadInterCastTv()
+        loadInterCastTv()*/
     }
 
     fun actionNext(){
@@ -129,74 +119,74 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         FirebaseAnalyticUtils.logTrackingEventName("select_tv")
         handleBack()
     }
+    /*
+       private fun loadInterCastTv(){
+           if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
+                   .getStorageCommon().interstitialAdCastTv.isNotReady
+           ) {
+               AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
+                   AperoAdCallback() {
+                   override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
+                       super.onInterstitialLoad(interstitialAd)
+                       App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
+                   }
 
-    private fun loadInterCastTv(){
-        if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
-                .getStorageCommon().interstitialAdCastTv.isNotReady
-        ) {
-            AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
-                AperoAdCallback() {
-                override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
-                    super.onInterstitialLoad(interstitialAd)
-                    App.getInstance().getStorageCommon().interstitialAdCastTv = interstitialAd
-                }
+                   override fun onAdFailedToLoad(adError: ApAdError?) {
+                       super.onAdFailedToLoad(adError)
+                       Log.e("TAG", "onAdFailedToLoad: ads_inter_cast_tv_medium", )
+                   }
+               })
 
-                override fun onAdFailedToLoad(adError: ApAdError?) {
-                    super.onAdFailedToLoad(adError)
-                    Log.e("TAG", "onAdFailedToLoad: ads_inter_cast_tv_medium", )
-                }
-            })
+           }
+       }
+       var adLoader: AdLoader? = null
+       var countLoading = 0
+      private fun loadNatives() {
+           val videoOptions = VideoOptions.Builder()
+               .setStartMuted(true)
+               .build()
 
-        }
-    }
-    var adLoader: AdLoader? = null
-    var countLoading = 0
-    private fun loadNatives() {
-        val videoOptions = VideoOptions.Builder()
-            .setStartMuted(true)
-            .build()
+           val adOptions = NativeAdOptions.Builder()
+               .setVideoOptions(videoOptions)
+               .build()
+           adLoader = AdLoader.Builder(this, BuildConfig.ads_native_tutorial)
+               .forNativeAd { nativeAd ->
+                   Log.i("TAG", "loadNatives tutorial success : $countLoading")
+                   when (countLoading) {
+                       0 -> fragment1.onNativeAdLoaded(nativeAd)
+                       1 -> fragment2.onNativeAdLoaded(nativeAd)
+                       2 -> fragment3.onNativeAdLoaded(nativeAd)
+                   }
+                   if (adLoader!!.isLoading)
+                       countLoading++
+               }
+               .withAdListener(object : AdListener() {
+                   override fun onAdFailedToLoad(error: LoadAdError) {
+                       when (countLoading) {
+                           0 -> {
+                               fragment1.onNativeAdFailed()
+                               fragment2.onNativeAdFailed()
+                               fragment3.onNativeAdFailed()
+                           }
+                           1 -> {
+                               fragment2.onNativeAdFailed()
+                               fragment3.onNativeAdFailed()
+                           }
+                           2 -> fragment3.onNativeAdFailed()
+                       }
+                       Log.e("loadNatives", "onAdFailedToLoad: $countLoading  msg: " + error.message)
+                   }
 
-        val adOptions = NativeAdOptions.Builder()
-            .setVideoOptions(videoOptions)
-            .build()
-        adLoader = AdLoader.Builder(this, BuildConfig.ads_native_tutorial)
-            .forNativeAd { nativeAd ->
-                Log.i("TAG", "loadNatives tutorial success : $countLoading")
-                when (countLoading) {
-                    0 -> fragment1.onNativeAdLoaded(nativeAd)
-                    1 -> fragment2.onNativeAdLoaded(nativeAd)
-                    2 -> fragment3.onNativeAdLoaded(nativeAd)
-                }
-                if (adLoader!!.isLoading)
-                    countLoading++
-            }
-            .withAdListener(object : AdListener() {
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    when (countLoading) {
-                        0 -> {
-                            fragment1.onNativeAdFailed()
-                            fragment2.onNativeAdFailed()
-                            fragment3.onNativeAdFailed()
-                        }
-                        1 -> {
-                            fragment2.onNativeAdFailed()
-                            fragment3.onNativeAdFailed()
-                        }
-                        2 -> fragment3.onNativeAdFailed()
-                    }
-                    Log.e("loadNatives", "onAdFailedToLoad: $countLoading  msg: " + error.message)
-                }
+                   override fun onAdClicked() {
+                       super.onAdClicked()
 
-                override fun onAdClicked() {
-                    super.onAdClicked()
+                   }
+               })
 
-                }
-            })
-            .withNativeAdOptions(adOptions)
-            .build()
-        adLoader!!.loadAds(Admob.getInstance().adRequest, 3)
+               .build()
+           adLoader!!.loadAds(Admob.getInstance().adRequest, 3)
 
-    }
+       }*/
 
     override fun onBackPressed() {
         handleBack()

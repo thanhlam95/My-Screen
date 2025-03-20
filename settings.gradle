@@ -19,7 +19,7 @@ dependencyResolutionManagement {
         maven {
             url 'https://artifactory.apero.vn/artifactory/gradle-release/'
             credentials {
-                username "reporeader"
+                username "software-inhouse"
                 password "apero@123"
             }
         }
@@ -32,5 +32,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "My Screen"
 include ':app'
-include ':selectmedia'
 include ':common'
+include ':moduleads'

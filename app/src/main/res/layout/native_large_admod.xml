@@ -71,7 +71,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/_12sdp"
-                android:background="@drawable/ads_bg_lib"
+                android:background="@drawable/bg_native_ads"
                 android:gravity="center"
                 android:text="Cài Đặt"
                 android:textColor="@color/colorWhite"
@@ -79,7 +79,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView style="@style/AppTheme.Ads" />
 
     </RelativeLayout>
 

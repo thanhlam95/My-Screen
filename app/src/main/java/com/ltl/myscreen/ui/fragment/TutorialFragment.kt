@@ -9,8 +9,6 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import com.ads.control.admob.Admob
-import com.ads.control.billing.AppPurchase
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
@@ -57,9 +55,9 @@ class TutorialFragment : Fragment() {
         btnNext = view.findViewById(R.id.btnNext)
         isViewCreated = true
         initView()
-        if (AppPurchase.getInstance().isPurchased(requireContext())) {
-            removeNativeAds()
-        }
+//        if (AppPurchase.getInstance().isPurchased(requireContext())) {
+//            removeNativeAds()
+//        }
         if (nativeLoaded) {
             if (native != null)
                 addNativeAds(native)
@@ -123,9 +121,9 @@ class TutorialFragment : Fragment() {
         val adView = LayoutInflater.from(context)
             .inflate(R.layout.custom_native_ads_new_ui, null) as NativeAdView
 
-        Admob.getInstance().populateUnifiedNativeAdView(
-            native, adView
-        )
+//        Admob.getInstance().populateUnifiedNativeAdView(
+//            native, adView
+//        )
         fl_adplaceholder.removeAllViews()
         fl_adplaceholder.addView(adView)
     }

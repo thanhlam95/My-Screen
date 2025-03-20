@@ -7,8 +7,6 @@ import android.os.Bundle
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
 import com.ltl.myscreen.App
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityMainBinding
@@ -66,16 +64,16 @@ class WebViewActivity : BaseActivity<ActivityWebViewBinding>(R.layout.activity_w
 
         binding.imgCast.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("click_cast_video_web")
-            AperoAd.getInstance().forceShowInterstitial(
-                this,
-                App.getInstance().getStorageCommon().interstitialAdCastTv,
-                object :
-                    AperoAdCallback() {
-                    override fun onNextAction() {
+//            AperoAd.getInstance().forceShowInterstitial(
+//                this,
+//                App.getInstance().getStorageCommon().interstitialAdCastTv,
+//                object :
+//                    AperoAdCallback() {
+//                    override fun onNextAction() {
                         startActivity(Intent(this@WebViewActivity, ConnectActivity::class.java))
-                    }
-                }, true
-            )
+//                    }
+//                }, true
+//            )
         }
     }
 }
