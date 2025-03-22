@@ -30,7 +30,7 @@ class App : MultiDexApplication() {
 //        AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
         FirebaseAnalyticUtils.init(this)
 
-        AdsManager.getInstance().init(this, BuildConfig.ads_appopen_resume, addDeviceTest())
+        AdsManager.getInstance().init(this, BuildConfig.ads_app_resume, addDeviceTest())
 
     }
 
@@ -41,8 +41,5 @@ class App : MultiDexApplication() {
     }
 
 
-    private fun getOpenAppAdId(): String {
-        return BuildConfig.ads_app_resume
-    }
 
 }

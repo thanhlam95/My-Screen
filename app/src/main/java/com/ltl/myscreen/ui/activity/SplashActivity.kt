@@ -4,7 +4,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.messaging.FirebaseMessaging
 import com.ltl.apero.languageopen.ConfigKey
@@ -14,7 +17,21 @@ import com.ltl.apero.languageopen.LanguageListener
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
+import com.ltl.myscreen.utils.AdsUtils
 import com.ltl.myscreen.utils.SharePreferenceUtils
+import com.module.language.LanguageActivity
+import com.module.language.LanguageSetup
+import com.module.language.LanguageSetup.Companion.colorDone
+import com.module.language.LanguageSetup.Companion.countLimit
+import com.module.language.LanguageSetup.Companion.languagesLimitItem
+import com.module.language.LanguageSetup.Companion.sizeLayoutLoadingAdNative
+import com.sdk.ads.adformat.AdsInterstitial
+import com.sdk.ads.adformat.AdsNative
+import com.sdk.ads.callback.InterstitialCallback
+import com.sdk.ads.callback.NativeCallback
+import com.sdk.billing.BillingManager
+import com.sdk.billing.callback.BillingInitListener
+import com.sdk.consent.ConsentManager
 
 
 class SplashActivity : AppCompatActivity() {
@@ -23,6 +40,39 @@ class SplashActivity : AppCompatActivity() {
     private var isFirstOpen = false
     private var data: Uri? = null
     private var pathFile: String? = null
+
+
+    private var languageFirstOpen: LanguageSetup? = null
+
+
+    private val adListener: InterstitialCallback = object : InterstitialCallback() {
+        override fun onAdClose() {
+            super.onAdClose()
+            AdsUtils.getInstance().eventCloseAdSplash.postValue(true)
+            startLanguageFirstOpen()
+        }
+
+        override fun onAdLoadFail(error: LoadAdError) {
+            super.onAdLoadFail(error)
+            Log.e(TAG, "onAdLoadFail InterstitialCallback: ${error.message}")
+            AdsUtils.getInstance().eventCloseAdSplash.postValue(true)
+            startLanguageFirstOpen()
+        }
+    }
+
+    private val nativeCallback: NativeCallback = object : NativeCallback() {
+        override fun onNativeLoaded(nativeAd: NativeAd) {
+            super.onNativeLoaded(nativeAd)
+            Log.d("loadNativeLanguage", "onNativeAdLoaded: ")
+            nativeAdsLanguage.postValue(nativeAd)
+        }
+
+
+        override fun onAdClicked() {
+            super.onAdClicked()
+        }
+    }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,11 +86,7 @@ class SplashActivity : AppCompatActivity() {
 
             getDataIntent()
         }
-//        checkUMP()
-        if (isFirstOpen) {
-            languageFirstOpen = LanguageFirstOpen(this)
-            configLanguageFirstOpen()
-        }
+
 
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (!task.isSuccessful) {
@@ -56,30 +102,93 @@ class SplashActivity : AppCompatActivity() {
         startMain()
     }
 
-    /*
-        private fun checkUMP() {
-            val adsConsentManager = AdsConsentManager(this)
-            adsConsentManager.requestUMP{
-                loadAdSplash()
-                if (isFirstOpen) {
-                    loadLanguageFirstOpenAd()
+    private fun setupAds() {
+
+        BillingManager.getInstance().setBillingListener(object : BillingInitListener {
+            override fun onInitBillingFinished(resultCode: Int) {
+                Log.d(TAG, "onInitBillingFinished: ")
+                val umpManager = ConsentManager(this@SplashActivity)
+                umpManager.startRequestConsentForm(false,"E1DB6A20BFDD5232CC0C55E65BD3F06B") {
+                    Log.d(TAG, "RequestConsentForm success ")
+                    runOnUiThread {
+
+                        AdsInterstitial.loadAndShowInterstitial(
+                            this@SplashActivity,
+                            AdsConfigId.interstitialSplash,
+                            adListener
+                        )
+                        if (baseConfig.isFirstOpenApp)
+                            loadNativeLanguage()
+                    }
                 }
             }
 
-        }
+        })
+
+    }
 
 
-        private fun loadAdSplash(){
-            AperoAd.getInstance().loadSplashInterstitialAds(
-                this,
-                BuildConfig.ads_inter_splash,
-                30000,
-                3000,
-                true,
-                aperoAdCallback
-            )
+    private fun setupLanguageFirstOpen() {
+        languageFirstOpen = LanguageSetup(this)
+
+        colorDone = R.color.white
+        languagesLimitItem = getListLanguage(this)
+        countLimit = 10
+        sizeLayoutLoadingAdNative = 300f
+        LanguageSetup.isShowLFOSelect = true
+        LanguageSetup.isCodeSelected = "fr"
+        LanguageSetup.idNativeSelect = AdsConfigId.nativeLanguage2
+
+    }
+
+    private fun loadNativeLanguage() {
+        AdsNative.loadNative(
+            this,
+            AdsConfigId.nativeLanguage, nativeCallback
+        )
+    }
+
+    private val getContent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        result?.let {
+            if (it.resultCode == RESULT_OK) {
+                val language = it.data?.getStringExtra("language")
+                val isUserSelect = it.data?.getBooleanExtra("isUserSelect", false)!!
+                Log.e("TAG", "onLanguageSelected:$language")
+   /*             baseConfig.isFirstOpenApp = false
+                baseConfig.language = language
+                OnboardingActivity.start(this, true)*/
+            }
         }
-    */
+    }
+
+    private fun startLanguageFirstOpen() {
+        Log.e("TAG", "startLanguageFirstOpen: ${baseConfig.isFirstOpenApp}")
+        if (baseConfig.isFirstOpenApp) {
+            /*         languageFirstOpen!!.startLanguageFirstOpen { s, b ->
+                         Log.e("TAG", "onLanguageSelected:$s")
+
+                         baseConfig.isFirstOpenApp = false
+                         baseConfig.language = s
+                         startMain()
+                     }*/
+            getContent.launch(Intent(this, LanguageActivity::class.java))
+            AdsUtils.getInstance().loadOnboarding1(this, 0) {}
+        } else {
+//            OnboardingActivity.start(this,true)
+            startMain()
+        }
+    }
+
+    private fun startMain() {
+        if (pathFile != null) {
+            openPdfIntent(pathFile!!)
+            return
+        }
+
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
+
 
 
     private fun getDataIntent() {
@@ -138,15 +247,6 @@ class SplashActivity : AppCompatActivity() {
 //        AperoAd.getInstance().onCheckShowSplashWhenFail(this, aperoAdCallback, 1000)
     }
 
-    private fun startMain() {
-        if (pathFile != null) {
-            openPdfIntent(pathFile!!)
-            return
-        }
-
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
-    }
 
 
     private fun openPdfIntent(path: String) {
@@ -311,31 +411,5 @@ class SplashActivity : AppCompatActivity() {
         LanguageFirstOpen.bgToolbar = com.ltl.apero.languageopen.R.drawable.shape_bg_toolbar
         LanguageFirstOpen.titleLanguage = getString(R.string.language)
     }
-/*
-    private fun loadLanguageFirstOpenAd() {
 
-        AperoAd.getInstance()
-            .loadNativeAdResultCallback(
-                this,
-                BuildConfig.ads_native_Language,
-                R.layout.custom_view_native_language,
-                object : AperoAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        Log.d(TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
-                        LanguageFirstOpen.nativeAdsLanguage.postValue(nativeAd)
-                    }
-
-                    override fun onAdFailedToLoad(adError: ApAdError?) {
-                        super.onAdFailedToLoad(adError)
-                        LanguageFirstOpen.nativeAdsLanguage.postValue(ApNativeAd(StatusAd.AD_LOAD_FAIL))
-                    }
-
-                    override fun onAdClicked() {
-                        super.onAdClicked()
-                        Log.d(TAG, "loadLanguageFirstOpenAd onNativeAdLoaded: ")
-                        loadLanguageFirstOpenAd()
-                    }
-                })
-    }*/
 }

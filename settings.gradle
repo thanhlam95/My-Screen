@@ -34,3 +34,4 @@ rootProject.name = "My Screen"
 include ':app'
 include ':common'
 include ':moduleads'
+include ':languageopen'
