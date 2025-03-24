@@ -1,0 +1,3 @@
+[submodule "mosdk"]
+	path = mosdk
+	url = git@bitbucket.org:thanhlamyd95/mo-sdk.git
