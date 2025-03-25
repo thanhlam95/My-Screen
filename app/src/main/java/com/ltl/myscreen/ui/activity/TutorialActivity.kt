@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.viewpager.widget.ViewPager
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
@@ -13,6 +14,7 @@ import com.ltl.myscreen.databinding.ActivityTutorialBinding
 import com.ltl.myscreen.ui.adapter.PaperAdapter
 import com.ltl.myscreen.ui.base.BaseActivity
 import com.ltl.myscreen.ui.fragment.TutorialFragment
+import com.ltl.myscreen.utils.AdsUtils
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.Util
 
@@ -30,7 +32,9 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
         fragment1 = TutorialFragment.newInstance(1)
         fragment2 = TutorialFragment.newInstance(2)
         fragment3 = TutorialFragment.newInstance(3)
-
+        if (!firstStart){
+            binding.toolbar.isVisible = true
+        }
         binding.ivBack.setOnClickListener {
             handleBack()
         }
@@ -96,6 +100,9 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(R.layout.activity
 //                }, true
 //            )
         }
+
+            AdsUtils.getInstance().nativeOb1?.let { fragment1.onNativeAdLoaded(it) }
+
    /*     if (firstStart){
             App.getInstance().getStorageCommon().nativeTutorial.forEachIndexed { index, nativeAd ->
                 if (index == 0)

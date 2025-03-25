@@ -34,6 +34,8 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
         loadAdsNative()
     }
     private fun loadAdsNative(){
+        binding.nativeView.loadAndShowNative(this, BuildConfig.ads_native_list_video, R.layout.custom_view_native_home)
+
 //        AperoAd.getInstance()
 //            .loadNativeAd(this, BuildConfig.ads_native_list_video, R.layout.custom_view_native_home)
 

@@ -240,18 +240,10 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-            <View
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_1sdp"
-                android:background="#C8C8C8" />
-
-            <FrameLayout
-                android:id="@+id/frAds"
+            <com.sdk.ads.view.MyBannerAdView
+                android:id="@+id/myBannerAdView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <include layout="@layout/layout_banner_control" />
-            </FrameLayout>
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

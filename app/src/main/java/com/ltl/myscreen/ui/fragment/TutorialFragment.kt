@@ -1,20 +1,18 @@
 package com.ltl.myscreen.ui.fragment
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
 import com.ltl.myscreen.R
-import com.ltl.myscreen.databinding.FragmentTutorial1Binding
 import com.ltl.myscreen.ui.activity.TutorialActivity
+import com.sdk.ads.adformat.AdsNative
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -22,14 +20,14 @@ private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
 class TutorialFragment : Fragment() {
-    private var param1: Int = 0
+    private var fragmentPosition: Int = 0
     lateinit var shimmer_container_native: ShimmerFrameLayout
     lateinit var fl_adplaceholder: FrameLayout
     lateinit var btnNext: TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getInt(ARG_PARAM1)
+            fragmentPosition = it.getInt(ARG_PARAM1)
         }
     }
 
@@ -38,11 +36,11 @@ class TutorialFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        if (param1 == 1) {
+        if (fragmentPosition == 1) {
             return inflater.inflate(R.layout.fragment_tutorial_1, container, false)
         }
 
-        if (param1 == 2) {
+        if (fragmentPosition == 2) {
             return inflater.inflate(R.layout.fragment_tutorial_2, container, false)
         }
         return inflater.inflate(R.layout.fragment_tutorial_3, container, false)
@@ -69,9 +67,9 @@ class TutorialFragment : Fragment() {
 
     private fun initView() {
         btnNext.setOnClickListener {
-            if (param1 == 1) {
+            if (fragmentPosition == 1) {
                 (activity as TutorialActivity).actionNext()
-            } else if (param1 == 2) {
+            } else if (fragmentPosition == 2) {
                 (activity as TutorialActivity).actionNext()
             } else {
                 (activity as TutorialActivity).actionStart()
@@ -118,14 +116,10 @@ class TutorialFragment : Fragment() {
         shimmer_container_native.stopShimmer()
         shimmer_container_native.visibility = View.GONE
         fl_adplaceholder.visibility = View.VISIBLE
-        val adView = LayoutInflater.from(context)
-            .inflate(R.layout.custom_native_ads_new_ui, null) as NativeAdView
+        if (native != null) {
+            AdsNative.showAdNative(requireContext(), shimmer_container_native, fl_adplaceholder, native, R.layout.custom_native_ads_new_ui)
+        }
 
-//        Admob.getInstance().populateUnifiedNativeAdView(
-//            native, adView
-//        )
-        fl_adplaceholder.removeAllViews()
-        fl_adplaceholder.addView(adView)
     }
 
     private fun removeNativeAds() {

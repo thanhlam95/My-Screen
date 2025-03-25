@@ -12,15 +12,26 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_radius_ad"
+            android:paddingHorizontal="@dimen/_4sdp"
+            android:paddingVertical="2dp"
+            android:text="AD"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
         <LinearLayout
             android:id="@+id/layout_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/ad_media"
             android:orientation="horizontal"
-            android:layout_marginTop="@dimen/_3sdp"
             android:layout_marginHorizontal="@dimen/_3sdp"
-            android:padding="@dimen/_5sdp">
+            android:padding="@dimen/_3sdp">
 
             <ImageView
                 android:id="@+id/ad_app_icon"
@@ -44,10 +55,11 @@
                     android:layout_marginStart="4dp"
                     android:ellipsize="end"
                     android:maxLines="1"
+                    android:text="Headline"
                     android:textColor="@android:color/black"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/icon_ad"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView

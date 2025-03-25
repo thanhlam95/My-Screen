@@ -25,6 +25,7 @@ import com.ltl.myscreen.utils.FileUtils.FILE_PPT
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferenceUtils
 import com.ltl.myscreen.utils.Util.Companion.reviewApp
+import com.sdk.ads.adformat.AdsNative
 
 
 class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
@@ -217,28 +218,30 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main) {
 
     override fun onBackPressed() {
 
-        if (!SharePreferenceUtils.isNumberExitShowRate(this)) {
-            RateUtils.showCustomRateDialog(this, object : CallbackListener {
-                override fun onMaybeLater() {
-                    finish()
-                }
-
-                override fun onRating(rating: Float, feedback: String?) {
-                    if (rating >= 4.0f) {
-                        SharePreferenceUtils.forceRated(this@MainActivity)
-                        reviewApp(this@MainActivity, true)
-                    } else {
-                        SharePreferenceUtils.forceRated(this@MainActivity)
-                        Toast.makeText(this@MainActivity, "Thank you", Toast.LENGTH_SHORT).show()
-                        super@MainActivity.onBackPressed()
-                    }
-                }
-            })
-        } else {
+//        if (!SharePreferenceUtils.isNumberExitShowRate(this)) {
+//            RateUtils.showCustomRateDialog(this, object : CallbackListener {
+//                override fun onMaybeLater() {
+//                    finish()
+//                }
+//
+//                override fun onRating(rating: Float, feedback: String?) {
+//                    if (rating >= 4.0f) {
+//                        SharePreferenceUtils.forceRated(this@MainActivity)
+//                        reviewApp(this@MainActivity, true)
+//                    } else {
+//                        SharePreferenceUtils.forceRated(this@MainActivity)
+//                        Toast.makeText(this@MainActivity, "Thank you", Toast.LENGTH_SHORT).show()
+//                        super@MainActivity.onBackPressed()
+//                    }
+//                }
+//            })
+//        } else {
             super.onBackPressed()
-        }
+//        }
     }
     private fun loadNativeMain() {
+        binding.nativeView.loadAndShowNative(this, BuildConfig.ads_native_main, R.layout.native_medium_admod)
+
 /*
         AperoAd.getInstance().loadNativeAdResultCallback(
             this,

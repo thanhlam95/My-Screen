@@ -16,8 +16,11 @@ import com.ltl.myscreen.DeviceSpecs
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityConnectBinding
 import com.ltl.myscreen.ui.base.BaseActivity
+import com.ltl.myscreen.utils.AdsUtils
 import com.ltl.myscreen.utils.DeviceDetectUtil
 import com.ltl.myscreen.utils.Constant
+import com.sdk.ads.AppOpenAdManager
+import com.sdk.ads.adformat.AdsBanner
 
 class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_connect) {
     private val TAG = "ConnectActivity"
@@ -27,7 +30,8 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
     var device: DeviceSpecs? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        loadBannerRecord()
+        loadBannerRecord()
+        AdsUtils.getInstance().loadInterCastTv(this)
         binding.ivBack.setOnClickListener { finish() }
         binding.ivHelp.setOnClickListener {
 //            loadBannerRecord()
@@ -40,7 +44,10 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         }
         binding.tvConnect.setOnClickListener {
 //            loadBannerRecord()
-            enablingWiFiDisplay()
+            AppOpenAdManager.getInstance().enableAppOpen = false
+            AdsUtils.getInstance().showInterCastTv(this, false) {
+                enablingWiFiDisplay()
+            }
         }
         binding.tvConnect.text = getString(R.string.screen_cast_title)
         wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
@@ -61,70 +68,16 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
         device = DeviceSpecs()
     }
 
-    private fun loadNativeAds() {
-/*
-        if (AppPurchase.getInstance().isPurchased) {
-            binding.includeNative.shimmerContainerNative.stopShimmer()
-            binding.includeNative.shimmerContainerNative.visibility =
-                View.GONE
-            binding.flAdplaceholder.visibility = View.GONE
-            return
-        }
-
-        AperoAd.getInstance().loadNativeAdResultCallback(
-            this,
-            BuildConfig.ads_native_cast_tv,
-            R.layout.native_large_admod,
-            object :
-                AperoAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
-                    Log.e(TAG, "loadNativeAds: onNativeAdLoaded")
-
-                    AperoAd.getInstance()
-                        .populateNativeAdView(
-                            this@ConnectActivity,
-                            nativeAd,
-                            binding.flAdplaceholder,
-                            binding.includeNative.shimmerContainerNative
-                        )
-
-                }
-
-                override fun onAdFailedToLoad(adError: ApAdError?) {
-                    super.onAdFailedToLoad(adError)
-                    Log.e(TAG, "loadNativeAds: onAdFailedToLoad ${adError?.message}")
-                }
-                override fun onAdClicked() {
-                    super.onAdClicked()
-                    Log.d(
-                        TAG,
-                        "loadNativeAds onAdClicked: "
-                    )
-                    loadNativeAds()
-                }
-            })
-*/
+    private fun loadBannerRecord() {
+        binding.myBannerAdView.loadBanner(this, BuildConfig.ads_banner_collap_connect, AdsBanner.COLLAPSIBLE_BOTTOM)
 
     }
 
-//
-//    private fun loadBannerRecord(){
-//        Admob.getInstance().loadCollapsibleBanner(
-//            this,
-//            BuildConfig.ads_banner_collap_connect,
-//            AppConstant.CollapsibleGravity.BOTTOM,
-//            object : AdCallback() {
-//                override fun onAdClicked() {
-//                    super.onAdClicked()
-//                }
-//
-//                override fun onAdLoaded() {
-//                    super.onAdLoaded()
-//                }
-//            }
-//        )
-//    }
+
+    override fun onResume() {
+        super.onResume()
+        AppOpenAdManager.getInstance().enableAppOpen = true
+    }
 
     private fun enablingWiFiDisplay() {
 //        AppOpenManager.getInstance().disableAdResumeByClickAction()
