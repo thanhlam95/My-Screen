@@ -45,7 +45,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnReplace">
 
-        <com.apero.selectmedia.utils.CustomVideoView
+        <com.mediasdk.selectmedia.utils.CustomVideoView
             android:id="@+id/videoView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

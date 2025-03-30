@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.gms.ads.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <RelativeLayout
         android:id="@+id/ad_unit_content"
@@ -39,42 +40,24 @@
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
-                        android:maxLines="2"
+                        android:maxLines="1"
                         android:text="@string/offline_notification_text"
                         android:textColor="@android:color/black"
-                        android:textSize="@dimen/_14sdp" />
+                        android:textSize="@dimen/_13sdp" />
 
-                    <LinearLayout
-                        android:layout_width="fill_parent"
+                    <TextView
+                        android:id="@+id/ad_body"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:layout_marginLeft="10dip"
+                        android:layout_marginRight="10dip"
+                        android:maxLines="3"
+                        android:text="@string/appbar_scrolling_view_behavior"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10sdp" />
 
-                        <TextView
-                            android:id="@+id/ad_advertiser"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:lines="1"
-                            android:text="@string/bottom_sheet_behavior"
-                            android:textColor="@color/colorAds"
-                            android:textSize="@dimen/_9sdp"
-                            android:textStyle="bold" />
-
-                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/ad_body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dip"
-                android:layout_marginRight="10dip"
-                android:maxLines="3"
-                android:text="@string/appbar_scrolling_view_behavior"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_10sdp" />
 
             <com.google.android.gms.ads.nativead.MediaView
                 android:id="@+id/ad_media"
@@ -88,8 +71,8 @@
                 android:id="@+id/ad_call_to_action"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/_16sdp"
-                android:background="@drawable/ads_bg_lib"
+                android:layout_margin="@dimen/_12sdp"
+                android:background="@drawable/bg_native_ads"
                 android:gravity="center"
                 android:text="Cài Đặt"
                 android:textColor="@color/colorWhite"
@@ -97,8 +80,18 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView style="@style/AppTheme.Ads" />
-
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_radius_ad"
+            android:paddingHorizontal="@dimen/_4sdp"
+            android:paddingVertical="2dp"
+            android:text="AD"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </RelativeLayout>
 
 

@@ -32,7 +32,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.view.ContextThemeWrapper;
 
-import com.multidisplaycast.R;
+import com.connectsdk.R;
 
 /**
  * ###Overview
@@ -85,7 +85,7 @@ public class DevicePicker {
      */
     public AlertDialog getPickerDialog(String message, final OnItemClickListener listener) {
         final DevicePickerListView view = new DevicePickerListView(activity);
-        final AlertDialog pickerDialog = new AlertDialog.Builder( new ContextThemeWrapper(activity,R.style.AppCompatAlertDialogStyle) ).setTitle( message )
+        final AlertDialog pickerDialog = new AlertDialog.Builder( new ContextThemeWrapper(activity, R.style.AppCompatAlertDialogStyle) ).setTitle( message )
                 .setCancelable( true )
                 .setView( view )
                 .create();

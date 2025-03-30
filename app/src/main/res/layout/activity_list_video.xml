@@ -34,7 +34,7 @@
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/adView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/_125sdp"
             android:layout_margin="8dp"
             android:background="@drawable/shape_bg_native_home"
 
@@ -42,15 +42,11 @@
             app:layout_constraintBottom_toBottomOf="parent"
             tools:layout_editor_absoluteX="8dp">
 
-            <include layout="@layout/load_fb_native_home" />
-
-            <FrameLayout
-                android:id="@+id/fl_adplaceholder"
+            <com.sdk.ads.view.MyNativeAdView
+                android:id="@+id/nativeView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true">
+                android:layout_height="wrap_content"/>
 
-            </FrameLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

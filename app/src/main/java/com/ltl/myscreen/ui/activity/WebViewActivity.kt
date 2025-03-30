@@ -7,10 +7,12 @@ import android.os.Bundle
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.ltl.myscreen.App
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityMainBinding
 import com.ltl.myscreen.databinding.ActivityWebViewBinding
 import com.ltl.myscreen.ui.base.BaseActivity
+import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 
 class WebViewActivity : BaseActivity<ActivityWebViewBinding>(R.layout.activity_web_view) {
     private var webLink = "https://www.youtube.com/"
@@ -59,5 +61,19 @@ class WebViewActivity : BaseActivity<ActivityWebViewBinding>(R.layout.activity_w
             }
         }
         binding.webView.loadUrl(webLink)
+
+        binding.imgCast.setOnClickListener {
+            FirebaseAnalyticUtils.logTrackingEventName("click_cast_video_web")
+//            AperoAd.getInstance().forceShowInterstitial(
+//                this,
+//                App.getInstance().getStorageCommon().interstitialAdCastTv,
+//                object :
+//                    AperoAdCallback() {
+//                    override fun onNextAction() {
+                        startActivity(Intent(this@WebViewActivity, ConnectActivity::class.java))
+//                    }
+//                }, true
+//            )
+        }
     }
 }

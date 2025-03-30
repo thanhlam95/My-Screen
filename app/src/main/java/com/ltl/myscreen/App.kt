@@ -1,18 +1,14 @@
 package com.ltl.myscreen
 
-import android.content.Intent
-import com.ads.control.admob.Admob
-import com.ads.control.ads.AperoAd
-import com.ads.control.application.AdsMultiDexApplication
-import com.ads.control.billing.AppPurchase
-import com.ads.control.config.AperoAdConfig
-import com.casttv.service.DeviceConnectService
-import com.connectsdk.discovery.DiscoveryManager
+import androidx.multidex.MultiDexApplication
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferencesManager
+import com.sdk.ads.AdsManager
+import com.sdk.billing.BillingManager
+import com.sdk.billing.PurchaseItem
 
-class App : AdsMultiDexApplication() {
+class App : MultiDexApplication() {
     companion object {
         private var instance: App? = null
 
@@ -33,34 +29,35 @@ class App : AdsMultiDexApplication() {
         storageCommon = StorageCommon()
         Fresco.initialize(this)
         SharePreferencesManager.initializeInstance(this)
-        AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
+//        AppPurchase.getInstance().initBilling(this, arrayListOf(), arrayListOf())
         FirebaseAnalyticUtils.init(this)
+        initBilling()
+        AdsManager.getInstance().init(this, BuildConfig.ads_app_resume, addDeviceTest())
+
         DiscoveryManager.init(applicationContext)
-        val environment =
-            if (BuildConfig.build_debug) AperoAdConfig.ENVIRONMENT_DEVELOP else AperoAdConfig.ENVIRONMENT_PRODUCTION
-        aperoAdConfig = AperoAdConfig(this, AperoAdConfig.PROVIDER_ADMOB, environment)
-
-        aperoAdConfig.listDeviceTest = getListTestDeviceId()
-        aperoAdConfig.idAdResume = getOpenAppAdId()
-
-        AperoAd.getInstance().init(this, aperoAdConfig)
-        Admob.getInstance().setOpenActivityAfterShowInterAds(true)
-        AperoAd.getInstance().setCountClickToShowAds(2,2)
 
         DiscoveryManager.init(applicationContext)
         DiscoveryManager.getInstance().start()
         DeviceConnectService.enqueueWork(this, Intent())
     }
 
+    private fun initBilling() {
+        val listPurchaseItem: MutableList<PurchaseItem> = java.util.ArrayList()
+        /*        listPurchaseItem.add(PurchaseItem(ID_IAP_LIFETIME, BillingManager.TYPE_IAP.PURCHASE))
+                listPurchaseItem.add(PurchaseItem(ID_SUBS_MONTHLY,"subs-monthly",  BillingManager.TYPE_IAP.SUBSCRIPTION))
+                listPurchaseItem.add(PurchaseItem(ID_SUBS_WEEKLY,"subs-weekly",  BillingManager.TYPE_IAP.SUBSCRIPTION))
+                listPurchaseItem.add(PurchaseItem(ID_SUBS_MONTHLY_FREE_TRIAL,"subs-monthly-free-trial",  BillingManager.TYPE_IAP.SUBSCRIPTION))
+                listPurchaseItem.add(PurchaseItem(ID_SUBS_YEARLY_FREE_TRIAL,"subs-yearly-free-trial",  BillingManager.TYPE_IAP.SUBSCRIPTION))*/
 
-    private fun getListTestDeviceId(): MutableList<String> {
-        val listDeviceTest = mutableListOf<String>()
-        listDeviceTest.add("41D972D680DC05B456522CEA0CAE96DA")
+        BillingManager.getInstance().initBilling(this, listPurchaseItem)
+
+    }
+
+    private fun addDeviceTest(): ArrayList<String> {
+        val listDeviceTest = ArrayList<String>()
+        listDeviceTest.add("916F5B638CFDCFE10EA30E146B94880C")
         return listDeviceTest
     }
 
-    private fun getOpenAppAdId(): String {
-        return BuildConfig.ads_app_resume
-    }
 
 }

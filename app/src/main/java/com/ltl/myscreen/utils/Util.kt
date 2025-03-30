@@ -4,21 +4,9 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Bundle
 import android.util.Log
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.RatingBar
-import android.widget.TextView
 import android.widget.Toast
-import com.google.android.gms.ads.nativead.MediaView
-import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.nativead.NativeAdView
-import com.google.android.play.core.review.ReviewInfo
-import com.google.android.play.core.review.ReviewManagerFactory
-import com.google.firebase.analytics.FirebaseAnalytics
-import com.ltl.myscreen.utils.SharePreferencesManager
+import com.google.android.gms.tasks.Task
 
 class Util {
 
@@ -352,32 +340,33 @@ class Util {
             }
         }
 
-        fun reviewApp(context: Context, shouldFinish: Boolean) {
-            val manager = ReviewManagerFactory.create(context)
+        fun reviewApp(activity: Activity, shouldFinish: Boolean) {
+       /*     val manager = ReviewManagerFactory.create(activity)
             val request = manager.requestReviewFlow()
-            request.addOnCompleteListener { task: com.google.android.play.core.tasks.Task<ReviewInfo?>? ->
+            request.addOnCompleteListener { task: Task<ReviewInfo?>? ->
                 if (task!!.isSuccessful) {
                     // We can get the ReviewInfo object
-                    val reviewInfo: ReviewInfo = task.getResult()
+                    val reviewInfo: ReviewInfo? = task.getResult()
                     Log.e("ReviewInfo", "" + reviewInfo.toString())
-                    val flow = manager.launchReviewFlow(context as Activity, reviewInfo)
-                    flow.addOnCompleteListener { task ->
+                    val flow = reviewInfo?.let { manager.launchReviewFlow(activity , it) }
+
+                    flow?.addOnCompleteListener { task ->
                         Log.e("ReviewSucces", "" + task.toString())
-                        context.runOnUiThread {
+                        activity.runOnUiThread {
                             Toast.makeText(
-                                context,
+                                activity,
                                "Thank you for rating",
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
                         if (shouldFinish)
-                            context.finish()
+                            activity.finish()
                     }
                 } else {
                     // There was some problem, continue regardless of the result.
                     Log.e("ReviewError", "" + task.exception.toString())
                 }
-            }
+            }*/
         }
 
         //force update

@@ -13,6 +13,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.ViewModelProvider
 import com.ltl.myscreen.utils.SharePreferenceUtils
+import com.ltl.myscreen.utils.Utils
 import java.util.*
 import javax.inject.Inject
 
@@ -20,11 +21,18 @@ abstract class BaseActivity<DB : ViewDataBinding>(@LayoutRes val layoutRes: Int)
     AppCompatActivity() {
 
 
-    val PERMISSIONS_READ = arrayOf(
-        Manifest.permission.READ_EXTERNAL_STORAGE
-    )
-
-
+    val PERMISSIONS_READ =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO,
+                Manifest.permission.READ_MEDIA_AUDIO
+            )
+        } else {
+            arrayOf(
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            )
+        }
     @Inject
     internal lateinit var viewModelProviderFactory: ViewModelProvider.Factory
 
@@ -79,11 +87,11 @@ abstract class BaseActivity<DB : ViewDataBinding>(@LayoutRes val layoutRes: Int)
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-//         Utils.hideSystemNavigationBar(window)
+         Utils.hideSystemNavigationBar(window)
     }
 
     override fun onResume() {
         super.onResume()
-//         Utils.hideSystemNavigationBar(window)
+         Utils.hideSystemNavigationBar(window)
     }
 }

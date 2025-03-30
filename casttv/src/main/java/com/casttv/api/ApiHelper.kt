@@ -1,8 +1,6 @@
 package com.casttv.api
 
 import android.util.Log
-import com.rx2androidnetworking.Rx2ANRequest
-import com.rx2androidnetworking.Rx2AndroidNetworking
 import com.casttv.modle.GitResponse
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers

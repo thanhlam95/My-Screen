@@ -16,13 +16,8 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
-import com.ads.control.ads.wrapper.ApAdError
-import com.ads.control.ads.wrapper.ApInterstitialAd
-import com.ads.control.billing.AppPurchase
-import com.ads.control.funtion.PurchaseListener
-import com.apero.selectmedia.select.SelectMediaActivity
+
+import com.mediasdk.selectmedia.select.SelectMediaActivity
 import com.casttv.IConnectTV
 import com.casttv.connect_sdk_tv.DevicesScanningActivity
 import com.casttv.dialog.DialogConnectToTvStatus
@@ -50,8 +45,7 @@ import com.ltl.myscreen.utils.FileUtils.FILE_PPT
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferenceUtils
 import com.ltl.myscreen.utils.Util.Companion.reviewApp
-import com.rate.control.CallbackListener
-import com.rate.control.funtion.RateUtils
+import com.sdk.ads.adformat.AdsNative
 
 
 class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), IConnectTV {
@@ -80,64 +74,47 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ctlScreenCast.setOnClickListener {
+  /*          Admob.getInstance().setOpenActivityAfterShowInterAds(false)
             FirebaseAnalyticUtils.logTrackingEventName("select_cast_tv")
             AperoAd.getInstance().forceShowInterstitial(
                 this,
                 App.getInstance().getStorageCommon().interstitialAdCastTv,
                 object :
                     AperoAdCallback() {
-                    override fun onNextAction() {
+                    override fun onNextAction() {*/
                         startActivity(Intent(this@MainActivity, ConnectActivity::class.java))
-                    }
+      /*              }
                 }, true
-            )
+            )*/
         }
-
+        loadNativeMain()
         binding.imgGoogle.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_google")
-//            AperoAd.getInstance().showInterstitialAdByTimes(
-//                this,
-//                App.getInstance().getStorageCommon().interstitialAdCastTv,
-//                object :
-//                    AperoAdCallback() {
-//                    override fun onNextAction() {
-            if (hasPermissions(PERMISSIONS_READ)) {
+
+                loadNativeMain()
                 WebViewActivity.startGoogle(this@MainActivity)
-            } else {
-                requestPermissions(
-                    PERMISSIONS_READ,
-                    EXTDIR_REQUEST_CODE
-                )
-            }
-//                    }
-//                }, true
-//            )
+
         }
         binding.imgYoutube.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("select_youtube")
-
-            if (hasPermissions(PERMISSIONS_READ)) {
+                loadNativeMain()
                 WebViewActivity.startYoutube(this@MainActivity)
-            } else {
-                requestPermissions(
-                    PERMISSIONS_READ,
-                    EXTDIR_REQUEST_CODE
-                )
-            }
 
         }
         binding.ctlVideoPlayer.setOnClickListener {
-            handleConnectToggle()
-/*            FirebaseAnalyticUtils.logTrackingEventName("select_video")
+//            handleConnectToggle()
             if (hasPermissions(PERMISSIONS_READ)) {
+//                SelectMediaActivity.startViewActivity(this, 99)
                 startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
             } else {
                 requestPermissions(
                     PERMISSIONS_READ,
                     EXTDIR_REQUEST_CODE
                 )
-            }*/
+            }
 
+            loadNativeMain()
+            FirebaseAnalyticUtils.logTrackingEventName("select_video")
             /*            AperoAd.getInstance().forceShowInterstitial(
                             this,
                             App.getInstance().getStorageCommon().interstitialAdCastTv,
@@ -158,25 +135,29 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
         }
 
         binding.imgPDF.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_pdf")
             selectFileOffice(FILE_PDF)
         }
         binding.imgDoc.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_doc")
             selectFileOffice(FILE_DOC)
         }
         binding.imgExcel.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_excel")
             selectFileOffice(FILE_EXCEL)
         }
         binding.imgPPT.setOnClickListener{
+            loadNativeMain()
             FirebaseAnalyticUtils.logTrackingEventName("view_ppt")
             selectFileOffice(FILE_PPT)
         }
 
         loadAds()
 
-        AppPurchase.getInstance().setPurchaseListener(
+   /*     AppPurchase.getInstance().setPurchaseListener(
             object : PurchaseListener {
                 override fun onProductPurchased(p0: String?, p1: String?) {
                     finish()
@@ -497,64 +478,80 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
 
     override fun onBackPressed() {
 
-        if (!SharePreferenceUtils.isNumberExitShowRate(this)) {
-            RateUtils.showCustomRateDialog(this, object : CallbackListener {
-                override fun onMaybeLater() {
-                    finish()
+//        if (!SharePreferenceUtils.isNumberExitShowRate(this)) {
+//            RateUtils.showCustomRateDialog(this, object : CallbackListener {
+//                override fun onMaybeLater() {
+//                    finish()
+//                }
+//
+//                override fun onRating(rating: Float, feedback: String?) {
+//                    if (rating >= 4.0f) {
+//                        SharePreferenceUtils.forceRated(this@MainActivity)
+//                        reviewApp(this@MainActivity, true)
+//                    } else {
+//                        SharePreferenceUtils.forceRated(this@MainActivity)
+//                        Toast.makeText(this@MainActivity, "Thank you", Toast.LENGTH_SHORT).show()
+//                        super@MainActivity.onBackPressed()
+//                    }
+//                }
+//            })
+//        } else {
+            super.onBackPressed()
+//        }
+    }
+    private fun loadNativeMain() {
+        binding.nativeView.loadAndShowNative(this, BuildConfig.ads_native_main, R.layout.native_medium_admod)
+
+/*
+        AperoAd.getInstance().loadNativeAdResultCallback(
+            this,
+            BuildConfig.ads_native_main,
+            R.layout.native_medium_admod,
+            object :
+                AperoAdCallback() {
+                override fun onNativeAdLoaded(nativeAd: ApNativeAd) {
+                    super.onNativeAdLoaded(nativeAd)
+                    Log.e(TAG, "loadNativeMain: onNativeAdLoaded")
+
+                    AperoAd.getInstance()
+                        .populateNativeAdView(
+                            this@MainActivity,
+                            nativeAd,
+                            binding.includeNative.frAds,
+                            binding.includeNative.flShimemr.shimmerContainerNative
+                        )
+
                 }
 
-                override fun onRating(rating: Float, feedback: String?) {
-                    if (rating >= 4.0f) {
-                        SharePreferenceUtils.forceRated(this@MainActivity)
-                        reviewApp(this@MainActivity, true)
-                    } else {
-                        SharePreferenceUtils.forceRated(this@MainActivity)
-                        Toast.makeText(this@MainActivity, "Thank you", Toast.LENGTH_SHORT).show()
-                        super@MainActivity.onBackPressed()
-                    }
+                override fun onAdFailedToLoad(adError: ApAdError?) {
+                    super.onAdFailedToLoad(adError)
+                    Log.e(TAG, "loadNativeMain: onAdFailedToLoad ${adError?.message}")
                 }
-            })
-        } else {
-            super.onBackPressed()
-        }
+                override fun onAdClicked() {
+                    super.onAdClicked()
+                    Log.d(
+                        TAG,
+                        "loadNativeMain onAdClicked: "
+                    )
+                    loadNativeMain()
+                }
+            })*/
     }
 
     private fun loadAds() {
-        if (AppPurchase.getInstance().isPurchased) {
+   /*     if (AppPurchase.getInstance().isPurchased) {
             binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
             binding.includeNative.flShimemr.shimmerContainerNative.visibility =
                 View.GONE
             binding.includeNative.frAds.visibility = View.GONE
             return
         }
-        App.getInstance().getStorageCommon().nativeMain?.observe(this) {
-            if (!AppPurchase.getInstance().isPurchased(this)) {
-                if (it != null) {
-                    if (it.isLoadFail) {
-                        binding.includeNative.flShimemr.shimmerContainerNative.stopShimmer()
-                        binding.includeNative.flShimemr.shimmerContainerNative.visibility =
-                            View.GONE
-                        binding.includeNative.frAds.visibility = View.GONE
-                    } else {
-                        AperoAd.getInstance()
-                            .populateNativeAdView(
-                                this,
-                                it,
-                                binding.includeNative.frAds,
-                                binding.includeNative.flShimemr.shimmerContainerNative
-                            )
 
-                    }
-                }
-
-            }
-        }
-
-        loadInterCastTv()
+        loadInterCastTv()*/
     }
 
     private fun loadInterCastTv() {
-        if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
+    /*    if (App.getInstance().getStorageCommon().interstitialAdCastTv == null || App.getInstance()
                 .getStorageCommon().interstitialAdCastTv.isNotReady
         ) {
             AperoAd.getInstance().getInterstitialAds(this, BuildConfig.ads_inter_cast_tv, object :
@@ -572,7 +569,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
                 }
             })
 
-        }
+        }*/
     }
 
     override fun onRequestPermissionsResult(

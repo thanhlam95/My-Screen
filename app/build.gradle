@@ -9,14 +9,14 @@ plugins {
 
 android {
     namespace 'com.ltl.myscreen'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
-        targetSdk 33
-        versionCode 27
-        versionName "1.6.0"
+        targetSdk 34
+        versionCode 100
+        versionName "2.0.0"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -26,8 +26,12 @@ android {
     }
     dataBinding {
         enabled = true
-    }
 
+    }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
     signingConfigs {
         debug {
             storeFile file("key/lala_key_store.jks")
@@ -48,39 +52,29 @@ android {
     productFlavors {
         appDev {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-4973559944609228~5503302061" ]
-            buildConfigField "String", "ad_banner_id", "\"ca-app-pub-3940256099942544/6300978111\""
             buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-3940256099942544/1033173712\""
-            buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_native_main", "\"ca-app-pub-3940256099942544/2247696110\""
-            buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_Language", "\"ca-app-pub-3940256099942544/2247696110\""
-            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544/1033173712\""
-            buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-3940256099942544/6300978111\""
-            buildConfigField "String", "ads_inter_view_office", "\"ca-app-pub-3940256099942544/1033173712\""
+            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-3940256099942544/9257395921\""
             buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-3940256099942544/1033173712\""
             buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-3940256099942544/2247696110\""
             buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-3940256099942544/2247696110\""
-            buildConfigField "String", "ads_native_office", "\"ca-app-pub-3940256099942544/2247696110\""
 
+            buildConfigField("String", "ads_banner_collap_connect", "\"ca-app-pub-3940256099942544/2014213617\"")
             buildConfigField "boolean", "build_debug", "true"
         }
         appProd {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-9406599212501913~5449286811" ]
-            buildConfigField "String", "ad_banner_id", "\"ca-app-pub-9406599212501913/6835316830\""
-            buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/5258373256\""
+            buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/1990730327\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-9406599212501913/3925110281\""
-            buildConfigField "String", "ads_inter_splash_hl", "\"ca-app-pub-9406599212501913/6164485846\""
-            buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/5725415140\""
-            buildConfigField "String", "ads_native_cast_tv", "\"ca-app-pub-9406599212501913/6452173451\""
-            buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6666043443\""
-            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/9664365316\""
-            buildConfigField "String", "ads_banner_video_view", "\"ca-app-pub-9406599212501913/2181001352\""
-            buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/8267063400\""
-            buildConfigField "String", "ads_inter_view_office", "\"ca-app-pub-9406599212501913/3487688406\""
-            buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-9406599212501913/4371200362\""
-            buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-9406599212501913/2632456715\""
-            buildConfigField "String", "ads_native_office", "\"ca-app-pub-9406599212501913/3595499611\""
+            buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/7821641509\""
+            buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/9226190699\""
+            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/5195478164\""
+            buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/7913109021\""
+            buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-9406599212501913/1895228107\""
+            buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-9406599212501913/8224100212\""
+            buildConfigField("String", "ads_banner_collap_connect", "\"ca-app-pub-9406599212501913/4284855207\"")
             buildConfigField "boolean", "build_debug", "false"
         }
     }
@@ -128,13 +122,13 @@ dependencies {
     implementation project(path: ':selectmedia')
     implementation project(path: ':casttv')
     implementation project(path: ':multidisplaycast')
+    implementation project(':mosdk')
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 
     implementation 'com.android.support:multidex:1.0.3'
     //UI
-    implementation 'com.github.ybq:Android-SpinKit:1.4.0'
     implementation platform('com.google.firebase:firebase-bom:31.0.1')
     // Add the Firebase Crashlytics SDK.
     implementation 'com.google.firebase:firebase-crashlytics'
@@ -143,28 +137,27 @@ dependencies {
 
     implementation 'com.google.firebase:firebase-analytics-ktx'
     //core play google
-    implementation 'com.google.android.play:core:1.10.3'
-    implementation 'com.google.android.play:core-ktx:1.8.1'
     //ads
     implementation 'com.google.android.gms:play-services-ads:21.3.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
     //module ads Apero
-    implementation 'apero-inhouse:apero-ads:1.0.3-alpha02'
+//    implementation 'apero-inhouse:apero-ads:6.4.7'
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
 
     implementation 'com.facebook.android:facebook-android-sdk:12.0.1'
 
     implementation 'com.intuit.ssp:ssp-android:1.0.6'
+    // Add SDP library for dimension resources
+    implementation 'com.intuit.sdp:sdp-android:1.0.6'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9'
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
     implementation 'com.facebook.fresco:fresco:2.0.0'
     implementation("com.github.bumptech.glide:glide:4.11.0") {
         exclude group: "com.android.support"
     }
-    implementation 'com.github.eGame-Global:AndModuleRate:1.1.4'
+    // Commenting out the problematic dependency - it appears JitPack can't find this specific version
+    // implementation 'com.github.eGame-Global:AndModuleRate:1.1.4'
 
-    implementation 'apero:language.first.open:1.1.4@aar'
-    implementation 'com.github.barteksc:android-pdf-viewer:2.8.2'
 
     implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
     implementation 'io.reactivex.rxjava3:rxjava:3.0.3'

@@ -58,7 +58,6 @@
                                 android:layout_height="wrap_content"
                                 android:alpha="0.8"
 
-                                android:fontFamily="@font/roboto_medium"
                                 android:singleLine="true"
                                 android:text="@string/app_name"
                                 android:textColor="#000"
@@ -69,7 +68,6 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:alpha="0.30"
-                                android:fontFamily="@font/roboto_regular"
                                 android:maxLines="1"
                                 android:singleLine="true"
                                 android:text="Subname"
@@ -82,7 +80,6 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:alpha="0.35"
-                                android:fontFamily="@font/roboto_regular"
                                 android:maxLines="1"
                                 android:singleLine="true"
                                 android:text="Subname"

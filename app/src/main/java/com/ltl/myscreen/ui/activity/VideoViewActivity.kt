@@ -21,7 +21,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.ads.control.ads.AperoAd
+import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
 import com.ltl.myscreen.databinding.ActivityVideoViewBinding
@@ -94,7 +94,7 @@ class VideoViewActivity : BaseActivity<ActivityVideoViewBinding>(R.layout.activi
         initVideo()
         setEvent()
 
-        AperoAd.getInstance().loadBanner(this, BuildConfig.ads_banner_video_view)
+//        AperoAd.getInstance().loadBanner(this, BuildConfig.ads_banner_video_view)
     }
 
 
@@ -105,7 +105,16 @@ class VideoViewActivity : BaseActivity<ActivityVideoViewBinding>(R.layout.activi
         binding.imgNextward5s.setOnClickListener { executeNext() }
         binding.imgCast.setOnClickListener {
             FirebaseAnalyticUtils.logTrackingEventName("click_cast_video")
-            startActivity(Intent(this@VideoViewActivity, ConnectActivity::class.java))
+/*            AperoAd.getInstance().forceShowInterstitial(
+                this,
+                App.getInstance().getStorageCommon().interstitialAdCastTv,
+                object :
+                    AperoAdCallback() {
+                    override fun onNextAction() {*/
+                        startActivity(Intent(this@VideoViewActivity, ConnectActivity::class.java))
+      /*              }
+                }, true
+            )*/
         }
 
         binding.videoView.setOnClickListener {

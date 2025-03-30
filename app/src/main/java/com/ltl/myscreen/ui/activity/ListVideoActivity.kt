@@ -2,9 +2,6 @@ package com.ltl.myscreen.ui.activity
 
 import android.os.Bundle
 import android.util.Log
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
-import com.ads.control.ads.wrapper.ApInterstitialAd
 import com.ltl.myscreen.App
 import com.ltl.myscreen.BuildConfig
 import com.ltl.myscreen.R
@@ -37,9 +34,10 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
         loadAdsNative()
     }
     private fun loadAdsNative(){
-        AperoAd.getInstance()
-            .loadNativeAd(this, BuildConfig.ads_native_list_video, R.layout.custom_view_native_home)
+        binding.nativeView.loadAndShowNative(this, BuildConfig.ads_native_list_video, R.layout.custom_view_native_home)
 
+//        AperoAd.getInstance()
+//            .loadNativeAd(this, BuildConfig.ads_native_list_video, R.layout.custom_view_native_home)
 
     }
 
@@ -49,35 +47,36 @@ class ListVideoActivity : BaseActivity<ActivityListVideoBinding>(R.layout.activi
     }
 
     private fun loadAdsInter(){
-        if (App.getInstance()
-                .getStorageCommon().tutorialInterstitialViewFile == null || App.getInstance()
-                .getStorageCommon().tutorialInterstitialViewFile.isNotReady
-        )
-            AperoAd.getInstance()
-                .getInterstitialAds(this, BuildConfig.ads_inter_view_video, object :
-                    AperoAdCallback() {
-                    override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
-                        super.onInterstitialLoad(interstitialAd)
-                        App.getInstance().getStorageCommon().tutorialInterstitialViewFile =
-                            interstitialAd
-                    }
-                })
+//        if (App.getInstance()
+//                .getStorageCommon().tutorialInterstitialViewFile == null || App.getInstance()
+//                .getStorageCommon().tutorialInterstitialViewFile.isNotReady
+//        )
+//            AperoAd.getInstance()
+//                .getInterstitialAds(this, BuildConfig.ads_inter_view_video, object :
+//                    AperoAdCallback() {
+//                    override fun onInterstitialLoad(interstitialAd: ApInterstitialAd?) {
+//                        super.onInterstitialLoad(interstitialAd)
+//                        App.getInstance().getStorageCommon().tutorialInterstitialViewFile =
+//                            interstitialAd
+//                    }
+//                })
     }
 
     override fun onVideoClicked(model: Video, pos: Int) {
-        AperoAd.getInstance().forceShowInterstitial(
-            this,
-            App.getInstance().getStorageCommon().tutorialInterstitialViewFile,
-            object : AperoAdCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
+        loadAdsNative()
+//        AperoAd.getInstance().forceShowInterstitial(
+//            this,
+//            App.getInstance().getStorageCommon().tutorialInterstitialViewFile,
+//            object : AperoAdCallback() {
+//                override fun onNextAction() {
+//                    super.onNextAction()
                     VideoViewActivity.startView(
                         this@ListVideoActivity,
                         model.path!!,
                         model.fileName!!,
                         CommonUtils.instance!!.durationFormat(model.duration)
                     )
-                }
-            })
+//                }
+//            })
     }
 }

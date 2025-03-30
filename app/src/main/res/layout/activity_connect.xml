@@ -65,19 +65,23 @@
             android:id="@+id/iv_wifi_connected"
             android:layout_width="120dp"
             android:layout_height="120dp"
-            android:layout_marginTop="32dp"
             android:src="@drawable/wifi_connected"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.498"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cl_root" />
+            app:layout_constraintTop_toBottomOf="@+id/cl_root"
+            app:layout_constraintVertical_bias="0.3" />
 
         <LinearLayout
             android:id="@+id/llInfoWifi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="8dp"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/iv_wifi_connected">
 
             <ProgressBar
@@ -121,6 +125,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
+            android:layout_marginTop="24dp"
             android:layout_marginEnd="16dp"
             android:background="@drawable/selector_connect_tv"
             android:gravity="center"
@@ -130,11 +135,9 @@
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toTopOf="@+id/linearLayoutCompat2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/llInfoWifi"
-            app:layout_constraintVertical_bias="0.29000002" />
+            app:layout_constraintTop_toBottomOf="@+id/llInfoWifi" />
 
         <TextView
             android:id="@+id/tv_disconnect"
@@ -165,9 +168,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
         <View
             android:id="@+id/v_enter_cast_loading"
@@ -175,7 +176,7 @@
             android:layout_height="match_parent"
             android:background="#66000000" />
 
-        <com.github.ybq.android.spinkit.SpinKitView
+        <ProgressBar
             android:id="@+id/spinkit_cast_loading"
             android:layout_width="58dp"
             android:layout_height="58dp"
@@ -205,7 +206,7 @@
             android:visibility="gone"
             app:constraint_referenced_ids="v_enter_cast_loading,spinkit_cast_loading,tv_cast_loading" />
 
-        <androidx.appcompat.widget.LinearLayoutCompat
+<!--        <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/linearLayoutCompat2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -227,8 +228,22 @@
 
             <include
                 android:id="@+id/includeNative"
-                layout="@layout/shimmer_native" />
-        </androidx.appcompat.widget.LinearLayoutCompat>
+                layout="@layout/loading_native_main" />
+        </androidx.appcompat.widget.LinearLayoutCompat>-->
+        <LinearLayout
+            android:id="@+id/llAds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
+            <com.sdk.ads.view.MyBannerAdView
+                android:id="@+id/myBannerAdView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

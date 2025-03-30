@@ -32,7 +32,7 @@
             android:layout_above="@id/seekbarTime"
             android:layout_marginBottom="@dimen/_5sdp">
 
-            <com.apero.selectmedia.utils.CustomVideoView
+            <com.mediasdk.selectmedia.utils.CustomVideoView
                 android:id="@+id/videoView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

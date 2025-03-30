@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="facebook_app_id" translatable="false">67807412950000</string>
+
     <string name="_3_day">3-Day</string>
     <string name="_day">Day</string>
     <string name="_year">year</string>
@@ -126,5 +128,6 @@
     <string name="request_permission_all_file">This app cannot run without does not have the Manage all files on a storage permissions in Android 11. Please grant permission.</string>
     <string name="cancel">Cancel</string>
     <string name="all_file">File Office</string>
+    <string name="offline_notification_text">offline_notification_text</string>
 
 </resources>

@@ -16,9 +16,9 @@ class AppDataManager @Inject constructor(
             mPreferencesHelper.token = value
         }
 
-    override fun getRepoGit(): Observable<GitResponse> {
+/*    override fun getRepoGit(): Observable<GitResponse> {
         return getRepoGit()
-    }
+    }*/
 
 
     override var modePlayList: Int

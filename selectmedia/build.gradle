@@ -5,11 +5,12 @@ plugins {
 }
 
 android {
-    compileSdk 32
+    compileSdk 34
+    namespace 'com.mediasdk.selectmedia'
 
     defaultConfig {
         minSdk 23
-        targetSdk 32
+        targetSdk 34
 
         consumerProguardFiles "consumer-rules.pro"
     }
@@ -25,7 +26,7 @@ android {
         }
     }
 
-    flavorDimensions "default"
+/*    flavorDimensions "default"
     productFlavors {
         appDev {
             buildConfigField "String", "inter_select", "\"ca-app-pub-3940256099942544/1033173712\""
@@ -36,7 +37,7 @@ android {
             buildConfigField "String", "inter_select", "\"ca-app-pub-6530974883137971/1685522731\""
             buildConfigField "String", "native_select", "\"ca-app-pub-6530974883137971/1236012314\""
         }
-    }
+    }*/
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
