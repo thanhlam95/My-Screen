@@ -73,10 +73,14 @@ class ConnectActivity : BaseActivity<ActivityConnectBinding>(R.layout.activity_c
 
     }
 
+    override fun onRestart() {
+        super.onRestart()
+        AppOpenAdManager.getInstance().enableAppOpen = true
+
+    }
 
     override fun onResume() {
         super.onResume()
-        AppOpenAdManager.getInstance().enableAppOpen = true
     }
 
     private fun enablingWiFiDisplay() {

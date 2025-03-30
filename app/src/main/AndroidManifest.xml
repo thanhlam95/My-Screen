@@ -47,9 +47,7 @@
             android:exported="false">
 
         </activity>
-        <activity
-            android:name="com.apero.selectmedia.select.SelectMediaActivity"
-            android:exported="false" />
+
         <activity
             android:name=".ui.activity.TutorialActivity"
             android:exported="false">

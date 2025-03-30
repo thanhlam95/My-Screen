@@ -34,7 +34,6 @@ import com.sdk.language.LanguageSetup.Companion.nativeAdsLanguage
 class SplashActivity : AppCompatActivity() {
     val TAG = "SplashActivity"
     private var languageSetup: LanguageSetup? = null
-    private var isFirstOpen = false
     private var data: Uri? = null
     private var pathFile: String? = null
 
@@ -71,7 +70,7 @@ class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
-        isFirstOpen = SharePreferenceUtils.isFirstOpenApp
+
         SharePreferenceUtils.setCountOpenApp()
 
         data = intent.data
@@ -80,7 +79,7 @@ class SplashActivity : AppCompatActivity() {
             getDataIntent()
         }
 
-        if (isFirstOpen) {
+        if ( SharePreferenceUtils.isFirstOpenApp) {
             setupLanguageFirstOpen()
         }
 
@@ -114,7 +113,7 @@ class SplashActivity : AppCompatActivity() {
                             AdsConfigId.interstitialSplash,
                             adListener
                         )
-                        if (isFirstOpen)
+                        if ( SharePreferenceUtils.isFirstOpenApp)
                             loadNativeLanguage()
                     }
                 }
@@ -152,15 +151,15 @@ class SplashActivity : AppCompatActivity() {
                     val language = it.data?.getStringExtra("language")
                     val isUserSelect = it.data?.getBooleanExtra("isUserSelect", false)!!
                     Log.e("TAG", "onLanguageSelected:$language")
-                    SharePreferenceUtils.isFirstOpenApp = true
+                    SharePreferenceUtils.isFirstOpenApp = false
                     TutorialActivity.start(this,true)
                 }
             }
         }
 
     private fun startLanguageFirstOpen() {
-        Log.e("TAG", "startLanguageFirstOpen: ${isFirstOpen}")
-        if (isFirstOpen) {
+        Log.e("TAG", "startLanguageFirstOpen: ${ SharePreferenceUtils.isFirstOpenApp}")
+        if ( SharePreferenceUtils.isFirstOpenApp) {
             /*         languageFirstOpen!!.startLanguageFirstOpen { s, b ->
                          Log.e("TAG", "onLanguageSelected:$s")
 

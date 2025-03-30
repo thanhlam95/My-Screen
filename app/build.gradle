@@ -15,8 +15,8 @@ android {
         applicationId "com.blueapp.screen.mirroring.tv.remote"
         minSdk 23
         targetSdk 34
-        versionCode 38
-        versionName "1.8.4"
+        versionCode 100
+        versionName "2.0.0"
 
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -66,15 +66,15 @@ android {
         }
         appProd {
             manifestPlaceholders = [ ad_app_id:"ca-app-pub-9406599212501913~5449286811" ]
-            buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/5845484316\""
+            buildConfigField "String", "ads_inter_cast_tv", "\"ca-app-pub-9406599212501913/1990730327\""
             buildConfigField "String", "ads_inter_splash", "\"ca-app-pub-9406599212501913/3925110281\""
-            buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/7027703775\""
-            buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/6666043443\""
-            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/9664365316\""
-            buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/8267063400\""
-            buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-9406599212501913/4371200362\""
-            buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-9406599212501913/2632456715\""
-            buildConfigField("String", "ads_banner_collap_connect", "\"ca-app-pub-3940256099942544/2014213617\"")
+            buildConfigField "String", "ads_native_main", "\"ca-app-pub-9406599212501913/7821641509\""
+            buildConfigField "String", "ads_native_Language", "\"ca-app-pub-9406599212501913/9226190699\""
+            buildConfigField "String", "ads_app_resume", "\"ca-app-pub-9406599212501913/5195478164\""
+            buildConfigField "String", "ads_inter_view_video", "\"ca-app-pub-9406599212501913/7913109021\""
+            buildConfigField "String", "ads_native_list_video", "\"ca-app-pub-9406599212501913/1895228107\""
+            buildConfigField "String", "ads_native_tutorial", "\"ca-app-pub-9406599212501913/8224100212\""
+            buildConfigField("String", "ads_banner_collap_connect", "\"ca-app-pub-9406599212501913/4284855207\"")
             buildConfigField "boolean", "build_debug", "false"
         }
     }
