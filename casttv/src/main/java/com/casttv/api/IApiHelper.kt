@@ -1,8 +1,8 @@
 package com.casttv.api
 
 import com.casttv.modle.GitResponse
-import io.reactivex.Observable
+import rx.Observable
 
 interface IApiHelper {
-    fun getRepoGit(): Observable<GitResponse>
+    fun getRepoGit(): Observable<GitResponse>?
 }

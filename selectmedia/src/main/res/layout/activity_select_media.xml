@@ -142,7 +142,7 @@
             android:layout_height="0dp"
             android:clipToPadding="false"
             app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            app:layout_constraintBottom_toTopOf="@id/nativeSelect"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tabLayout"
@@ -159,7 +159,6 @@
             android:focusable="true"
             android:paddingTop="@dimen/_10sdp"
             android:paddingBottom="@dimen/_15sdp"
-            app:layout_constraintBottom_toTopOf="@id/nativeSelect"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
@@ -213,7 +212,7 @@
             app:layout_constraintStart_toStartOf="@id/rvMedia"
             app:layout_constraintTop_toTopOf="@id/rvMedia" />
 
-        <com.ads.control.ads.nativeAds.AperoNativeAdView
+        <FrameLayout
             android:id="@+id/nativeSelect"
             android:layout_width="match_parent"
             android:layout_height="72dp"

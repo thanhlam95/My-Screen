@@ -104,8 +104,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
         binding.ctlVideoPlayer.setOnClickListener {
 //            handleConnectToggle()
             if (hasPermissions(PERMISSIONS_READ)) {
-//                SelectMediaActivity.startViewActivity(this, 99)
-                startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
+                SelectMediaActivity.startViewActivity(this, 99)
+//                startActivity(Intent(this@MainActivity, ListVideoActivity::class.java))
+//                sendActionToService()
             } else {
                 requestPermissions(
                     PERMISSIONS_READ,
@@ -173,7 +174,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
                 }
 
             })
-
+*/
         setDialogCast()
     }
 
@@ -238,7 +239,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(R.layout.activity_main), 
 
 
     private fun disconnectDevice() {
-        sendActionToService()
+//        sendActionToService()
         isDisconnect = true
     }
     private fun connectDevice(device: ConnectableDevice?) {

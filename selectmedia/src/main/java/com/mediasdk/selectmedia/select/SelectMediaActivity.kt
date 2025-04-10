@@ -14,10 +14,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.SimpleItemAnimator
-import com.ads.control.ads.AperoAd
-import com.ads.control.ads.AperoAdCallback
-import com.ads.control.ads.wrapper.ApAdError
-import com.ads.control.billing.AppPurchase
 import com.apero.common.entities.mergedata.ProjectDataEntity
 import com.apero.common.utils.*
 import com.mediasdk.selectmedia.R
@@ -99,7 +95,7 @@ class SelectMediaActivity : AppCompatActivity() {
 //            AdsUtils.loadInterSelectAd(this, BuildConfig.inter_select)
         }
 
-        if (NetworkUtil.isConnectionAvailable(this) &&
+/*        if (NetworkUtil.isConnectionAvailable(this) &&
             !AppPurchase.getInstance().isPurchased
         ) {
             binding.nativeSelect.setLayoutCustomNativeAd(com.apero.common.R.layout.native_ad_small_dark)
@@ -113,7 +109,7 @@ class SelectMediaActivity : AppCompatActivity() {
                 })
         } else {
             binding.nativeSelect.visibility = View.GONE
-        }
+        }*/
     }
 
     override fun onResume() {
@@ -151,19 +147,19 @@ class SelectMediaActivity : AppCompatActivity() {
         }
 
         binding.btnApply.setOnClickListener {
-            if (isCreateNewProject && AdsUtils.interSelect != null && AdsUtils.interSelect!!.isReady) {
-                AperoAd.getInstance().forceShowInterstitial(
-                    this, AdsUtils.interSelect, object : AperoAdCallback() {
-                        override fun onNextAction() {
-                            super.onNextAction()
-                            onApplySelectedMedia()
-                            AdsUtils.interSelect = null
-                        }
-                    }, false
-                )
-            } else {
+//            if (isCreateNewProject && AdsUtils.interSelect != null && AdsUtils.interSelect!!.isReady) {
+//                AperoAd.getInstance().forceShowInterstitial(
+//                    this, AdsUtils.interSelect, object : AperoAdCallback() {
+//                        override fun onNextAction() {
+//                            super.onNextAction()
+//                            onApplySelectedMedia()
+//                            AdsUtils.interSelect = null
+//                        }
+//                    }, false
+//                )
+//            } else {
                 onApplySelectedMedia()
-            }
+//            }
         }
 
 /*        binding.btnExtract.setOnClickListener {
@@ -254,7 +250,7 @@ class SelectMediaActivity : AppCompatActivity() {
                 ) { pos, media ->
                     onSelectMedia(media, pos)
                 }.show(supportFragmentManager, null)
-                /*when (actionType) {
+                when (actionType) {
                     ActionType.SELECT_MULTIPLE, ActionType.EXTRACT_AUDIO_FROM_VIDEO -> {
                         PreviewMediaDialogFragment(
                             position,
@@ -278,10 +274,10 @@ class SelectMediaActivity : AppCompatActivity() {
                                 )
                             } else {
                                 item.endTrim = requiredDuration.toLong()
-                        *//*        viewModel.updateListMedia(
+                              viewModel.updateListMedia(
                                     this@SelectMediaActivity,
                                     mutableListOf(item)
-                                )*//*
+                                )
                             }
                         }
                     }
@@ -302,7 +298,7 @@ class SelectMediaActivity : AppCompatActivity() {
                         setResult(Activity.RESULT_OK, intent)
                         finish()
                     }
-                }*/
+                }
             }
             setOnItemChildClickListener { _, view, position ->
                 val item = getItem(position)

@@ -1,34 +1,38 @@
 package com.casttv.api
 
 import android.util.Log
+import com.androidnetworking.AndroidNetworking
+import com.androidnetworking.common.ANRequest
 import com.casttv.modle.GitResponse
-import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
-import javax.inject.Inject
+import com.rxandroidnetworking.RxANRequest
+import com.rxandroidnetworking.RxAndroidNetworking
+import rx.Observable
+import rx.android.schedulers.AndroidSchedulers
+import rx.schedulers.Schedulers
+import javax.inject.Inject 
 
 fun <T> Observable<T>.runOnMain(): Observable<T> {
     return subscribeOn(Schedulers.io())
         .observeOn(AndroidSchedulers.mainThread())
 }
 
-fun ApiEndPoint.postRequest(): Rx2ANRequest.PostRequestBuilder {
-    return Rx2AndroidNetworking.post(url())
+fun ApiEndPoint.postRequest(): RxANRequest.PostRequestBuilder {
+    return RxAndroidNetworking.post(url())
         .addHeaders("Content-Type", "application/json")
 }
 
-fun ApiEndPoint.getRequest(): Rx2ANRequest.GetRequestBuilder {
+fun ApiEndPoint.getRequest(): RxANRequest.GetRequestBuilder {
     Log.d("ABC", url())
-    return Rx2AndroidNetworking.get(url())
+    return RxAndroidNetworking.get(url())
         .addHeaders("Content-Type", "application/json")
 }
 
-fun <T> Rx2ANRequest.PostRequestBuilder.get(clazz: Class<T>): Observable<T> {
+fun <T> RxANRequest.PostRequestBuilder.get(clazz: Class<T>): rx.Observable<T>? {
     return this.build()
         .getObjectObservable(clazz)
 }
 
-fun <T> Rx2ANRequest.GetRequestBuilder.get(clazz: Class<T>): Observable<T> {
+fun <T> RxANRequest.GetRequestBuilder.get(clazz: Class<T>): rx.Observable<T>? {
     return this.build()
         .getObjectObservable(clazz)
 }
@@ -46,7 +50,7 @@ enum class ApiEndPoint(private val url: String) {
 }
 
 class ApiHelper @Inject constructor() : IApiHelper {
-    override fun getRepoGit(): Observable<GitResponse> {
+    override fun getRepoGit(): Observable<GitResponse>? {
         return ApiEndPoint.GetRepoGit.getRequest()
             .addQueryParameter("q", "trending")
             .addQueryParameter("sort", "stars")

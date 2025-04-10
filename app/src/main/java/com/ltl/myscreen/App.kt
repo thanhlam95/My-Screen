@@ -1,6 +1,9 @@
 package com.ltl.myscreen
 
+import android.content.Intent
 import androidx.multidex.MultiDexApplication
+import com.casttv.service.DeviceConnectService
+import com.connectsdk.discovery.DiscoveryManager
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.ltl.myscreen.utils.FirebaseAnalyticUtils
 import com.ltl.myscreen.utils.SharePreferencesManager

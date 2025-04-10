@@ -2,7 +2,7 @@ package com.casttv
 
 import com.casttv.local.IPreferenceHelper
 import com.casttv.modle.GitResponse
-import io.reactivex.Observable
+import rx.Observable
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -16,9 +16,9 @@ class AppDataManager @Inject constructor(
             mPreferencesHelper.token = value
         }
 
-/*    override fun getRepoGit(): Observable<GitResponse> {
+     override fun getRepoGit(): Observable<GitResponse> {
         return getRepoGit()
-    }*/
+    }
 
 
     override var modePlayList: Int

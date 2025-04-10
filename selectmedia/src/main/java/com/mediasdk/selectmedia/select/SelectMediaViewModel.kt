@@ -56,11 +56,11 @@ class SelectMediaViewModel : ViewModel() {
             mediaFolders.postValue(StorageDataSource.getInstance().getAllMediaFolder())
         }
     }
-/*
+
     fun updateListMedia(context: Context, listMedia: MutableList<StorageMedia>) {
         val mediaMetadataRetriever = MediaMetadataRetriever()
         listMedia.forEach {
-            *//** đặt lại width height cho các video không đọc được dữ liệu *//*
+             /** đặt lại width height cho các video không đọc được dữ liệu */
             if (it.width == 0L || it.height == 0L) {
                 if (it.type == MediaType.VIDEO) {
                     mediaMetadataRetriever.setDataSource(it.path)
@@ -82,7 +82,7 @@ class SelectMediaViewModel : ViewModel() {
                 }
             }
 
-            *//** xử lý rotation *//*
+            /** xử lý rotation */
             val rotation = if (it.type == MediaType.VIDEO) {
                 MediaUtils.rotationVideoFromMetaData(it.path)
             } else {
@@ -90,21 +90,21 @@ class SelectMediaViewModel : ViewModel() {
             }
             it.rotation = rotation
 
-            *//** đổi width height khi rotation là 90 hoặc 270 độ *//*
+             /** đổi width height khi rotation là 90 hoặc 270 độ */
             if (rotation == 90f || rotation == 270f) {
                 val height = it.height
                 it.height = it.width
                 it.width = height
             }
 
-            *//** tính toán fps cho video *//*
+            /** tính toán fps cho video */
             if (it.type == MediaType.VIDEO) {
                 var fps = 30f
                 val totalFrame =
                     mediaMetadataRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)
                 if (totalFrame == null) {
                     try {
-                        val result =
+       /*                 val result =
                             FFprobe.execute("-v error -select_streams v -of default=noprint_wrappers=1:nokey=1 -show_entries stream=r_frame_rate ${it.path}")
                         if (result == 0) {
                             val output = Config.getLastCommandOutput()
@@ -112,7 +112,7 @@ class SelectMediaViewModel : ViewModel() {
                                 val data = output.split("/")
                                 fps = data[0].toFloat() / data[1].toFloat()
                             }
-                        }
+                        }*/
                     } catch (e: Exception) {
                         fps = 30f
                     }
@@ -129,7 +129,7 @@ class SelectMediaViewModel : ViewModel() {
     fun extractAudioFromVideo(context: Context, videoPath: String, onComplete: (String?) -> Unit) {
         val audioPath = FileUtils.createNewAudioExtractFile(context).path
         val cmd = arrayOf("-i", videoPath, "-q:a", "-0", "-map", "a", audioPath)
-        FFmpegAsyncUtils().setCallback(object : FFmpegExecuteCallback {
+/*        FFmpegAsyncUtils().setCallback(object : FFmpegExecuteCallback {
             override fun onFFmpegStart() {
             }
 
@@ -146,6 +146,6 @@ class SelectMediaViewModel : ViewModel() {
 
             override fun onFFmpegCancel() {
             }
-        }).execute(cmd)
-    }*/
+        }).execute(cmd)*/
+    }
 }

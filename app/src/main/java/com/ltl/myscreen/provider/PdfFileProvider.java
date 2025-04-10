@@ -5,7 +5,8 @@ import static com.ltl.myscreen.utils.FileUtils.FILE_DOC;
 import static com.ltl.myscreen.utils.FileUtils.FILE_EXCEL;
 import static com.ltl.myscreen.utils.FileUtils.FILE_PDF;
 import static com.ltl.myscreen.utils.FileUtils.FILE_PPT;
-import static io.reactivex.rxjava3.schedulers.Schedulers.newThread;
+
+import static io.reactivex.schedulers.Schedulers.newThread;
 
 import android.content.ContentResolver;
 import android.content.Context;
@@ -28,8 +29,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import io.reactivex.rxjava3.core.Observable;
-import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.Observable;
+import io.reactivex.disposables.Disposable;
+
 
 public class PdfFileProvider {
     private static final String TAG = "PdfFileProvider";
