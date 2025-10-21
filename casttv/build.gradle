@@ -10,7 +10,7 @@ plugins {
 
 android {
     namespace 'com.casttv'
-    compileSdk 33
+    compileSdk 35
 
     defaultConfig {
         minSdk 23
